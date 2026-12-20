@@ -9,6 +9,10 @@
 Companion documents: [Environment Inventory](ENVIRONMENT.md), [Methodology](METHODOLOGY.md),
 [Generated Tables](RESULTS_TABLES.md), [Project README](../README.md).
 
+> **Follow-up:** a separate optimization round with JVM GC/heap settings, OpenJDK 25/26, Kotlin 2.5.0,
+> and Kotlin/Native 2.5.0 is documented in [OPTIMIZATION_REPORT.md](OPTIMIZATION_REPORT.md). This file
+> remains the report for the preserved 13-sample baseline.
+
 ---
 
 ## 1. Executive Summary

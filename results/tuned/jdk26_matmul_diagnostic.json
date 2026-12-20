@@ -1,0 +1,85 @@
+[
+  {
+    "variant": "jdk26_g1_default",
+    "flags": [
+      "-Xms512m",
+      "-Xmx2g",
+      "-XX:+UseG1GC"
+    ],
+    "java": "OpenJDK 26.0.2.1",
+    "checksum": "6694",
+    "median_ms": 84.360948,
+    "min_ms": 82.712311,
+    "max_ms": 90.464071,
+    "samples_ms": [
+      90.464071,
+      87.004035,
+      82.712311,
+      84.360948,
+      83.485109
+    ]
+  },
+  {
+    "variant": "jdk26_g1_no_superword",
+    "flags": [
+      "-Xms512m",
+      "-Xmx2g",
+      "-XX:+UseG1GC",
+      "-XX:-UseSuperWord"
+    ],
+    "java": "OpenJDK 26.0.2.1",
+    "checksum": "6694",
+    "median_ms": 280.952306,
+    "min_ms": 278.989856,
+    "max_ms": 286.40522,
+    "samples_ms": [
+      286.40522,
+      281.502751,
+      280.429545,
+      278.989856,
+      280.952306
+    ]
+  },
+  {
+    "variant": "jdk26_g1_avx0",
+    "flags": [
+      "-Xms512m",
+      "-Xmx2g",
+      "-XX:+UseG1GC",
+      "-XX:UseAVX=0"
+    ],
+    "java": "OpenJDK 26.0.2.1",
+    "checksum": "6694",
+    "median_ms": 154.705161,
+    "min_ms": 149.825706,
+    "max_ms": 160.498859,
+    "samples_ms": [
+      150.865619,
+      154.754664,
+      160.498859,
+      154.705161,
+      149.825706
+    ]
+  },
+  {
+    "variant": "jdk26_g1_maxvec16",
+    "flags": [
+      "-Xms512m",
+      "-Xmx2g",
+      "-XX:+UseG1GC",
+      "-XX:MaxVectorSize=16"
+    ],
+    "java": "OpenJDK 26.0.2.1",
+    "checksum": "6694",
+    "median_ms": 144.638485,
+    "min_ms": 142.688107,
+    "max_ms": 152.702466,
+    "samples_ms": [
+      152.702466,
+      147.754923,
+      142.688107,
+      143.52809,
+      144.638485
+    ]
+  }
+]

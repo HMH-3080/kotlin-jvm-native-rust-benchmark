@@ -1,0 +1,2759 @@
+{
+  "generated_utc": "2026-12-20T10:23:13.320678+00:00",
+  "definitions": {
+    "steady_ms": "internal elapsed time of one measured invocation after language-specific warm-up; fresh process per sample",
+    "cold_jvm_ms": "internal elapsed time of first invocation in a fresh JVM process with no JIT warm-up run; excludes process startup",
+    "startup_ms": "wall time from before process spawn until first READY line is read by the parent runner",
+    "p95": "linear interpolation percentile (Hyndman-Fan type 7)",
+    "stdev": "sample standard deviation (n-1)",
+    "rss": "kernel ru_maxrss from wait4 on Linux (KiB)"
+  },
+  "raw_counts": {
+    "steady": 702,
+    "cold_jvm": 162,
+    "startup": 75
+  },
+  "checksums": {
+    "cases": {
+      "fib": {
+        "match": true,
+        "expected_single_checksum": "102334155",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "102334155"
+          ],
+          "steady:kotlin-jvm": [
+            "102334155"
+          ],
+          "steady:kotlin-native": [
+            "102334155"
+          ],
+          "steady:rust": [
+            "102334155"
+          ]
+        }
+      },
+      "primes": {
+        "match": true,
+        "expected_single_checksum": "1857859:26942805919966:30000000",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "1857859:26942805919966:30000000"
+          ],
+          "steady:kotlin-jvm": [
+            "1857859:26942805919966:30000000"
+          ],
+          "steady:kotlin-native": [
+            "1857859:26942805919966:30000000"
+          ],
+          "steady:rust": [
+            "1857859:26942805919966:30000000"
+          ]
+        }
+      },
+      "matmul": {
+        "match": true,
+        "expected_single_checksum": "6694",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "6694"
+          ],
+          "steady:kotlin-jvm": [
+            "6694"
+          ],
+          "steady:kotlin-native": [
+            "6694"
+          ],
+          "steady:rust": [
+            "6694"
+          ]
+        }
+      },
+      "sort": {
+        "match": true,
+        "expected_single_checksum": "5158018302696482617",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "5158018302696482617"
+          ],
+          "steady:kotlin-jvm": [
+            "5158018302696482617"
+          ],
+          "steady:kotlin-native": [
+            "5158018302696482617"
+          ],
+          "steady:rust": [
+            "5158018302696482617"
+          ]
+        }
+      },
+      "hash": {
+        "match": true,
+        "expected_single_checksum": "86179d1e8d07b765",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "86179d1e8d07b765"
+          ],
+          "steady:kotlin-jvm": [
+            "86179d1e8d07b765"
+          ],
+          "steady:kotlin-native": [
+            "86179d1e8d07b765"
+          ],
+          "steady:rust": [
+            "86179d1e8d07b765"
+          ]
+        }
+      },
+      "alloc_objects": {
+        "match": true,
+        "expected_single_checksum": "3133750222618395877",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "3133750222618395877"
+          ],
+          "steady:kotlin-jvm": [
+            "3133750222618395877"
+          ],
+          "steady:kotlin-native": [
+            "3133750222618395877"
+          ],
+          "steady:rust": [
+            "3133750222618395877"
+          ]
+        }
+      },
+      "collections": {
+        "match": true,
+        "expected_single_checksum": "49999995000000",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "49999995000000"
+          ],
+          "steady:kotlin-jvm": [
+            "49999995000000"
+          ],
+          "steady:kotlin-native": [
+            "49999995000000"
+          ],
+          "steady:rust": [
+            "49999995000000"
+          ]
+        }
+      },
+      "array_primitive": {
+        "match": true,
+        "expected_single_checksum": "17179863807842816",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "17179863807842816"
+          ],
+          "steady:kotlin-jvm": [
+            "17179863807842816"
+          ],
+          "steady:kotlin-native": [
+            "17179863807842816"
+          ],
+          "steady:rust": [
+            "17179863807842816"
+          ]
+        }
+      },
+      "object_graph": {
+        "match": true,
+        "expected_single_checksum": "2199020109825",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "2199020109825"
+          ],
+          "steady:kotlin-jvm": [
+            "2199020109825"
+          ],
+          "steady:kotlin-native": [
+            "2199020109825"
+          ],
+          "steady:rust": [
+            "2199020109825"
+          ]
+        }
+      },
+      "retention": {
+        "match": true,
+        "expected_single_checksum": "12834570240",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "12834570240"
+          ],
+          "steady:kotlin-jvm": [
+            "12834570240"
+          ],
+          "steady:kotlin-native": [
+            "12834570240"
+          ],
+          "steady:rust": [
+            "12834570240"
+          ]
+        }
+      },
+      "gc_stress": {
+        "match": true,
+        "expected_single_checksum": "-693351223566158875",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "-693351223566158875"
+          ],
+          "steady:kotlin-jvm": [
+            "-693351223566158875"
+          ],
+          "steady:kotlin-native": [
+            "-693351223566158875"
+          ],
+          "steady:rust": [
+            "-693351223566158875"
+          ]
+        }
+      },
+      "parallel_cpu_w1": {
+        "match": true,
+        "expected_single_checksum": "179164224",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-native": [
+            "179164224"
+          ],
+          "steady:rust": [
+            "179164224"
+          ]
+        }
+      },
+      "parallel_cpu_w2": {
+        "match": true,
+        "expected_single_checksum": "179164224",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-native": [
+            "179164224"
+          ],
+          "steady:rust": [
+            "179164224"
+          ]
+        }
+      },
+      "parallel_cpu_w4": {
+        "match": true,
+        "expected_single_checksum": "179164224",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-native": [
+            "179164224"
+          ],
+          "steady:rust": [
+            "179164224"
+          ]
+        }
+      },
+      "parallel_cpu_w6": {
+        "match": true,
+        "expected_single_checksum": "179164224",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-native": [
+            "179164224"
+          ],
+          "steady:rust": [
+            "179164224"
+          ]
+        }
+      },
+      "parallel_cpu_w8": {
+        "match": true,
+        "expected_single_checksum": "179164224",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-jvm": [
+            "179164224"
+          ],
+          "steady:kotlin-native": [
+            "179164224"
+          ],
+          "steady:rust": [
+            "179164224"
+          ]
+        }
+      },
+      "producer_consumer": {
+        "match": true,
+        "expected_single_checksum": "19999900000:200000",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "19999900000:200000"
+          ],
+          "steady:kotlin-jvm": [
+            "19999900000:200000"
+          ],
+          "steady:kotlin-native": [
+            "19999900000:200000"
+          ],
+          "steady:rust": [
+            "19999900000:200000"
+          ]
+        }
+      },
+      "shared_workload": {
+        "match": true,
+        "expected_single_checksum": "12000000",
+        "by_source": {
+          "cold_jvm:kotlin-jvm": [
+            "12000000"
+          ],
+          "steady:kotlin-jvm": [
+            "12000000"
+          ],
+          "steady:kotlin-native": [
+            "12000000"
+          ],
+          "steady:rust": [
+            "12000000"
+          ]
+        }
+      }
+    },
+    "startup": {
+      "match": true,
+      "expected_single_checksum": "196418",
+      "by_tech": {
+        "kotlin-jvm": [
+          "196418"
+        ],
+        "kotlin-native": [
+          "196418"
+        ],
+        "rust": [
+          "196418"
+        ]
+      }
+    },
+    "all_match": true
+  },
+  "comparison": {
+    "cases": {
+      "fib": {
+        "group": "CPU",
+        "medians_ms": {
+          "kotlin-jvm": 491.928377,
+          "kotlin-native": 305.173184,
+          "rust": 241.087213
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 2.0404581847316807,
+          "kotlin-native": 1.2658206970105876,
+          "rust": 1.0
+        }
+      },
+      "primes": {
+        "group": "CPU",
+        "medians_ms": {
+          "kotlin-jvm": 269.196521,
+          "kotlin-native": 255.903983,
+          "rust": 236.851846
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.1365607891441134,
+          "kotlin-native": 1.0804390479608084,
+          "rust": 1.0
+        }
+      },
+      "matmul": {
+        "group": "CPU",
+        "medians_ms": {
+          "kotlin-jvm": 295.738112,
+          "kotlin-native": 805.497045,
+          "rust": 240.917558
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.2275490190714948,
+          "kotlin-native": 3.3434551291608225,
+          "rust": 1.0
+        }
+      },
+      "sort": {
+        "group": "CPU",
+        "medians_ms": {
+          "kotlin-jvm": 132.770519,
+          "kotlin-native": 141.744232,
+          "rust": 127.714125
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.0395915017230868,
+          "kotlin-native": 1.10985556217842,
+          "rust": 1.0
+        }
+      },
+      "hash": {
+        "group": "CPU",
+        "medians_ms": {
+          "kotlin-jvm": 251.747385,
+          "kotlin-native": 252.002192,
+          "rust": 251.520751
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.0009010548795634,
+          "kotlin-native": 1.0019141203979627,
+          "rust": 1.0
+        }
+      },
+      "alloc_objects": {
+        "group": "Memory",
+        "medians_ms": {
+          "kotlin-jvm": 204.763039,
+          "kotlin-native": 327.827955,
+          "rust": 40.566845
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 5.047546561730398,
+          "kotlin-native": 8.081179470575046,
+          "rust": 1.0
+        }
+      },
+      "collections": {
+        "group": "Memory",
+        "medians_ms": {
+          "kotlin-jvm": 262.280569,
+          "kotlin-native": 314.365094,
+          "rust": 20.032889
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 13.09249849085671,
+          "kotlin-native": 15.692449251827831,
+          "rust": 1.0
+        }
+      },
+      "array_primitive": {
+        "group": "Memory",
+        "medians_ms": {
+          "kotlin-jvm": 26.655753,
+          "kotlin-native": 55.166657,
+          "rust": 28.118481
+        },
+        "fastest": [
+          "kotlin-jvm"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.0,
+          "kotlin-native": 2.0695966457972506,
+          "rust": 1.0548747581807199
+        }
+      },
+      "object_graph": {
+        "group": "Memory",
+        "medians_ms": {
+          "kotlin-jvm": 33.506679,
+          "kotlin-native": 130.267853,
+          "rust": 94.197765
+        },
+        "fastest": [
+          "kotlin-jvm"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.0,
+          "kotlin-native": 3.8878175005048994,
+          "rust": 2.811313081788858
+        }
+      },
+      "retention": {
+        "group": "Memory",
+        "medians_ms": {
+          "kotlin-jvm": 60.807193,
+          "kotlin-native": 130.696967,
+          "rust": 64.239713
+        },
+        "fastest": [
+          "kotlin-jvm"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.0,
+          "kotlin-native": 2.149366884934156,
+          "rust": 1.0564492427729726
+        }
+      },
+      "gc_stress": {
+        "group": "Memory",
+        "medians_ms": {
+          "kotlin-jvm": 532.266181,
+          "kotlin-native": 808.328896,
+          "rust": 71.209355
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 7.4746665097584435,
+          "kotlin-native": 11.351442461457486,
+          "rust": 1.0
+        }
+      },
+      "parallel_cpu_w1": {
+        "group": "Concurrency",
+        "medians_ms": {
+          "kotlin-jvm": 860.945251,
+          "kotlin-native": 532.940029,
+          "rust": 426.703069
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 2.017668288671249,
+          "kotlin-native": 1.248971633245975,
+          "rust": 1.0
+        }
+      },
+      "parallel_cpu_w2": {
+        "group": "Concurrency",
+        "medians_ms": {
+          "kotlin-jvm": 530.170781,
+          "kotlin-native": 330.14311,
+          "rust": 259.324827
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 2.044427396841568,
+          "kotlin-native": 1.2730871695520303,
+          "rust": 1.0
+        }
+      },
+      "parallel_cpu_w4": {
+        "group": "Concurrency",
+        "medians_ms": {
+          "kotlin-jvm": 266.174473,
+          "kotlin-native": 165.505329,
+          "rust": 129.570015
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 2.054290670569112,
+          "kotlin-native": 1.2773428250355607,
+          "rust": 1.0
+        }
+      },
+      "parallel_cpu_w6": {
+        "group": "Concurrency",
+        "medians_ms": {
+          "kotlin-jvm": 177.737573,
+          "kotlin-native": 110.920598,
+          "rust": 91.749369
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.937207579051579,
+          "kotlin-native": 1.208952161839936,
+          "rust": 1.0
+        }
+      },
+      "parallel_cpu_w8": {
+        "group": "Concurrency",
+        "medians_ms": {
+          "kotlin-jvm": 144.956145,
+          "kotlin-native": 108.769587,
+          "rust": 88.566565
+        },
+        "fastest": [
+          "rust"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.636691509939445,
+          "kotlin-native": 1.2281111613620783,
+          "rust": 1.0
+        }
+      },
+      "producer_consumer": {
+        "group": "Concurrency",
+        "medians_ms": {
+          "kotlin-jvm": 10.156585,
+          "kotlin-native": 75.798939,
+          "rust": 191.085499
+        },
+        "fastest": [
+          "kotlin-jvm"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.0,
+          "kotlin-native": 7.463033982386797,
+          "rust": 18.813951638272115
+        }
+      },
+      "shared_workload": {
+        "group": "Concurrency",
+        "medians_ms": {
+          "kotlin-jvm": 110.531189,
+          "kotlin-native": 106.244603,
+          "rust": 113.196447
+        },
+        "fastest": [
+          "kotlin-native"
+        ],
+        "relative_to_fastest": {
+          "kotlin-jvm": 1.0403463882301862,
+          "kotlin-native": 1.0,
+          "rust": 1.0654324436602207
+        }
+      }
+    },
+    "wins": {
+      "CPU": {
+        "kotlin-jvm": 0,
+        "kotlin-native": 0,
+        "rust": 5
+      },
+      "Memory": {
+        "kotlin-jvm": 3,
+        "kotlin-native": 0,
+        "rust": 3
+      },
+      "Concurrency": {
+        "kotlin-jvm": 1,
+        "kotlin-native": 1,
+        "rust": 5
+      },
+      "All": {
+        "kotlin-jvm": 4,
+        "kotlin-native": 1,
+        "rust": 13
+      }
+    },
+    "geomean_relative_to_fastest": {
+      "All": {
+        "kotlin-jvm": 1.8038741137440506,
+        "kotlin-native": 2.2834549314469226,
+        "rust": 1.2585976811454
+      },
+      "CPU": {
+        "kotlin-jvm": 1.2425750123076953,
+        "kotlin-native": 1.3843725670786569,
+        "rust": 1.0
+      },
+      "Memory": {
+        "kotlin-jvm": 2.8115713846470967,
+        "kotlin-native": 5.403640467445063,
+        "rust": 1.2096501723861894
+      },
+      "Concurrency": {
+        "kotlin-jvm": 1.6092710060340811,
+        "kotlin-native": 1.5602094881157214,
+        "rust": 1.534619981680691
+      }
+    }
+  },
+  "steady": [
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "fib",
+      "checksum": "102334155",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 492.0020430769231,
+        "median": 491.928377,
+        "min": 491.180612,
+        "max": 493.22323,
+        "p95": 493.113469,
+        "stdev": 0.6798623070817936
+      },
+      "mean_max_rss_mb": 56.76772836538461,
+      "median_max_rss_mb": 57.515625,
+      "max_max_rss_mb": 57.79296875,
+      "mean_wall_ms": 3043.828048923077,
+      "mean_cpu_user_ms": 3034.176076923077,
+      "mean_cpu_sys_ms": 29.731999999999996,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.001224,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "fib",
+      "checksum": "102334155",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 305.5571336923077,
+        "median": 305.173184,
+        "min": 303.434529,
+        "max": 309.924526,
+        "p95": 308.24121160000004,
+        "stdev": 1.7522444052907526
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 1225.7766915384616,
+      "mean_cpu_user_ms": 1216.7214615384614,
+      "mean_cpu_sys_ms": 2.129923076923077,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "fib",
+      "checksum": "102334155",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 243.691902,
+        "median": 241.087213,
+        "min": 237.103016,
+        "max": 261.61249,
+        "p95": 257.4203794,
+        "stdev": 7.264663926629616
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 987.4028813846154,
+      "mean_cpu_user_ms": 982.2238461538461,
+      "mean_cpu_sys_ms": 0.6781538461538461,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "primes",
+      "checksum": "1857859:26942805919966:30000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 274.06291176923077,
+        "median": 269.196521,
+        "min": 256.970015,
+        "max": 313.129231,
+        "p95": 300.41905299999996,
+        "stdev": 15.856578796114729
+      },
+      "mean_max_rss_mb": 233.59134615384616,
+      "median_max_rss_mb": 233.95703125,
+      "max_max_rss_mb": 236.23046875,
+      "mean_wall_ms": 1721.7344050000002,
+      "mean_cpu_user_ms": 1646.7062307692308,
+      "mean_cpu_sys_ms": 131.10976923076922,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 30.001264,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "primes",
+      "checksum": "1857859:26942805919966:30000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 260.73840092307694,
+        "median": 255.903983,
+        "min": 244.185381,
+        "max": 284.862039,
+        "p95": 284.50213019999995,
+        "stdev": 14.022255080595762
+      },
+      "mean_max_rss_mb": 61.76682692307692,
+      "median_max_rss_mb": 61.75,
+      "max_max_rss_mb": 61.9296875,
+      "mean_wall_ms": 1044.1574633846153,
+      "mean_cpu_user_ms": 1005.3384615384615,
+      "mean_cpu_sys_ms": 21.598,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "primes",
+      "checksum": "1857859:26942805919966:30000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 237.40928038461536,
+        "median": 236.851846,
+        "min": 224.768095,
+        "max": 264.060845,
+        "p95": 250.43494879999997,
+        "stdev": 9.450293652348314
+      },
+      "mean_max_rss_mb": 30.68359375,
+      "median_max_rss_mb": 30.68359375,
+      "max_max_rss_mb": 30.75390625,
+      "mean_wall_ms": 964.3116146153845,
+      "mean_cpu_user_ms": 930.6743076923077,
+      "mean_cpu_sys_ms": 15.932461538461537,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "matmul",
+      "checksum": "6694",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 297.0291476153846,
+        "median": 295.738112,
+        "min": 282.139065,
+        "max": 313.067415,
+        "p95": 312.73469939999995,
+        "stdev": 9.927077649554143
+      },
+      "mean_max_rss_mb": 148.60697115384616,
+      "median_max_rss_mb": 148.90234375,
+      "max_max_rss_mb": 149.46484375,
+      "mean_wall_ms": 2176.5653635384615,
+      "mean_cpu_user_ms": 2179.154692307692,
+      "mean_cpu_sys_ms": 41.53061538461538,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 12.584176,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "matmul",
+      "checksum": "6694",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 805.5173583076922,
+        "median": 805.497045,
+        "min": 800.95272,
+        "max": 811.222986,
+        "p95": 809.1187224,
+        "stdev": 2.7903739482191905
+      },
+      "mean_max_rss_mb": 27.78094951923077,
+      "median_max_rss_mb": 27.80078125,
+      "max_max_rss_mb": 27.8359375,
+      "mean_wall_ms": 3232.0368361538463,
+      "mean_cpu_user_ms": 3189.273923076923,
+      "mean_cpu_sys_ms": 19.48069230769231,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "matmul",
+      "checksum": "6694",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 245.8192063846154,
+        "median": 240.917558,
+        "min": 230.267182,
+        "max": 272.734616,
+        "p95": 269.279774,
+        "stdev": 14.289413658172343
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 956.6315680769231,
+      "mean_cpu_user_ms": 926.0905384615385,
+      "mean_cpu_sys_ms": 20.00776923076923,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "sort",
+      "checksum": "5158018302696482617",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 132.38933076923078,
+        "median": 132.770519,
+        "min": 129.450686,
+        "max": 133.85014,
+        "p95": 133.8275692,
+        "stdev": 1.3539858400834672
+      },
+      "mean_max_rss_mb": 106.31670673076923,
+      "median_max_rss_mb": 106.46875,
+      "max_max_rss_mb": 107.2265625,
+      "mean_wall_ms": 922.920784,
+      "mean_cpu_user_ms": 994.857923076923,
+      "mean_cpu_sys_ms": 35.150461538461535,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 8.001776,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "sort",
+      "checksum": "5158018302696482617",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 141.85980130769232,
+        "median": 141.744232,
+        "min": 141.48629,
+        "max": 142.501444,
+        "p95": 142.4382268,
+        "stdev": 0.3464584353642781
+      },
+      "mean_max_rss_mb": 19.103665865384617,
+      "median_max_rss_mb": 19.0625,
+      "max_max_rss_mb": 19.23828125,
+      "mean_wall_ms": 572.2492413076923,
+      "mean_cpu_user_ms": 560.1225384615384,
+      "mean_cpu_sys_ms": 10.899076923076922,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "sort",
+      "checksum": "5158018302696482617",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 127.81844623076924,
+        "median": 127.714125,
+        "min": 127.243926,
+        "max": 128.197744,
+        "p95": 128.192488,
+        "stdev": 0.29598307030897325
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 515.5058235384615,
+      "mean_cpu_user_ms": 509.50815384615385,
+      "mean_cpu_sys_ms": 3.7351538461538456,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "hash",
+      "checksum": "86179d1e8d07b765",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 252.0696576153846,
+        "median": 251.747385,
+        "min": 251.49047,
+        "max": 253.619101,
+        "p95": 253.5606478,
+        "stdev": 0.7354135978389503
+      },
+      "mean_max_rss_mb": 88.25270432692308,
+      "median_max_rss_mb": 87.828125,
+      "max_max_rss_mb": 89.9609375,
+      "mean_wall_ms": 1625.2568153846153,
+      "mean_cpu_user_ms": 1633.352846153846,
+      "mean_cpu_sys_ms": 33.35492307692307,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.00156,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "hash",
+      "checksum": "86179d1e8d07b765",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 252.25521569230767,
+        "median": 252.002192,
+        "min": 251.804674,
+        "max": 253.849947,
+        "p95": 253.8094998,
+        "stdev": 0.7010701536700118
+      },
+      "mean_max_rss_mb": 36.53275240384615,
+      "median_max_rss_mb": 36.54296875,
+      "max_max_rss_mb": 36.59765625,
+      "mean_wall_ms": 1049.2337876153847,
+      "mean_cpu_user_ms": 1036.3977692307692,
+      "mean_cpu_sys_ms": 7.437615384615384,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "hash",
+      "checksum": "86179d1e8d07b765",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 251.56405384615385,
+        "median": 251.520751,
+        "min": 251.369775,
+        "max": 251.814866,
+        "p95": 251.7619838,
+        "stdev": 0.13084872245386225
+      },
+      "mean_max_rss_mb": 34.11748798076923,
+      "median_max_rss_mb": 34.125,
+      "max_max_rss_mb": 34.1796875,
+      "mean_wall_ms": 1027.4776082307692,
+      "mean_cpu_user_ms": 1019.1097692307692,
+      "mean_cpu_sys_ms": 4.506153846153846,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "alloc_objects",
+      "checksum": "3133750222618395877",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 196.04836153846156,
+        "median": 204.763039,
+        "min": 123.161792,
+        "max": 226.893424,
+        "p95": 219.7905442,
+        "stdev": 32.98022997569867
+      },
+      "mean_max_rss_mb": 1348.9435096153845,
+      "median_max_rss_mb": 1395.37109375,
+      "max_max_rss_mb": 1430.43359375,
+      "mean_wall_ms": 1636.1686635384615,
+      "mean_cpu_user_ms": 6070.1187692307685,
+      "mean_cpu_sys_ms": 1767.6816923076924,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 360.001248,
+      "mean_jvm_gc_count_delta": 3.8461538461538463,
+      "mean_jvm_gc_time_ms_delta": 88.38461538461539
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "alloc_objects",
+      "checksum": "3133750222618395877",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 327.5444653076923,
+        "median": 327.827955,
+        "min": 320.107115,
+        "max": 331.986793,
+        "p95": 331.8589834,
+        "stdev": 3.5484087784236524
+      },
+      "mean_max_rss_mb": 461.87950721153845,
+      "median_max_rss_mb": 461.8515625,
+      "max_max_rss_mb": 462.0546875,
+      "mean_wall_ms": 1294.581993,
+      "mean_cpu_user_ms": 997.3683076923078,
+      "mean_cpu_sys_ms": 642.7679230769231,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "alloc_objects",
+      "checksum": "3133750222618395877",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 40.660803692307695,
+        "median": 40.566845,
+        "min": 39.73024,
+        "max": 41.587731,
+        "p95": 41.4154146,
+        "stdev": 0.5504263933965765
+      },
+      "mean_max_rss_mb": 154.71394230769232,
+      "median_max_rss_mb": 154.7109375,
+      "max_max_rss_mb": 154.7734375,
+      "mean_wall_ms": 165.22939215384616,
+      "mean_cpu_user_ms": 82.71538461538461,
+      "mean_cpu_sys_ms": 79.58853846153846,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "collections",
+      "checksum": "49999995000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 261.24492984615387,
+        "median": 262.280569,
+        "min": 184.255669,
+        "max": 410.503482,
+        "p95": 368.9674997999999,
+        "stdev": 62.980550248292836
+      },
+      "mean_max_rss_mb": 988.2956730769231,
+      "median_max_rss_mb": 893.609375,
+      "max_max_rss_mb": 1252.171875,
+      "mean_wall_ms": 1560.837054076923,
+      "mean_cpu_user_ms": 4926.216846153847,
+      "mean_cpu_sys_ms": 1753.620846153846,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 279.998024,
+      "mean_jvm_gc_count_delta": 4.384615384615385,
+      "mean_jvm_gc_time_ms_delta": 132.30769230769232
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "collections",
+      "checksum": "49999995000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 326.77848138461536,
+        "median": 314.365094,
+        "min": 302.009291,
+        "max": 389.58654,
+        "p95": 372.08585519999997,
+        "stdev": 26.42352463839301
+      },
+      "mean_max_rss_mb": 488.78455528846155,
+      "median_max_rss_mb": 488.63671875,
+      "max_max_rss_mb": 489.77734375,
+      "mean_wall_ms": 1683.642636923077,
+      "mean_cpu_user_ms": 1507.2513076923076,
+      "mean_cpu_sys_ms": 523.7576153846154,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "collections",
+      "checksum": "49999995000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 23.10056330769231,
+        "median": 20.032889,
+        "min": 18.630874,
+        "max": 54.026161,
+        "p95": 39.14849079999996,
+        "stdev": 9.69381819823464
+      },
+      "mean_max_rss_mb": 78.4092548076923,
+      "median_max_rss_mb": 78.40625,
+      "max_max_rss_mb": 78.47265625,
+      "mean_wall_ms": 94.61083592307692,
+      "mean_cpu_user_ms": 37.82153846153846,
+      "mean_cpu_sys_ms": 54.908,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "array_primitive",
+      "checksum": "17179863807842816",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 26.87496876923077,
+        "median": 26.655753,
+        "min": 25.671106,
+        "max": 28.364952,
+        "p95": 28.2908226,
+        "stdev": 0.9691084201602652
+      },
+      "mean_max_rss_mb": 182.89483173076923,
+      "median_max_rss_mb": 182.90234375,
+      "max_max_rss_mb": 183.2578125,
+      "mean_wall_ms": 275.243247,
+      "mean_cpu_user_ms": 279.6406153846154,
+      "mean_cpu_sys_ms": 56.36807692307692,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 128.001248,
+      "mean_jvm_gc_count_delta": 1.0,
+      "mean_jvm_gc_time_ms_delta": 0.8461538461538461
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "array_primitive",
+      "checksum": "17179863807842816",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 55.356886230769234,
+        "median": 55.166657,
+        "min": 39.246941,
+        "max": 69.133984,
+        "p95": 68.8722868,
+        "stdev": 8.701662612705059
+      },
+      "mean_max_rss_mb": 248.08834134615384,
+      "median_max_rss_mb": 248.08203125,
+      "max_max_rss_mb": 248.2421875,
+      "mean_wall_ms": 206.70621692307694,
+      "mean_cpu_user_ms": 102.39184615384616,
+      "mean_cpu_sys_ms": 111.96753846153845,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "array_primitive",
+      "checksum": "17179863807842816",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 28.564423846153847,
+        "median": 28.118481,
+        "min": 26.16468,
+        "max": 33.016045,
+        "p95": 31.834640199999996,
+        "stdev": 1.7841738813124333
+      },
+      "mean_max_rss_mb": 124.1670673076923,
+      "median_max_rss_mb": 124.15234375,
+      "max_max_rss_mb": 124.24609375,
+      "mean_wall_ms": 115.77324453846154,
+      "mean_cpu_user_ms": 47.6266923076923,
+      "mean_cpu_sys_ms": 65.69807692307691,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "object_graph",
+      "checksum": "2199020109825",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 31.94851646153846,
+        "median": 33.506679,
+        "min": 22.810714,
+        "max": 43.593744,
+        "p95": 39.96128339999999,
+        "stdev": 6.16314586281989
+      },
+      "mean_max_rss_mb": 328.13822115384613,
+      "median_max_rss_mb": 335.7265625,
+      "max_max_rss_mb": 340.49609375,
+      "mean_wall_ms": 371.9207650769231,
+      "mean_cpu_user_ms": 632.6023076923077,
+      "mean_cpu_sys_ms": 842.1095384615384,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 67.11008,
+      "mean_jvm_gc_count_delta": 0.07692307692307693,
+      "mean_jvm_gc_time_ms_delta": 1.6153846153846154
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "object_graph",
+      "checksum": "2199020109825",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 122.7819156153846,
+        "median": 130.267853,
+        "min": 92.307197,
+        "max": 171.650673,
+        "p95": 163.0710504,
+        "stdev": 27.045650465706835
+      },
+      "mean_max_rss_mb": 124.61298076923077,
+      "median_max_rss_mb": 114.9921875,
+      "max_max_rss_mb": 140.75,
+      "mean_wall_ms": 524.054607,
+      "mean_cpu_user_ms": 439.25123076923074,
+      "mean_cpu_sys_ms": 157.49646153846155,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "object_graph",
+      "checksum": "2199020109825",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 94.48657753846153,
+        "median": 94.197765,
+        "min": 92.34834,
+        "max": 98.485286,
+        "p95": 96.75689,
+        "stdev": 1.606698989272292
+      },
+      "mean_max_rss_mb": 66.05528846153847,
+      "median_max_rss_mb": 66.0546875,
+      "max_max_rss_mb": 66.12109375,
+      "mean_wall_ms": 402.62622284615384,
+      "mean_cpu_user_ms": 267.64884615384614,
+      "mean_cpu_sys_ms": 132.01661538461536,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "retention",
+      "checksum": "12834570240",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 60.97391353846154,
+        "median": 60.807193,
+        "min": 60.231067,
+        "max": 62.166235,
+        "p95": 61.8233488,
+        "stdev": 0.5749006572179252
+      },
+      "mean_max_rss_mb": 290.91346153846155,
+      "median_max_rss_mb": 290.90234375,
+      "max_max_rss_mb": 291.21875,
+      "mean_wall_ms": 521.7536855384616,
+      "mean_cpu_user_ms": 506.4353846153846,
+      "mean_cpu_sys_ms": 78.01061538461538,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 100.665496,
+      "mean_jvm_gc_count_delta": 1.0,
+      "mean_jvm_gc_time_ms_delta": 1.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "retention",
+      "checksum": "12834570240",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 132.23260592307693,
+        "median": 130.696967,
+        "min": 129.626047,
+        "max": 136.57696,
+        "p95": 136.450201,
+        "stdev": 2.692913932633955
+      },
+      "mean_max_rss_mb": 132.06881009615384,
+      "median_max_rss_mb": 132.046875,
+      "max_max_rss_mb": 132.265625,
+      "mean_wall_ms": 535.398259,
+      "mean_cpu_user_ms": 338.8841538461538,
+      "mean_cpu_sys_ms": 201.89953846153847,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "retention",
+      "checksum": "12834570240",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 64.113463,
+        "median": 64.239713,
+        "min": 60.47203,
+        "max": 71.921572,
+        "p95": 68.25931059999999,
+        "stdev": 2.881900797048798
+      },
+      "mean_max_rss_mb": 98.19381009615384,
+      "median_max_rss_mb": 98.19140625,
+      "max_max_rss_mb": 98.22265625,
+      "mean_wall_ms": 258.5841270769231,
+      "mean_cpu_user_ms": 72.20515384615383,
+      "mean_cpu_sys_ms": 183.7516923076923,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "gc_stress",
+      "checksum": "-693351223566158875",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 540.2369237692308,
+        "median": 532.266181,
+        "min": 486.278645,
+        "max": 626.364886,
+        "p95": 615.9648658,
+        "stdev": 39.981866674138686
+      },
+      "mean_max_rss_mb": 1214.6790865384614,
+      "median_max_rss_mb": 1170.203125,
+      "max_max_rss_mb": 1330.85546875,
+      "mean_wall_ms": 3403.8268673846155,
+      "mean_cpu_user_ms": 14715.710923076924,
+      "mean_cpu_sys_ms": 4803.2539230769235,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 864.001616,
+      "mean_jvm_gc_count_delta": 9.23076923076923,
+      "mean_jvm_gc_time_ms_delta": 316.0769230769231
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "gc_stress",
+      "checksum": "-693351223566158875",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 810.8747169230769,
+        "median": 808.328896,
+        "min": 769.164857,
+        "max": 865.961799,
+        "p95": 848.2201601999999,
+        "stdev": 25.692366280363135
+      },
+      "mean_max_rss_mb": 71.24879807692308,
+      "median_max_rss_mb": 71.2890625,
+      "max_max_rss_mb": 72.453125,
+      "mean_wall_ms": 3276.766761,
+      "mean_cpu_user_ms": 2773.3536153846153,
+      "mean_cpu_sys_ms": 1522.9978461538462,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "gc_stress",
+      "checksum": "-693351223566158875",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 71.3036656923077,
+        "median": 71.209355,
+        "min": 69.467398,
+        "max": 73.861063,
+        "p95": 73.7529004,
+        "stdev": 1.4232104156368546
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 290.3028797692308,
+      "mean_cpu_user_ms": 280.1701538461538,
+      "mean_cpu_sys_ms": 5.167,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w1",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 861.9608236153847,
+        "median": 860.945251,
+        "min": 860.223343,
+        "max": 866.730526,
+        "p95": 865.7610238,
+        "stdev": 2.1941767867151194
+      },
+      "mean_max_rss_mb": 57.28996394230769,
+      "median_max_rss_mb": 57.19140625,
+      "max_max_rss_mb": 58.35546875,
+      "mean_wall_ms": 5258.682734846154,
+      "mean_cpu_user_ms": 5242.458538461538,
+      "mean_cpu_sys_ms": 32.392538461538464,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.001568,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "parallel_cpu_w1",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 533.3415945384615,
+        "median": 532.940029,
+        "min": 531.097101,
+        "max": 536.793235,
+        "p95": 536.525836,
+        "stdev": 1.9940122101943767
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 2137.162590230769,
+      "mean_cpu_user_ms": 2124.830923076923,
+      "mean_cpu_sys_ms": 2.818230769230769,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "parallel_cpu_w1",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 427.76653461538467,
+        "median": 426.703069,
+        "min": 416.620292,
+        "max": 449.332931,
+        "p95": 441.2032562,
+        "stdev": 9.148993670782803
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 1711.9110646153847,
+      "mean_cpu_user_ms": 1702.9666923076923,
+      "mean_cpu_sys_ms": 1.6768461538461539,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w2",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 530.9427821538461,
+        "median": 530.170781,
+        "min": 529.707461,
+        "max": 533.018873,
+        "p95": 532.9621106,
+        "stdev": 1.3238630853098534
+      },
+      "mean_max_rss_mb": 56.81009615384615,
+      "median_max_rss_mb": 56.66796875,
+      "max_max_rss_mb": 57.8828125,
+      "mean_wall_ms": 3273.817080307693,
+      "mean_cpu_user_ms": 5220.236846153846,
+      "mean_cpu_sys_ms": 46.33076923076923,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.001888,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "parallel_cpu_w2",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 329.9185716153846,
+        "median": 330.14311,
+        "min": 328.589925,
+        "max": 332.415711,
+        "p95": 331.3344924,
+        "stdev": 1.0437623243272762
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 1324.0255055384614,
+      "mean_cpu_user_ms": 2130.476230769231,
+      "mean_cpu_sys_ms": 2.893307692307692,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "parallel_cpu_w2",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 263.0413065384615,
+        "median": 259.324827,
+        "min": 255.962995,
+        "max": 278.516703,
+        "p95": 278.32108020000004,
+        "stdev": 8.079056371278531
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 1054.8017394615383,
+      "mean_cpu_user_ms": 1697.6008461538463,
+      "mean_cpu_sys_ms": 2.125076923076923,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w4",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 266.2177709230769,
+        "median": 266.174473,
+        "min": 264.98798,
+        "max": 267.238973,
+        "p95": 267.1918094,
+        "stdev": 0.7248288282180188
+      },
+      "mean_max_rss_mb": 58.66766826923077,
+      "median_max_rss_mb": 58.91796875,
+      "max_max_rss_mb": 60.453125,
+      "mean_wall_ms": 1689.5714306153845,
+      "mean_cpu_user_ms": 5242.277615384615,
+      "mean_cpu_sys_ms": 36.02492307692308,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.00252,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "parallel_cpu_w4",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 165.6112576923077,
+        "median": 165.505329,
+        "min": 164.478557,
+        "max": 166.520353,
+        "p95": 166.4902846,
+        "stdev": 0.6670766914959887
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 676.130056,
+      "mean_cpu_user_ms": 2151.716538461538,
+      "mean_cpu_sys_ms": 2.9728461538461537,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "parallel_cpu_w4",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 131.28024869230768,
+        "median": 129.570015,
+        "min": 128.365407,
+        "max": 138.032818,
+        "p95": 136.6889158,
+        "stdev": 3.25555709396923
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 535.027596076923,
+      "mean_cpu_user_ms": 1708.1973846153846,
+      "mean_cpu_sys_ms": 2.209076923076923,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w6",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 178.6654143846154,
+        "median": 177.737573,
+        "min": 177.344237,
+        "max": 187.446903,
+        "p95": 183.2628264,
+        "stdev": 2.7605194779282476
+      },
+      "mean_max_rss_mb": 58.90564903846154,
+      "median_max_rss_mb": 58.79296875,
+      "max_max_rss_mb": 60.37890625,
+      "mean_wall_ms": 1166.5386580769232,
+      "mean_cpu_user_ms": 5278.841,
+      "mean_cpu_sys_ms": 36.20346153846154,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.003152,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "parallel_cpu_w6",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 112.53695161538461,
+        "median": 110.920598,
+        "min": 109.664586,
+        "max": 133.939144,
+        "p95": 120.67329939999996,
+        "stdev": 6.462572838698372
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 457.7724296153846,
+      "mean_cpu_user_ms": 2164.7373076923077,
+      "mean_cpu_sys_ms": 3.659153846153846,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "parallel_cpu_w6",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 91.90175723076922,
+        "median": 91.749369,
+        "min": 85.874085,
+        "max": 110.527793,
+        "p95": 104.42558659999999,
+        "stdev": 6.863512287633355
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 365.10929923076924,
+      "mean_cpu_user_ms": 1717.9976923076924,
+      "mean_cpu_sys_ms": 3.1212307692307695,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w8",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 145.44752384615384,
+        "median": 144.956145,
+        "min": 141.078269,
+        "max": 156.20339,
+        "p95": 149.96136199999998,
+        "stdev": 3.4922977896619614
+      },
+      "mean_max_rss_mb": 60.25150240384615,
+      "median_max_rss_mb": 60.6875,
+      "max_max_rss_mb": 62.61328125,
+      "mean_wall_ms": 961.4281876923077,
+      "mean_cpu_user_ms": 5488.156923076923,
+      "mean_cpu_sys_ms": 54.89830769230769,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.003784,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "parallel_cpu_w8",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 107.14016561538462,
+        "median": 108.769587,
+        "min": 96.585939,
+        "max": 111.46645,
+        "p95": 111.3541072,
+        "stdev": 4.3413903393862885
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 432.8622097692308,
+      "mean_cpu_user_ms": 2481.0680769230767,
+      "mean_cpu_sys_ms": 3.809769230769231,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "parallel_cpu_w8",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 87.19970184615384,
+        "median": 88.566565,
+        "min": 80.798192,
+        "max": 90.828773,
+        "p95": 90.3494714,
+        "stdev": 3.335444536270212
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 346.25328907692307,
+      "mean_cpu_user_ms": 1970.4199999999998,
+      "mean_cpu_sys_ms": 5.912923076923077,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "producer_consumer",
+      "checksum": "19999900000:200000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 10.126513846153845,
+        "median": 10.156585,
+        "min": 9.279899,
+        "max": 10.744268,
+        "p95": 10.629737599999999,
+        "stdev": 0.4113523278640111
+      },
+      "mean_max_rss_mb": 89.9209735576923,
+      "median_max_rss_mb": 89.4140625,
+      "max_max_rss_mb": 92.8046875,
+      "mean_wall_ms": 268.6378396923077,
+      "mean_cpu_user_ms": 426.9316153846154,
+      "mean_cpu_sys_ms": 181.68661538461538,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.012064,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "producer_consumer",
+      "checksum": "19999900000:200000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 75.84851676923077,
+        "median": 75.798939,
+        "min": 70.661788,
+        "max": 79.248332,
+        "p95": 78.4750784,
+        "stdev": 2.171809751218752
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 311.6215823846154,
+      "mean_cpu_user_ms": 351.36323076923077,
+      "mean_cpu_sys_ms": 1477.819230769231,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "producer_consumer",
+      "checksum": "19999900000:200000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 193.31360676923077,
+        "median": 191.085499,
+        "min": 185.97892,
+        "max": 227.403093,
+        "p95": 207.41875019999995,
+        "stdev": 10.579720853277554
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 778.8195591538462,
+      "mean_cpu_user_ms": 1267.8726923076924,
+      "mean_cpu_sys_ms": 3077.194769230769,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "shared_workload",
+      "checksum": "12000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 110.24469261538462,
+        "median": 110.531189,
+        "min": 106.786383,
+        "max": 111.040645,
+        "p95": 110.81363979999999,
+        "stdev": 1.056268409635743
+      },
+      "mean_max_rss_mb": 57.61868990384615,
+      "median_max_rss_mb": 58.37890625,
+      "max_max_rss_mb": 58.7421875,
+      "mean_wall_ms": 787.4880295384615,
+      "mean_cpu_user_ms": 3922.5103076923074,
+      "mean_cpu_sys_ms": 33.58976923076923,
+      "samples": 13,
+      "mean_jvm_alloc_mb": 0.003056,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "steady",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "shared_workload",
+      "checksum": "12000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 106.04144438461539,
+        "median": 106.244603,
+        "min": 101.98944,
+        "max": 107.26794,
+        "p95": 106.9467234,
+        "stdev": 1.264616987142189
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 427.1809121538462,
+      "mean_cpu_user_ms": 2370.0320769230766,
+      "mean_cpu_sys_ms": 3.2736923076923077,
+      "samples": 13
+    },
+    {
+      "mode": "steady",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "shared_workload",
+      "checksum": "12000000",
+      "elapsed_ms": {
+        "n": 13,
+        "mean": 112.39507023076924,
+        "median": 113.196447,
+        "min": 109.032468,
+        "max": 116.142977,
+        "p95": 115.0527878,
+        "stdev": 2.188371472191334
+      },
+      "mean_max_rss_mb": 18.1640625,
+      "median_max_rss_mb": 18.1640625,
+      "max_max_rss_mb": 18.1640625,
+      "mean_wall_ms": 446.44260915384615,
+      "mean_cpu_user_ms": 2385.2251538461537,
+      "mean_cpu_sys_ms": 2.5145384615384616,
+      "samples": 13
+    }
+  ],
+  "cold_jvm": [
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "fib",
+      "checksum": "102334155",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 492.89845833333334,
+        "median": 492.420283,
+        "min": 492.01375,
+        "max": 495.959229,
+        "p95": 495.1090554,
+        "stdev": 1.291927684484312
+      },
+      "mean_max_rss_mb": 57.43012152777778,
+      "median_max_rss_mb": 57.6640625,
+      "max_max_rss_mb": 57.89453125,
+      "mean_wall_ms": 583.5645935555555,
+      "mean_cpu_user_ms": 580.4054444444444,
+      "mean_cpu_sys_ms": 30.99777777777778,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.003136,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "primes",
+      "checksum": "1857859:26942805919966:30000000",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 252.1632616666667,
+        "median": 252.444551,
+        "min": 248.520522,
+        "max": 256.4754,
+        "p95": 256.14605159999996,
+        "stdev": 2.897947036546043
+      },
+      "mean_max_rss_mb": 88.23350694444444,
+      "median_max_rss_mb": 89.32421875,
+      "max_max_rss_mb": 89.49609375,
+      "mean_wall_ms": 341.29774855555553,
+      "mean_cpu_user_ms": 350.76666666666665,
+      "mean_cpu_sys_ms": 32.07233333333333,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 30.202392,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "matmul",
+      "checksum": "6694",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 433.68235544444445,
+        "median": 433.378893,
+        "min": 424.402262,
+        "max": 444.132758,
+        "p95": 442.2925156,
+        "stdev": 6.616090135884018
+      },
+      "mean_max_rss_mb": 71.49565972222223,
+      "median_max_rss_mb": 70.96484375,
+      "max_max_rss_mb": 72.79296875,
+      "mean_wall_ms": 518.0074775555555,
+      "mean_cpu_user_ms": 531.3996666666667,
+      "mean_cpu_sys_ms": 32.871,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 12.586088,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "sort",
+      "checksum": "5158018302696482617",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 158.7883041111111,
+        "median": 160.508414,
+        "min": 148.056828,
+        "max": 166.682547,
+        "p95": 165.9399802,
+        "stdev": 5.968843048163909
+      },
+      "mean_max_rss_mb": 66.04340277777777,
+      "median_max_rss_mb": 66.09375,
+      "max_max_rss_mb": 66.640625,
+      "mean_wall_ms": 247.19606733333336,
+      "mean_cpu_user_ms": 291.26099999999997,
+      "mean_cpu_sys_ms": 31.98766666666667,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 8.003688,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "hash",
+      "checksum": "86179d1e8d07b765",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 259.25301488888886,
+        "median": 258.49178,
+        "min": 258.095918,
+        "max": 261.499563,
+        "p95": 261.2357262,
+        "stdev": 1.352040117032081
+      },
+      "mean_max_rss_mb": 89.13671875,
+      "median_max_rss_mb": 89.6015625,
+      "max_max_rss_mb": 90.09765625,
+      "mean_wall_ms": 364.2628943333333,
+      "mean_cpu_user_ms": 367.24399999999997,
+      "mean_cpu_sys_ms": 34.08577777777778,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.081592,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "alloc_objects",
+      "checksum": "3133750222618395877",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 390.01005988888886,
+        "median": 389.647933,
+        "min": 380.496355,
+        "max": 399.6139,
+        "p95": 398.2502912,
+        "stdev": 5.749776767581103
+      },
+      "mean_max_rss_mb": 496.4626736111111,
+      "median_max_rss_mb": 491.8515625,
+      "max_max_rss_mb": 517.9453125,
+      "mean_wall_ms": 483.91227000000003,
+      "mean_cpu_user_ms": 1366.248111111111,
+      "mean_cpu_sys_ms": 1652.1336666666668,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 360.006736,
+      "mean_jvm_gc_count_delta": 4.0,
+      "mean_jvm_gc_time_ms_delta": 291.55555555555554
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "collections",
+      "checksum": "49999995000000",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 309.80651255555557,
+        "median": 309.833755,
+        "min": 303.558695,
+        "max": 317.929339,
+        "p95": 317.09169660000003,
+        "stdev": 4.852836746273556
+      },
+      "mean_max_rss_mb": 407.5915798611111,
+      "median_max_rss_mb": 405.73828125,
+      "max_max_rss_mb": 425.6484375,
+      "mean_wall_ms": 402.799625,
+      "mean_cpu_user_ms": 981.6071111111111,
+      "mean_cpu_sys_ms": 1265.6874444444445,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 280.0014,
+      "mean_jvm_gc_count_delta": 3.0,
+      "mean_jvm_gc_time_ms_delta": 218.55555555555554
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "array_primitive",
+      "checksum": "17179863807842816",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 35.96751077777778,
+        "median": 35.709941,
+        "min": 35.04986,
+        "max": 37.908869,
+        "p95": 37.3686218,
+        "stdev": 0.8517330351911595
+      },
+      "mean_max_rss_mb": 179.31293402777777,
+      "median_max_rss_mb": 180.14453125,
+      "max_max_rss_mb": 180.56640625,
+      "mean_wall_ms": 122.65573699999999,
+      "mean_cpu_user_ms": 122.88744444444443,
+      "mean_cpu_sys_ms": 35.83,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 128.00316,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "object_graph",
+      "checksum": "2199020109825",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 82.7913821111111,
+        "median": 82.436018,
+        "min": 77.632327,
+        "max": 88.24954,
+        "p95": 88.0801,
+        "stdev": 3.5192758521397343
+      },
+      "mean_max_rss_mb": 148.48220486111111,
+      "median_max_rss_mb": 148.4921875,
+      "max_max_rss_mb": 148.6796875,
+      "mean_wall_ms": 173.31331355555554,
+      "mean_cpu_user_ms": 256.39944444444444,
+      "mean_cpu_sys_ms": 435.56055555555554,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 67.112944,
+      "mean_jvm_gc_count_delta": 1.0,
+      "mean_jvm_gc_time_ms_delta": 59.888888888888886
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "retention",
+      "checksum": "12834570240",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 97.17139433333334,
+        "median": 96.850877,
+        "min": 95.997125,
+        "max": 100.022116,
+        "p95": 99.491038,
+        "stdev": 1.3671232250324954
+      },
+      "mean_max_rss_mb": 201.55642361111111,
+      "median_max_rss_mb": 202.015625,
+      "max_max_rss_mb": 202.37109375,
+      "mean_wall_ms": 185.21781822222223,
+      "mean_cpu_user_ms": 174.684,
+      "mean_cpu_sys_ms": 49.14322222222222,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 100.66752,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "gc_stress",
+      "checksum": "-693351223566158875",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 672.0817693333333,
+        "median": 669.738754,
+        "min": 660.670841,
+        "max": 685.593749,
+        "p95": 684.0914682,
+        "stdev": 8.656039210753384
+      },
+      "mean_max_rss_mb": 790.7209201388889,
+      "median_max_rss_mb": 787.25,
+      "max_max_rss_mb": 807.61328125,
+      "mean_wall_ms": 768.2353555555555,
+      "mean_cpu_user_ms": 2423.840888888889,
+      "mean_cpu_sys_ms": 2040.7125555555556,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 864.007104,
+      "mean_jvm_gc_count_delta": 9.0,
+      "mean_jvm_gc_time_ms_delta": 441.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w1",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 865.5312965555555,
+        "median": 863.859929,
+        "min": 862.968719,
+        "max": 869.906726,
+        "p95": 869.7228512,
+        "stdev": 2.86347865040364
+      },
+      "mean_max_rss_mb": 56.739583333333336,
+      "median_max_rss_mb": 56.62109375,
+      "max_max_rss_mb": 57.8671875,
+      "mean_wall_ms": 947.8442355555557,
+      "mean_cpu_user_ms": 948.1936666666666,
+      "mean_cpu_sys_ms": 31.45522222222222,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.162288,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w2",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 534.6358931111112,
+        "median": 533.954271,
+        "min": 533.449689,
+        "max": 536.836694,
+        "p95": 536.7254012,
+        "stdev": 1.2837041152572108
+      },
+      "mean_max_rss_mb": 57.32769097222222,
+      "median_max_rss_mb": 57.109375,
+      "max_max_rss_mb": 58.01171875,
+      "mean_wall_ms": 621.1467995555555,
+      "mean_cpu_user_ms": 950.6982222222222,
+      "mean_cpu_sys_ms": 30.16911111111111,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.162592,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w4",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 271.4588376666667,
+        "median": 270.663182,
+        "min": 269.509617,
+        "max": 275.5815,
+        "p95": 274.9235076,
+        "stdev": 2.1367581377113676
+      },
+      "mean_max_rss_mb": 58.69965277777778,
+      "median_max_rss_mb": 58.9296875,
+      "max_max_rss_mb": 59.92578125,
+      "mean_wall_ms": 358.0129833333333,
+      "mean_cpu_user_ms": 958.4853333333334,
+      "mean_cpu_sys_ms": 33.18344444444445,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.163208,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w6",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 190.5730172222222,
+        "median": 187.056061,
+        "min": 182.14825,
+        "max": 219.100168,
+        "p95": 208.07227079999998,
+        "stdev": 11.200582180764544
+      },
+      "mean_max_rss_mb": 58.954427083333336,
+      "median_max_rss_mb": 58.83203125,
+      "max_max_rss_mb": 60.2578125,
+      "mean_wall_ms": 278.19181599999996,
+      "mean_cpu_user_ms": 984.6477777777777,
+      "mean_cpu_sys_ms": 32.120888888888885,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.163824,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "parallel_cpu_w8",
+      "checksum": "179164224",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 148.8298958888889,
+        "median": 147.005541,
+        "min": 140.235067,
+        "max": 172.565351,
+        "p95": 162.60407659999998,
+        "stdev": 9.19753647671657
+      },
+      "mean_max_rss_mb": 60.93663194444444,
+      "median_max_rss_mb": 60.96484375,
+      "max_max_rss_mb": 62.14453125,
+      "mean_wall_ms": 234.97766766666666,
+      "mean_cpu_user_ms": 1013.8202222222221,
+      "mean_cpu_sys_ms": 38.312555555555555,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.16444,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "producer_consumer",
+      "checksum": "19999900000:200000",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 101.77003977777778,
+        "median": 102.050858,
+        "min": 97.158464,
+        "max": 107.799688,
+        "p95": 107.64900320000001,
+        "stdev": 3.8922817293112235
+      },
+      "mean_max_rss_mb": 67.11848958333333,
+      "median_max_rss_mb": 67.0625,
+      "max_max_rss_mb": 67.4140625,
+      "mean_wall_ms": 193.21490855555555,
+      "mean_cpu_user_ms": 254.344,
+      "mean_cpu_sys_ms": 92.4011111111111,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.384264,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    },
+    {
+      "mode": "cold_jvm",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "shared_workload",
+      "checksum": "12000000",
+      "elapsed_ms": {
+        "n": 9,
+        "mean": 118.57278711111111,
+        "median": 122.911009,
+        "min": 104.763139,
+        "max": 128.324003,
+        "p95": 127.054221,
+        "stdev": 8.368027618815521
+      },
+      "mean_max_rss_mb": 56.59722222222222,
+      "median_max_rss_mb": 56.16796875,
+      "max_max_rss_mb": 58.43359375,
+      "mean_wall_ms": 200.9155141111111,
+      "mean_cpu_user_ms": 702.7306666666667,
+      "mean_cpu_sys_ms": 31.037999999999997,
+      "samples": 9,
+      "mean_jvm_alloc_mb": 0.066896,
+      "mean_jvm_gc_count_delta": 0.0,
+      "mean_jvm_gc_time_ms_delta": 0.0
+    }
+  ],
+  "startup": [
+    {
+      "mode": "startup",
+      "tech": "kotlin-jvm",
+      "tech_label": "Kotlin/JVM",
+      "case": "startup",
+      "checksum": "196418",
+      "startup_ms": {
+        "n": 25,
+        "mean": 36.41394544,
+        "median": 36.207241,
+        "min": 35.284272,
+        "max": 39.055999,
+        "p95": 37.9655012,
+        "stdev": 0.8886331606810577
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 40.197573320000004,
+        "median": 40.579548,
+        "min": 37.325396,
+        "max": 43.429657,
+        "p95": 42.9125394,
+        "stdev": 1.7575384235247347
+      },
+      "mean_max_rss_mb": 44.82875,
+      "median_max_rss_mb": 44.796875,
+      "mean_cpu_user_ms": 40.0276,
+      "mean_cpu_sys_ms": 20.736720000000002,
+      "samples": 25
+    },
+    {
+      "mode": "startup",
+      "tech": "kotlin-native",
+      "tech_label": "Kotlin/Native",
+      "case": "startup",
+      "checksum": "196418",
+      "startup_ms": {
+        "n": 25,
+        "mean": 2.13013852,
+        "median": 2.040492,
+        "min": 1.909758,
+        "max": 4.040537,
+        "p95": 2.25332,
+        "stdev": 0.4094331245002167
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 2.4714222,
+        "median": 2.386736,
+        "min": 2.240604,
+        "max": 4.409575,
+        "p95": 2.6118882,
+        "stdev": 0.4173308099969975
+      },
+      "mean_max_rss_mb": 18.4140625,
+      "median_max_rss_mb": 18.4140625,
+      "mean_cpu_user_ms": 0.7390799999999998,
+      "mean_cpu_sys_ms": 1.5766,
+      "samples": 25
+    },
+    {
+      "mode": "startup",
+      "tech": "rust",
+      "tech_label": "Rust",
+      "case": "startup",
+      "checksum": "196418",
+      "startup_ms": {
+        "n": 25,
+        "mean": 1.33607792,
+        "median": 1.338914,
+        "min": 1.189837,
+        "max": 1.549587,
+        "p95": 1.4953843999999998,
+        "stdev": 0.09881995692753565
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 1.45093452,
+        "median": 1.446444,
+        "min": 1.288461,
+        "max": 1.670211,
+        "p95": 1.6062248,
+        "stdev": 0.10395995939828628
+      },
+      "mean_max_rss_mb": 18.4140625,
+      "median_max_rss_mb": 18.4140625,
+      "mean_cpu_user_ms": 0.6361199999999999,
+      "mean_cpu_sys_ms": 0.6601599999999999,
+      "samples": 25
+    }
+  ],
+  "build": {
+    "timestamp_utc": "2026-12-20T10:03:23.776991+00:00",
+    "build_repeats": 3,
+    "builds": {
+      "kotlin-jvm": {
+        "runs": [
+          {
+            "compile_s": 5.9623,
+            "package_s": 0.1821,
+            "total_s": 6.1444
+          },
+          {
+            "compile_s": 5.479,
+            "package_s": 0.1753,
+            "total_s": 5.6544
+          },
+          {
+            "compile_s": 5.4883,
+            "package_s": 0.1732,
+            "total_s": 5.6615
+          }
+        ],
+        "total_s": [
+          6.1444,
+          5.6544,
+          5.6615
+        ],
+        "median_total_s": 5.6615,
+        "min_total_s": 5.6544,
+        "max_total_s": 6.1444
+      },
+      "kotlin-native": {
+        "runs": [
+          {
+            "compile_s": 17.4075,
+            "total_s": 17.4075
+          },
+          {
+            "compile_s": 16.9638,
+            "total_s": 16.9638
+          },
+          {
+            "compile_s": 17.2756,
+            "total_s": 17.2756
+          }
+        ],
+        "total_s": [
+          17.4075,
+          16.9638,
+          17.2756
+        ],
+        "median_total_s": 17.2756,
+        "min_total_s": 16.9638,
+        "max_total_s": 17.4075,
+        "gclog_analysis_build_s": 16.6063
+      },
+      "rust": {
+        "runs": [
+          {
+            "compile_s": 3.245,
+            "total_s": 3.245
+          },
+          {
+            "compile_s": 2.8343,
+            "total_s": 2.8343
+          },
+          {
+            "compile_s": 2.8555,
+            "total_s": 2.8555
+          }
+        ],
+        "total_s": [
+          3.245,
+          2.8343,
+          2.8555
+        ],
+        "median_total_s": 2.8555,
+        "min_total_s": 2.8343,
+        "max_total_s": 3.245,
+        "alloc_stats_analysis_build_s": 2.913
+      }
+    },
+    "jvm_runtime": {
+      "jdk_home": "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12.1",
+      "jdk_home_size_bytes": 403908435,
+      "jlink_available": true,
+      "jlink_minimal_runtime_size_bytes": 42236336,
+      "modules": "java.base,java.management,jdk.management"
+    },
+    "artifacts": {
+      "kotlin-jvm": {
+        "fat_jar": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/kotlin-jvm/build/bench-jvm.jar",
+        "fat_jar_bytes": 1807499,
+        "fat_jar_sha256": "31417f334d60b6287846a0ac8b4a6518911e8da6969de89e560c6f9f5f5e9194",
+        "thin_jar_bytes": 13700,
+        "stdlib_jar_bytes": 1804721,
+        "runtime_dependency": "JVM (Java 24 Corretto JDK used); fat JAR embeds kotlin-stdlib",
+        "installed_jdk_size_bytes": 403908435,
+        "minimal_jlink_runtime_size_bytes": 42236336
+      },
+      "kotlin-native": {
+        "executable": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/kotlin-native/build/bench-kotlin-native.kexe",
+        "executable_bytes": 574696,
+        "executable_stripped_bytes": 420528,
+        "executable_sha256": "2b824874071cb842bf8752973c5190a9d5e6a880cfc64a04054ab70e339bd969",
+        "runtime_dependency": "Linux dynamic loader + system libraries listed in ldd",
+        "ldd": [
+          {
+            "name": "libresolv.so.2",
+            "path": "/usr/lib/libresolv.so.2",
+            "size_bytes": 67904,
+            "note": "/usr/lib/libresolv.so.2 (0x00007f07bd861000)"
+          },
+          {
+            "name": "libm.so.6",
+            "path": "/usr/lib/libm.so.6",
+            "size_bytes": 1268336,
+            "note": "/usr/lib/libm.so.6 (0x00007f07bd72a000)"
+          },
+          {
+            "name": "libpthread.so.0",
+            "path": "/usr/lib/libpthread.so.0",
+            "size_bytes": 14360,
+            "note": "/usr/lib/libpthread.so.0 (0x00007f07bd725000)"
+          },
+          {
+            "name": "libutil.so.1",
+            "path": "/usr/lib/libutil.so.1",
+            "size_bytes": 14352,
+            "note": "/usr/lib/libutil.so.1 (0x00007f07bd720000)"
+          },
+          {
+            "name": "libcrypt.so.1",
+            "path": "/usr/lib/libcrypt.so.1",
+            "size_bytes": 190488,
+            "note": "/usr/lib/libcrypt.so.1 (0x00007f07bd6e6000)"
+          },
+          {
+            "name": "librt.so.1",
+            "path": "/usr/lib/librt.so.1",
+            "size_bytes": 14424,
+            "note": "/usr/lib/librt.so.1 (0x00007f07bd6e1000)"
+          },
+          {
+            "name": "libdl.so.2",
+            "path": "/usr/lib/libdl.so.2",
+            "size_bytes": 14352,
+            "note": "/usr/lib/libdl.so.2 (0x00007f07bd6dc000)"
+          },
+          {
+            "name": "libgcc_s.so.1",
+            "path": "/usr/lib/libgcc_s.so.1",
+            "size_bytes": 182512,
+            "note": "/usr/lib/libgcc_s.so.1 (0x00007f07bd6af000)"
+          },
+          {
+            "name": "libc.so.6",
+            "path": "/usr/lib/libc.so.6",
+            "size_bytes": 2215072,
+            "note": "/usr/lib/libc.so.6 (0x00007f07bd400000)"
+          },
+          {
+            "name": "/lib64/ld-linux-x86-64.so.2",
+            "path": "/usr/lib64/ld-linux-x86-64.so.2",
+            "size_bytes": 263152,
+            "note": "/usr/lib64/ld-linux-x86-64.so.2 (0x00007f07bd8aa000)"
+          }
+        ],
+        "ldd_resolved_libs_total_bytes": 4244952,
+        "gclog_analysis_executable_bytes": 579072
+      },
+      "rust": {
+        "executable": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/rust/target/release/bench-rust",
+        "executable_bytes": 446872,
+        "executable_stripped_bytes": 355944,
+        "executable_sha256": "db6245d64d1f29b7c2d2efeed388e2abe239ce524cedcffe527aa3b144727678",
+        "runtime_dependency": "Linux dynamic loader + system libraries listed in ldd",
+        "ldd": [
+          {
+            "name": "libgcc_s.so.1",
+            "path": "/usr/lib/libgcc_s.so.1",
+            "size_bytes": 182512,
+            "note": "/usr/lib/libgcc_s.so.1 (0x00007ff6de215000)"
+          },
+          {
+            "name": "libc.so.6",
+            "path": "/usr/lib/libc.so.6",
+            "size_bytes": 2215072,
+            "note": "/usr/lib/libc.so.6 (0x00007ff6dde00000)"
+          },
+          {
+            "name": "/lib64/ld-linux-x86-64.so.2",
+            "path": "/usr/lib64/ld-linux-x86-64.so.2",
+            "size_bytes": 263152,
+            "note": "/usr/lib64/ld-linux-x86-64.so.2 (0x00007ff6de2d2000)"
+          }
+        ],
+        "ldd_resolved_libs_total_bytes": 2660736,
+        "alloc_stats_analysis_executable_bytes": 462496
+      }
+    }
+  },
+  "gc_summary_file": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/results/gc/gc_summary.json"
+}

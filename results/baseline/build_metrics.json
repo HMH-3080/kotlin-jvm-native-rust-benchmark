@@ -1,0 +1,202 @@
+{
+  "timestamp_utc": "2026-12-20T10:03:23.776991+00:00",
+  "build_repeats": 3,
+  "builds": {
+    "kotlin-jvm": {
+      "runs": [
+        {
+          "compile_s": 5.9623,
+          "package_s": 0.1821,
+          "total_s": 6.1444
+        },
+        {
+          "compile_s": 5.479,
+          "package_s": 0.1753,
+          "total_s": 5.6544
+        },
+        {
+          "compile_s": 5.4883,
+          "package_s": 0.1732,
+          "total_s": 5.6615
+        }
+      ],
+      "total_s": [
+        6.1444,
+        5.6544,
+        5.6615
+      ],
+      "median_total_s": 5.6615,
+      "min_total_s": 5.6544,
+      "max_total_s": 6.1444
+    },
+    "kotlin-native": {
+      "runs": [
+        {
+          "compile_s": 17.4075,
+          "total_s": 17.4075
+        },
+        {
+          "compile_s": 16.9638,
+          "total_s": 16.9638
+        },
+        {
+          "compile_s": 17.2756,
+          "total_s": 17.2756
+        }
+      ],
+      "total_s": [
+        17.4075,
+        16.9638,
+        17.2756
+      ],
+      "median_total_s": 17.2756,
+      "min_total_s": 16.9638,
+      "max_total_s": 17.4075,
+      "gclog_analysis_build_s": 16.6063
+    },
+    "rust": {
+      "runs": [
+        {
+          "compile_s": 3.245,
+          "total_s": 3.245
+        },
+        {
+          "compile_s": 2.8343,
+          "total_s": 2.8343
+        },
+        {
+          "compile_s": 2.8555,
+          "total_s": 2.8555
+        }
+      ],
+      "total_s": [
+        3.245,
+        2.8343,
+        2.8555
+      ],
+      "median_total_s": 2.8555,
+      "min_total_s": 2.8343,
+      "max_total_s": 3.245,
+      "alloc_stats_analysis_build_s": 2.913
+    }
+  },
+  "jvm_runtime": {
+    "jdk_home": "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12.1",
+    "jdk_home_size_bytes": 403908435,
+    "jlink_available": true,
+    "jlink_minimal_runtime_size_bytes": 42236336,
+    "modules": "java.base,java.management,jdk.management"
+  },
+  "artifacts": {
+    "kotlin-jvm": {
+      "fat_jar": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/kotlin-jvm/build/bench-jvm.jar",
+      "fat_jar_bytes": 1807499,
+      "fat_jar_sha256": "31417f334d60b6287846a0ac8b4a6518911e8da6969de89e560c6f9f5f5e9194",
+      "thin_jar_bytes": 13700,
+      "stdlib_jar_bytes": 1804721,
+      "runtime_dependency": "JVM (Java 24 Corretto JDK used); fat JAR embeds kotlin-stdlib",
+      "installed_jdk_size_bytes": 403908435,
+      "minimal_jlink_runtime_size_bytes": 42236336
+    },
+    "kotlin-native": {
+      "executable": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/kotlin-native/build/bench-kotlin-native.kexe",
+      "executable_bytes": 574696,
+      "executable_stripped_bytes": 420528,
+      "executable_sha256": "2b824874071cb842bf8752973c5190a9d5e6a880cfc64a04054ab70e339bd969",
+      "runtime_dependency": "Linux dynamic loader + system libraries listed in ldd",
+      "ldd": [
+        {
+          "name": "libresolv.so.2",
+          "path": "/usr/lib/libresolv.so.2",
+          "size_bytes": 67904,
+          "note": "/usr/lib/libresolv.so.2 (0x00007f07bd861000)"
+        },
+        {
+          "name": "libm.so.6",
+          "path": "/usr/lib/libm.so.6",
+          "size_bytes": 1268336,
+          "note": "/usr/lib/libm.so.6 (0x00007f07bd72a000)"
+        },
+        {
+          "name": "libpthread.so.0",
+          "path": "/usr/lib/libpthread.so.0",
+          "size_bytes": 14360,
+          "note": "/usr/lib/libpthread.so.0 (0x00007f07bd725000)"
+        },
+        {
+          "name": "libutil.so.1",
+          "path": "/usr/lib/libutil.so.1",
+          "size_bytes": 14352,
+          "note": "/usr/lib/libutil.so.1 (0x00007f07bd720000)"
+        },
+        {
+          "name": "libcrypt.so.1",
+          "path": "/usr/lib/libcrypt.so.1",
+          "size_bytes": 190488,
+          "note": "/usr/lib/libcrypt.so.1 (0x00007f07bd6e6000)"
+        },
+        {
+          "name": "librt.so.1",
+          "path": "/usr/lib/librt.so.1",
+          "size_bytes": 14424,
+          "note": "/usr/lib/librt.so.1 (0x00007f07bd6e1000)"
+        },
+        {
+          "name": "libdl.so.2",
+          "path": "/usr/lib/libdl.so.2",
+          "size_bytes": 14352,
+          "note": "/usr/lib/libdl.so.2 (0x00007f07bd6dc000)"
+        },
+        {
+          "name": "libgcc_s.so.1",
+          "path": "/usr/lib/libgcc_s.so.1",
+          "size_bytes": 182512,
+          "note": "/usr/lib/libgcc_s.so.1 (0x00007f07bd6af000)"
+        },
+        {
+          "name": "libc.so.6",
+          "path": "/usr/lib/libc.so.6",
+          "size_bytes": 2215072,
+          "note": "/usr/lib/libc.so.6 (0x00007f07bd400000)"
+        },
+        {
+          "name": "/lib64/ld-linux-x86-64.so.2",
+          "path": "/usr/lib64/ld-linux-x86-64.so.2",
+          "size_bytes": 263152,
+          "note": "/usr/lib64/ld-linux-x86-64.so.2 (0x00007f07bd8aa000)"
+        }
+      ],
+      "ldd_resolved_libs_total_bytes": 4244952,
+      "gclog_analysis_executable_bytes": 579072
+    },
+    "rust": {
+      "executable": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/rust/target/release/bench-rust",
+      "executable_bytes": 446872,
+      "executable_stripped_bytes": 355944,
+      "executable_sha256": "db6245d64d1f29b7c2d2efeed388e2abe239ce524cedcffe527aa3b144727678",
+      "runtime_dependency": "Linux dynamic loader + system libraries listed in ldd",
+      "ldd": [
+        {
+          "name": "libgcc_s.so.1",
+          "path": "/usr/lib/libgcc_s.so.1",
+          "size_bytes": 182512,
+          "note": "/usr/lib/libgcc_s.so.1 (0x00007ff6de215000)"
+        },
+        {
+          "name": "libc.so.6",
+          "path": "/usr/lib/libc.so.6",
+          "size_bytes": 2215072,
+          "note": "/usr/lib/libc.so.6 (0x00007ff6dde00000)"
+        },
+        {
+          "name": "/lib64/ld-linux-x86-64.so.2",
+          "path": "/usr/lib64/ld-linux-x86-64.so.2",
+          "size_bytes": 263152,
+          "note": "/usr/lib64/ld-linux-x86-64.so.2 (0x00007ff6de2d2000)"
+        }
+      ],
+      "ldd_resolved_libs_total_bytes": 2660736,
+      "alloc_stats_analysis_executable_bytes": 462496
+    }
+  }
+}

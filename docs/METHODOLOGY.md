@@ -198,3 +198,48 @@ The following are real differences between the platforms, not hidden implementat
   `notify`/futex differs across the JVM runtime, glibc pthreads, and Rust `std`. This is part of the result.
 - Build times cover different toolchains and are not a normalized language-speed metric.
 - Startup results are not used to infer steady-state performance, and vice versa.
+
+---
+
+## 10. Optimization Round Addendum
+
+The original measurements are preserved as the **baseline** snapshot in `results/baseline/` and were not
+overwritten. A separate tuning round evaluates runtime settings and newer toolchains without changing
+the benchmark source code:
+
+- **JVM flag/version profiles (same `kotlin-jvm/src/Main.kt`):**
+  - `jvm_base` — Kotlin 2.3.21, Corretto JDK 24.0.2, G1, `-Xms512m -Xmx2g` (same-session control).
+  - `jvm_flags_g1` — Kotlin 2.3.21, JDK 24, G1, `-Xms1g -Xmx3g` (flags-only balanced profile).
+  - `jvm_balanced` — Kotlin 2.5.0 JVM (compiled `-jvm-target 24`), OpenJDK 26.0.2.1, G1,
+    `-Xms512m -Xmx2g`.
+  - `jvm_throughput` — Kotlin 2.5.0 JVM, OpenJDK 26.0.2.1, ParallelGC,
+    `-Xms3g -Xmx3g -XX:+AlwaysPreTouch`.
+  - Intermediate screens also tested G1 3g, ZGC 2g, ParallelGC 2g, reduced GC threads,
+    `UseCountedLoopSafepoints`/loop strip-mining combinations, JDK 25.0.5 LTS, and Kotlin 2.4.21;
+    their raw JSONL files are retained in `results/tuned/raw/*screen*.jsonl` and summarized in the
+    optimization report.
+- **Kotlin/Native profiles (same `kotlin-native/src/Main.kt`):**
+  - `kn_base` — Kotlin/Native 2.3.21, `-opt`, default GC/allocator (same-session control).
+  - `kn_250` — Kotlin/Native 2.5.0, `-opt`, default GC/allocator. The 2.5.0 prebuilt was downloaded
+    from Maven Central (`org.jetbrains.kotlin:kotlin-native-prebuilt:2.5.0`, classifier
+    `linux-x86_64`) into `work/` only; its toolchain dependencies were isolated under
+    `work/konan-data-2.5.0` via `KONAN_DATA_DIR`. Kotlin/Native 2.5.0 uses LLVM 21 versus LLVM 19 in
+    the 2.3.21 prebuilt.
+  - An attempt to pass `-march=native` through `-Xoverride-clang-options` was rejected because that
+    flag replaces the required clang option list and breaks linking; it was not used. No architecture-
+    specific flag was added to Rust either, so both native toolchains remain on their defaults.
+- **Rust** is unchanged (`rust_base` is the original 1.100.1 release + fat LTO binary) and serves as an
+  external reference point; no Rust code or flags were changed in this round. A 7-sample same-session
+  Rust control (`results/tuned/raw/rust_control.jsonl`) is used for cross-language win counts, avoiding
+  comparisons against historical Rust medians under different session drift.
+- **Toolchains:** Kotlin 2.5.0 JVM compiler/stdlib came from the local Gradle cache; JDK 25.0.5 LTS
+  and OpenJDK 26.0.2.1 were already installed locally. No system-wide installation or configuration
+  change was made; downloaded Kotlin/Native files are under ignored `work/` directories.
+- **Final tuning suite:** six profiles (`jvm_base`, `jvm_flags_g1`, `jvm_balanced`, `jvm_throughput`,
+  `kn_base`, `kn_250`) × 18 cases × 7 fresh-process samples, rotated profile order, warm-ups 5 for JVM
+  and 3 for Kotlin/Native, plus 25 startup runs per startup profile. The original 13-sample baseline is
+  used for historical comparison, and the same-session `jvm_base`/`kn_base` reruns are used as drift
+  controls. Median improvements are computed as `(baseline - new) / baseline × 100%`; positive means
+  faster (or lower, for RSS/startup). Geometric-mean speedups are computed from per-case time ratios.
+- **Checksums:** all final tuning samples must match the corresponding baseline checksum for the same
+  case and technology; `scripts/tune_analyze.py` fails on any mismatch.

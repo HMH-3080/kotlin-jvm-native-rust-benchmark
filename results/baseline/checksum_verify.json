@@ -1,0 +1,386 @@
+{
+  "timestamp_utc": "2026-12-20T10:05:08.997343+00:00",
+  "cases": {
+    "fib": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "102334155",
+          "elapsed_ms": 494.469856,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "102334155",
+          "elapsed_ms": 304.034671,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "102334155",
+          "elapsed_ms": 252.302987,
+          "exit_code": 0
+        }
+      }
+    },
+    "primes": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "1857859:26942805919966:30000000",
+          "elapsed_ms": 283.787699,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "1857859:26942805919966:30000000",
+          "elapsed_ms": 280.849479,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "1857859:26942805919966:30000000",
+          "elapsed_ms": 273.538881,
+          "exit_code": 0
+        }
+      }
+    },
+    "matmul": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "6694",
+          "elapsed_ms": 448.849104,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "6694",
+          "elapsed_ms": 834.707753,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "6694",
+          "elapsed_ms": 244.215786,
+          "exit_code": 0
+        }
+      }
+    },
+    "sort": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "5158018302696482617",
+          "elapsed_ms": 158.138927,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "5158018302696482617",
+          "elapsed_ms": 144.012096,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "5158018302696482617",
+          "elapsed_ms": 132.547755,
+          "exit_code": 0
+        }
+      }
+    },
+    "hash": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "86179d1e8d07b765",
+          "elapsed_ms": 259.4989,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "86179d1e8d07b765",
+          "elapsed_ms": 253.758193,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "86179d1e8d07b765",
+          "elapsed_ms": 253.237988,
+          "exit_code": 0
+        }
+      }
+    },
+    "alloc_objects": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "3133750222618395877",
+          "elapsed_ms": 262.062514,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "3133750222618395877",
+          "elapsed_ms": 296.654589,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "3133750222618395877",
+          "elapsed_ms": 95.816622,
+          "exit_code": 0
+        }
+      }
+    },
+    "collections": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "49999995000000",
+          "elapsed_ms": 233.118152,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "49999995000000",
+          "elapsed_ms": 403.423913,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "49999995000000",
+          "elapsed_ms": 47.767931,
+          "exit_code": 0
+        }
+      }
+    },
+    "array_primitive": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "17179863807842816",
+          "elapsed_ms": 79.571414,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "17179863807842816",
+          "elapsed_ms": 72.567795,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "17179863807842816",
+          "elapsed_ms": 70.67318,
+          "exit_code": 0
+        }
+      }
+    },
+    "object_graph": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "2199020109825",
+          "elapsed_ms": 52.101478,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "2199020109825",
+          "elapsed_ms": 118.70436,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "2199020109825",
+          "elapsed_ms": 95.726776,
+          "exit_code": 0
+        }
+      }
+    },
+    "retention": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "12834570240",
+          "elapsed_ms": 107.571983,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "12834570240",
+          "elapsed_ms": 120.358448,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "12834570240",
+          "elapsed_ms": 64.354442,
+          "exit_code": 0
+        }
+      }
+    },
+    "gc_stress": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "-693351223566158875",
+          "elapsed_ms": 665.950964,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "-693351223566158875",
+          "elapsed_ms": 824.11856,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "-693351223566158875",
+          "elapsed_ms": 73.415856,
+          "exit_code": 0
+        }
+      }
+    },
+    "parallel_cpu_w1": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "179164224",
+          "elapsed_ms": 870.285289,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "179164224",
+          "elapsed_ms": 533.025997,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "179164224",
+          "elapsed_ms": 415.425495,
+          "exit_code": 0
+        }
+      }
+    },
+    "parallel_cpu_w2": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "179164224",
+          "elapsed_ms": 533.468767,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "179164224",
+          "elapsed_ms": 334.48915,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "179164224",
+          "elapsed_ms": 265.322014,
+          "exit_code": 0
+        }
+      }
+    },
+    "parallel_cpu_w4": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "179164224",
+          "elapsed_ms": 269.767036,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "179164224",
+          "elapsed_ms": 167.736201,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "179164224",
+          "elapsed_ms": 157.077113,
+          "exit_code": 0
+        }
+      }
+    },
+    "parallel_cpu_w6": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "179164224",
+          "elapsed_ms": 193.033869,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "179164224",
+          "elapsed_ms": 111.060051,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "179164224",
+          "elapsed_ms": 91.630938,
+          "exit_code": 0
+        }
+      }
+    },
+    "parallel_cpu_w8": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "179164224",
+          "elapsed_ms": 148.408316,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "179164224",
+          "elapsed_ms": 101.868083,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "179164224",
+          "elapsed_ms": 90.590437,
+          "exit_code": 0
+        }
+      }
+    },
+    "producer_consumer": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "19999900000:200000",
+          "elapsed_ms": 101.449587,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "19999900000:200000",
+          "elapsed_ms": 72.413347,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "19999900000:200000",
+          "elapsed_ms": 194.004318,
+          "exit_code": 0
+        }
+      }
+    },
+    "shared_workload": {
+      "match": true,
+      "checksums": {
+        "kotlin-jvm": {
+          "checksum": "12000000",
+          "elapsed_ms": 108.492328,
+          "exit_code": 0
+        },
+        "kotlin-native": {
+          "checksum": "12000000",
+          "elapsed_ms": 111.996367,
+          "exit_code": 0
+        },
+        "rust": {
+          "checksum": "12000000",
+          "elapsed_ms": 94.323661,
+          "exit_code": 0
+        }
+      }
+    }
+  },
+  "startup": {
+    "match": true,
+    "checks": {
+      "kotlin-jvm": {
+        "ready_line": "READY 196418",
+        "startup_ms": 36.186351,
+        "exit_code": 0
+      },
+      "kotlin-native": {
+        "ready_line": "READY 196418",
+        "startup_ms": 2.148565,
+        "exit_code": 0
+      },
+      "rust": {
+        "ready_line": "READY 196418",
+        "startup_ms": 1.365041,
+        "exit_code": 0
+      }
+    }
+  },
+  "all_match": true
+}

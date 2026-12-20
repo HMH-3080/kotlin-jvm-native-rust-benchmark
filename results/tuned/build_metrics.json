@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-12-20T11:15:16.264682+00:00",
+  "build_repeats": 3,
+  "builds": {
+    "kotlin-jvm-2.4.21": {
+      "single_build_s": 5.694,
+      "jar": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.4.21/bench-kotlin-2.4.21.jar"
+    },
+    "kotlin-jvm-2.5.0": {
+      "runs": [
+        5.7264,
+        5.4223,
+        5.3595
+      ],
+      "median_total_s": 5.4223,
+      "min_total_s": 5.3595,
+      "max_total_s": 5.7264,
+      "jar": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.5.0/bench-kotlin-2.5.0.jar"
+    },
+    "kotlin-native-2.5.0": {
+      "runs": [
+        16.2364,
+        16.3612,
+        15.6449
+      ],
+      "median_total_s": 16.2364,
+      "min_total_s": 15.6449,
+      "max_total_s": 16.3612,
+      "exe": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/kn-2.5.0/bench-kotlin-2.5.0.kexe"
+    }
+  },
+  "artifacts": {
+    "kotlin-jvm-2.4.21": {
+      "path": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.4.21/bench-kotlin-2.4.21.jar",
+      "bytes": 1855917,
+      "sha256": "9c7075cd2ac27bf2d45eb5a1d204461f72f9cd0ed5f62fc19dcd9147a0b53109"
+    },
+    "kotlin-jvm-2.5.0": {
+      "path": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.5.0/bench-kotlin-2.5.0.jar",
+      "bytes": 1909012,
+      "sha256": "c082d0acdcfb853b8222b92910bad5450bced1ab4b353049c1f49a6ade284636"
+    },
+    "kotlin-native-2.5.0": {
+      "path": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/kn-2.5.0/bench-kotlin-2.5.0.kexe",
+      "bytes": 612160,
+      "sha256": "d5a7ac75d55055fbf40beeb27dcee17740ee6b62fee2609fcb8d102b5ae8da8f"
+    }
+  }
+}

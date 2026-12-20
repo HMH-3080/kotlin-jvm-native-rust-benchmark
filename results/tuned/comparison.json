@@ -1,0 +1,4817 @@
+{
+  "generated_utc": "2026-12-20T12:06:23.480805+00:00",
+  "baseline_note": "Original baseline: Kotlin/JVM 2.3.21 JDK24 G1 512m-2g; Kotlin/Native 2.3.21 -opt; Rust 1.100.1 release+LTO. Baseline has 13 steady samples per case/tech.",
+  "final_suite": {
+    "samples_per_profile_case": 7,
+    "cases": 18,
+    "profiles": [
+      "jvm_base",
+      "jvm_flags_g1",
+      "jvm_balanced",
+      "jvm_throughput",
+      "kn_base",
+      "kn_250"
+    ],
+    "startup_runs": 25
+  },
+  "profiles": {
+    "jvm_base": {
+      "tech": "kotlin-jvm",
+      "flags": [
+        "-Xms512m",
+        "-Xmx2g",
+        "-XX:+UseG1GC"
+      ],
+      "warmup": 5,
+      "label": "JVM baseline: Kotlin 2.3.21, JDK 24, G1, 512m-2g"
+    },
+    "jvm_flags_g1": {
+      "tech": "kotlin-jvm",
+      "flags": [
+        "-Xms1g",
+        "-Xmx3g",
+        "-XX:+UseG1GC"
+      ],
+      "warmup": 5,
+      "label": "JVM flags only: Kotlin 2.3.21, JDK 24, G1, 1g-3g adaptive"
+    },
+    "jvm_balanced": {
+      "tech": "kotlin-jvm",
+      "flags": [
+        "-Xms512m",
+        "-Xmx2g",
+        "-XX:+UseG1GC"
+      ],
+      "warmup": 5,
+      "label": "Modern balanced: Kotlin 2.5.0, JDK 26, G1, 512m-2g"
+    },
+    "jvm_throughput": {
+      "tech": "kotlin-jvm",
+      "flags": [
+        "-Xms3g",
+        "-Xmx3g",
+        "-XX:+UseParallelGC",
+        "-XX:+AlwaysPreTouch"
+      ],
+      "warmup": 5,
+      "label": "Modern throughput: Kotlin 2.5.0, JDK 26, ParallelGC, 3g fixed + AlwaysPreTouch"
+    },
+    "kn_base": {
+      "tech": "kotlin-native",
+      "warmup": 3,
+      "label": "Kotlin/Native baseline 2.3.21, -opt"
+    },
+    "kn_250": {
+      "tech": "kotlin-native",
+      "warmup": 3,
+      "label": "Kotlin/Native 2.5.0, -opt"
+    }
+  },
+  "checksum_validation": {
+    "all_match": true,
+    "errors": [],
+    "details": {
+      "jvm_base:fib": {
+        "match": true,
+        "expected": [
+          "102334155"
+        ],
+        "got": [
+          "102334155"
+        ]
+      },
+      "jvm_base:primes": {
+        "match": true,
+        "expected": [
+          "1857859:26942805919966:30000000"
+        ],
+        "got": [
+          "1857859:26942805919966:30000000"
+        ]
+      },
+      "jvm_base:matmul": {
+        "match": true,
+        "expected": [
+          "6694"
+        ],
+        "got": [
+          "6694"
+        ]
+      },
+      "jvm_base:sort": {
+        "match": true,
+        "expected": [
+          "5158018302696482617"
+        ],
+        "got": [
+          "5158018302696482617"
+        ]
+      },
+      "jvm_base:hash": {
+        "match": true,
+        "expected": [
+          "86179d1e8d07b765"
+        ],
+        "got": [
+          "86179d1e8d07b765"
+        ]
+      },
+      "jvm_base:alloc_objects": {
+        "match": true,
+        "expected": [
+          "3133750222618395877"
+        ],
+        "got": [
+          "3133750222618395877"
+        ]
+      },
+      "jvm_base:collections": {
+        "match": true,
+        "expected": [
+          "49999995000000"
+        ],
+        "got": [
+          "49999995000000"
+        ]
+      },
+      "jvm_base:array_primitive": {
+        "match": true,
+        "expected": [
+          "17179863807842816"
+        ],
+        "got": [
+          "17179863807842816"
+        ]
+      },
+      "jvm_base:object_graph": {
+        "match": true,
+        "expected": [
+          "2199020109825"
+        ],
+        "got": [
+          "2199020109825"
+        ]
+      },
+      "jvm_base:retention": {
+        "match": true,
+        "expected": [
+          "12834570240"
+        ],
+        "got": [
+          "12834570240"
+        ]
+      },
+      "jvm_base:gc_stress": {
+        "match": true,
+        "expected": [
+          "-693351223566158875"
+        ],
+        "got": [
+          "-693351223566158875"
+        ]
+      },
+      "jvm_base:parallel_cpu_w1": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_base:parallel_cpu_w2": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_base:parallel_cpu_w4": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_base:parallel_cpu_w6": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_base:parallel_cpu_w8": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_base:producer_consumer": {
+        "match": true,
+        "expected": [
+          "19999900000:200000"
+        ],
+        "got": [
+          "19999900000:200000"
+        ]
+      },
+      "jvm_base:shared_workload": {
+        "match": true,
+        "expected": [
+          "12000000"
+        ],
+        "got": [
+          "12000000"
+        ]
+      },
+      "jvm_flags_g1:fib": {
+        "match": true,
+        "expected": [
+          "102334155"
+        ],
+        "got": [
+          "102334155"
+        ]
+      },
+      "jvm_flags_g1:primes": {
+        "match": true,
+        "expected": [
+          "1857859:26942805919966:30000000"
+        ],
+        "got": [
+          "1857859:26942805919966:30000000"
+        ]
+      },
+      "jvm_flags_g1:matmul": {
+        "match": true,
+        "expected": [
+          "6694"
+        ],
+        "got": [
+          "6694"
+        ]
+      },
+      "jvm_flags_g1:sort": {
+        "match": true,
+        "expected": [
+          "5158018302696482617"
+        ],
+        "got": [
+          "5158018302696482617"
+        ]
+      },
+      "jvm_flags_g1:hash": {
+        "match": true,
+        "expected": [
+          "86179d1e8d07b765"
+        ],
+        "got": [
+          "86179d1e8d07b765"
+        ]
+      },
+      "jvm_flags_g1:alloc_objects": {
+        "match": true,
+        "expected": [
+          "3133750222618395877"
+        ],
+        "got": [
+          "3133750222618395877"
+        ]
+      },
+      "jvm_flags_g1:collections": {
+        "match": true,
+        "expected": [
+          "49999995000000"
+        ],
+        "got": [
+          "49999995000000"
+        ]
+      },
+      "jvm_flags_g1:array_primitive": {
+        "match": true,
+        "expected": [
+          "17179863807842816"
+        ],
+        "got": [
+          "17179863807842816"
+        ]
+      },
+      "jvm_flags_g1:object_graph": {
+        "match": true,
+        "expected": [
+          "2199020109825"
+        ],
+        "got": [
+          "2199020109825"
+        ]
+      },
+      "jvm_flags_g1:retention": {
+        "match": true,
+        "expected": [
+          "12834570240"
+        ],
+        "got": [
+          "12834570240"
+        ]
+      },
+      "jvm_flags_g1:gc_stress": {
+        "match": true,
+        "expected": [
+          "-693351223566158875"
+        ],
+        "got": [
+          "-693351223566158875"
+        ]
+      },
+      "jvm_flags_g1:parallel_cpu_w1": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_flags_g1:parallel_cpu_w2": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_flags_g1:parallel_cpu_w4": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_flags_g1:parallel_cpu_w6": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_flags_g1:parallel_cpu_w8": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_flags_g1:producer_consumer": {
+        "match": true,
+        "expected": [
+          "19999900000:200000"
+        ],
+        "got": [
+          "19999900000:200000"
+        ]
+      },
+      "jvm_flags_g1:shared_workload": {
+        "match": true,
+        "expected": [
+          "12000000"
+        ],
+        "got": [
+          "12000000"
+        ]
+      },
+      "jvm_balanced:fib": {
+        "match": true,
+        "expected": [
+          "102334155"
+        ],
+        "got": [
+          "102334155"
+        ]
+      },
+      "jvm_balanced:primes": {
+        "match": true,
+        "expected": [
+          "1857859:26942805919966:30000000"
+        ],
+        "got": [
+          "1857859:26942805919966:30000000"
+        ]
+      },
+      "jvm_balanced:matmul": {
+        "match": true,
+        "expected": [
+          "6694"
+        ],
+        "got": [
+          "6694"
+        ]
+      },
+      "jvm_balanced:sort": {
+        "match": true,
+        "expected": [
+          "5158018302696482617"
+        ],
+        "got": [
+          "5158018302696482617"
+        ]
+      },
+      "jvm_balanced:hash": {
+        "match": true,
+        "expected": [
+          "86179d1e8d07b765"
+        ],
+        "got": [
+          "86179d1e8d07b765"
+        ]
+      },
+      "jvm_balanced:alloc_objects": {
+        "match": true,
+        "expected": [
+          "3133750222618395877"
+        ],
+        "got": [
+          "3133750222618395877"
+        ]
+      },
+      "jvm_balanced:collections": {
+        "match": true,
+        "expected": [
+          "49999995000000"
+        ],
+        "got": [
+          "49999995000000"
+        ]
+      },
+      "jvm_balanced:array_primitive": {
+        "match": true,
+        "expected": [
+          "17179863807842816"
+        ],
+        "got": [
+          "17179863807842816"
+        ]
+      },
+      "jvm_balanced:object_graph": {
+        "match": true,
+        "expected": [
+          "2199020109825"
+        ],
+        "got": [
+          "2199020109825"
+        ]
+      },
+      "jvm_balanced:retention": {
+        "match": true,
+        "expected": [
+          "12834570240"
+        ],
+        "got": [
+          "12834570240"
+        ]
+      },
+      "jvm_balanced:gc_stress": {
+        "match": true,
+        "expected": [
+          "-693351223566158875"
+        ],
+        "got": [
+          "-693351223566158875"
+        ]
+      },
+      "jvm_balanced:parallel_cpu_w1": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_balanced:parallel_cpu_w2": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_balanced:parallel_cpu_w4": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_balanced:parallel_cpu_w6": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_balanced:parallel_cpu_w8": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_balanced:producer_consumer": {
+        "match": true,
+        "expected": [
+          "19999900000:200000"
+        ],
+        "got": [
+          "19999900000:200000"
+        ]
+      },
+      "jvm_balanced:shared_workload": {
+        "match": true,
+        "expected": [
+          "12000000"
+        ],
+        "got": [
+          "12000000"
+        ]
+      },
+      "jvm_throughput:fib": {
+        "match": true,
+        "expected": [
+          "102334155"
+        ],
+        "got": [
+          "102334155"
+        ]
+      },
+      "jvm_throughput:primes": {
+        "match": true,
+        "expected": [
+          "1857859:26942805919966:30000000"
+        ],
+        "got": [
+          "1857859:26942805919966:30000000"
+        ]
+      },
+      "jvm_throughput:matmul": {
+        "match": true,
+        "expected": [
+          "6694"
+        ],
+        "got": [
+          "6694"
+        ]
+      },
+      "jvm_throughput:sort": {
+        "match": true,
+        "expected": [
+          "5158018302696482617"
+        ],
+        "got": [
+          "5158018302696482617"
+        ]
+      },
+      "jvm_throughput:hash": {
+        "match": true,
+        "expected": [
+          "86179d1e8d07b765"
+        ],
+        "got": [
+          "86179d1e8d07b765"
+        ]
+      },
+      "jvm_throughput:alloc_objects": {
+        "match": true,
+        "expected": [
+          "3133750222618395877"
+        ],
+        "got": [
+          "3133750222618395877"
+        ]
+      },
+      "jvm_throughput:collections": {
+        "match": true,
+        "expected": [
+          "49999995000000"
+        ],
+        "got": [
+          "49999995000000"
+        ]
+      },
+      "jvm_throughput:array_primitive": {
+        "match": true,
+        "expected": [
+          "17179863807842816"
+        ],
+        "got": [
+          "17179863807842816"
+        ]
+      },
+      "jvm_throughput:object_graph": {
+        "match": true,
+        "expected": [
+          "2199020109825"
+        ],
+        "got": [
+          "2199020109825"
+        ]
+      },
+      "jvm_throughput:retention": {
+        "match": true,
+        "expected": [
+          "12834570240"
+        ],
+        "got": [
+          "12834570240"
+        ]
+      },
+      "jvm_throughput:gc_stress": {
+        "match": true,
+        "expected": [
+          "-693351223566158875"
+        ],
+        "got": [
+          "-693351223566158875"
+        ]
+      },
+      "jvm_throughput:parallel_cpu_w1": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_throughput:parallel_cpu_w2": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_throughput:parallel_cpu_w4": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_throughput:parallel_cpu_w6": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_throughput:parallel_cpu_w8": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "jvm_throughput:producer_consumer": {
+        "match": true,
+        "expected": [
+          "19999900000:200000"
+        ],
+        "got": [
+          "19999900000:200000"
+        ]
+      },
+      "jvm_throughput:shared_workload": {
+        "match": true,
+        "expected": [
+          "12000000"
+        ],
+        "got": [
+          "12000000"
+        ]
+      },
+      "kn_base:fib": {
+        "match": true,
+        "expected": [
+          "102334155"
+        ],
+        "got": [
+          "102334155"
+        ]
+      },
+      "kn_base:primes": {
+        "match": true,
+        "expected": [
+          "1857859:26942805919966:30000000"
+        ],
+        "got": [
+          "1857859:26942805919966:30000000"
+        ]
+      },
+      "kn_base:matmul": {
+        "match": true,
+        "expected": [
+          "6694"
+        ],
+        "got": [
+          "6694"
+        ]
+      },
+      "kn_base:sort": {
+        "match": true,
+        "expected": [
+          "5158018302696482617"
+        ],
+        "got": [
+          "5158018302696482617"
+        ]
+      },
+      "kn_base:hash": {
+        "match": true,
+        "expected": [
+          "86179d1e8d07b765"
+        ],
+        "got": [
+          "86179d1e8d07b765"
+        ]
+      },
+      "kn_base:alloc_objects": {
+        "match": true,
+        "expected": [
+          "3133750222618395877"
+        ],
+        "got": [
+          "3133750222618395877"
+        ]
+      },
+      "kn_base:collections": {
+        "match": true,
+        "expected": [
+          "49999995000000"
+        ],
+        "got": [
+          "49999995000000"
+        ]
+      },
+      "kn_base:array_primitive": {
+        "match": true,
+        "expected": [
+          "17179863807842816"
+        ],
+        "got": [
+          "17179863807842816"
+        ]
+      },
+      "kn_base:object_graph": {
+        "match": true,
+        "expected": [
+          "2199020109825"
+        ],
+        "got": [
+          "2199020109825"
+        ]
+      },
+      "kn_base:retention": {
+        "match": true,
+        "expected": [
+          "12834570240"
+        ],
+        "got": [
+          "12834570240"
+        ]
+      },
+      "kn_base:gc_stress": {
+        "match": true,
+        "expected": [
+          "-693351223566158875"
+        ],
+        "got": [
+          "-693351223566158875"
+        ]
+      },
+      "kn_base:parallel_cpu_w1": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_base:parallel_cpu_w2": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_base:parallel_cpu_w4": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_base:parallel_cpu_w6": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_base:parallel_cpu_w8": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_base:producer_consumer": {
+        "match": true,
+        "expected": [
+          "19999900000:200000"
+        ],
+        "got": [
+          "19999900000:200000"
+        ]
+      },
+      "kn_base:shared_workload": {
+        "match": true,
+        "expected": [
+          "12000000"
+        ],
+        "got": [
+          "12000000"
+        ]
+      },
+      "kn_250:fib": {
+        "match": true,
+        "expected": [
+          "102334155"
+        ],
+        "got": [
+          "102334155"
+        ]
+      },
+      "kn_250:primes": {
+        "match": true,
+        "expected": [
+          "1857859:26942805919966:30000000"
+        ],
+        "got": [
+          "1857859:26942805919966:30000000"
+        ]
+      },
+      "kn_250:matmul": {
+        "match": true,
+        "expected": [
+          "6694"
+        ],
+        "got": [
+          "6694"
+        ]
+      },
+      "kn_250:sort": {
+        "match": true,
+        "expected": [
+          "5158018302696482617"
+        ],
+        "got": [
+          "5158018302696482617"
+        ]
+      },
+      "kn_250:hash": {
+        "match": true,
+        "expected": [
+          "86179d1e8d07b765"
+        ],
+        "got": [
+          "86179d1e8d07b765"
+        ]
+      },
+      "kn_250:alloc_objects": {
+        "match": true,
+        "expected": [
+          "3133750222618395877"
+        ],
+        "got": [
+          "3133750222618395877"
+        ]
+      },
+      "kn_250:collections": {
+        "match": true,
+        "expected": [
+          "49999995000000"
+        ],
+        "got": [
+          "49999995000000"
+        ]
+      },
+      "kn_250:array_primitive": {
+        "match": true,
+        "expected": [
+          "17179863807842816"
+        ],
+        "got": [
+          "17179863807842816"
+        ]
+      },
+      "kn_250:object_graph": {
+        "match": true,
+        "expected": [
+          "2199020109825"
+        ],
+        "got": [
+          "2199020109825"
+        ]
+      },
+      "kn_250:retention": {
+        "match": true,
+        "expected": [
+          "12834570240"
+        ],
+        "got": [
+          "12834570240"
+        ]
+      },
+      "kn_250:gc_stress": {
+        "match": true,
+        "expected": [
+          "-693351223566158875"
+        ],
+        "got": [
+          "-693351223566158875"
+        ]
+      },
+      "kn_250:parallel_cpu_w1": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_250:parallel_cpu_w2": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_250:parallel_cpu_w4": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_250:parallel_cpu_w6": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_250:parallel_cpu_w8": {
+        "match": true,
+        "expected": [
+          "179164224"
+        ],
+        "got": [
+          "179164224"
+        ]
+      },
+      "kn_250:producer_consumer": {
+        "match": true,
+        "expected": [
+          "19999900000:200000"
+        ],
+        "got": [
+          "19999900000:200000"
+        ]
+      },
+      "kn_250:shared_workload": {
+        "match": true,
+        "expected": [
+          "12000000"
+        ],
+        "got": [
+          "12000000"
+        ]
+      }
+    }
+  },
+  "steady_comparison": {
+    "jvm_base": {
+      "label": "JVM baseline: Kotlin 2.3.21, JDK 24, G1, 512m-2g",
+      "tech": "kotlin-jvm",
+      "cases": {
+        "fib": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 491.843661,
+          "mean_ms": 492.43544285714285,
+          "p95_ms": 494.3448318,
+          "min_ms": 491.126502,
+          "max_ms": 494.655465,
+          "stdev_ms": 1.384631134644573,
+          "median_rss_mb": 55.7578125,
+          "max_rss_mb": 57.6953125,
+          "baseline_median_ms": 491.928377,
+          "baseline_p95_ms": 493.113469,
+          "baseline_rss_mb": 57.515625,
+          "delta_pct_vs_baseline": 0.0172212061675829,
+          "p95_delta_pct_vs_baseline": -0.24971185688704023,
+          "rss_delta_pct_vs_baseline": 3.056234718826406,
+          "rust_median_ms": 237.695521,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "102334155",
+          "control_median_ms": 491.843661,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 55.7578125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "primes": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 240.331936,
+          "mean_ms": 240.14498757142857,
+          "p95_ms": 244.1496022,
+          "min_ms": 235.367688,
+          "max_ms": 244.352467,
+          "stdev_ms": 3.1954311190182594,
+          "median_rss_mb": 238.34375,
+          "max_rss_mb": 238.73828125,
+          "baseline_median_ms": 269.196521,
+          "baseline_p95_ms": 300.41905299999996,
+          "baseline_rss_mb": 233.95703125,
+          "delta_pct_vs_baseline": 10.722495555579636,
+          "p95_delta_pct_vs_baseline": 18.730320276989875,
+          "rss_delta_pct_vs_baseline": -1.8750104352762427,
+          "rust_median_ms": 230.889551,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "1857859:26942805919966:30000000",
+          "control_median_ms": 240.331936,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 238.34375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "matmul": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 283.310994,
+          "mean_ms": 305.795496,
+          "p95_ms": 390.65116469999987,
+          "min_ms": 279.84796,
+          "max_ms": 432.838983,
+          "stdev_ms": 56.20764562798124,
+          "median_rss_mb": 148.73828125,
+          "max_rss_mb": 149.1171875,
+          "baseline_median_ms": 295.738112,
+          "baseline_p95_ms": 312.73469939999995,
+          "baseline_rss_mb": 148.90234375,
+          "delta_pct_vs_baseline": 4.202068484159393,
+          "p95_delta_pct_vs_baseline": -24.91455711486038,
+          "rss_delta_pct_vs_baseline": 0.11018127443007424,
+          "rust_median_ms": 246.634717,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "6694",
+          "control_median_ms": 283.310994,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 148.73828125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "sort": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 132.702512,
+          "mean_ms": 132.41725471428572,
+          "p95_ms": 132.9998902,
+          "min_ms": 130.723143,
+          "max_ms": 133.051129,
+          "stdev_ms": 0.7892790310443102,
+          "median_rss_mb": 106.24609375,
+          "max_rss_mb": 106.75390625,
+          "baseline_median_ms": 132.770519,
+          "baseline_p95_ms": 133.8275692,
+          "baseline_rss_mb": 106.46875,
+          "delta_pct_vs_baseline": 0.05122146129442664,
+          "p95_delta_pct_vs_baseline": 0.6184667366729614,
+          "rss_delta_pct_vs_baseline": 0.2091282653360728,
+          "rust_median_ms": 127.997593,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "5158018302696482617",
+          "control_median_ms": 132.702512,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 106.24609375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "hash": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 251.735719,
+          "mean_ms": 252.06430314285714,
+          "p95_ms": 253.05582479999998,
+          "min_ms": 251.618389,
+          "max_ms": 253.385448,
+          "stdev_ms": 0.6350573854887486,
+          "median_rss_mb": 89.66015625,
+          "max_rss_mb": 89.8515625,
+          "baseline_median_ms": 251.747385,
+          "baseline_p95_ms": 253.5606478,
+          "baseline_rss_mb": 87.828125,
+          "delta_pct_vs_baseline": 0.004634010398963824,
+          "p95_delta_pct_vs_baseline": 0.19909359136761756,
+          "rss_delta_pct_vs_baseline": -2.0859277708592776,
+          "rust_median_ms": 252.017056,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "86179d1e8d07b765",
+          "control_median_ms": 251.735719,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 89.66015625,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "alloc_objects": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 147.288459,
+          "mean_ms": 161.77423057142855,
+          "p95_ms": 208.62628119999997,
+          "min_ms": 135.613234,
+          "max_ms": 219.419542,
+          "stdev_ms": 30.61828238592636,
+          "median_rss_mb": 1431.80859375,
+          "max_rss_mb": 1436.28125,
+          "baseline_median_ms": 204.763039,
+          "baseline_p95_ms": 219.7905442,
+          "baseline_rss_mb": 1395.37109375,
+          "delta_pct_vs_baseline": 28.068825448522478,
+          "p95_delta_pct_vs_baseline": 5.079501049799955,
+          "rss_delta_pct_vs_baseline": -2.6113125148719956,
+          "rust_median_ms": 40.486591,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "3133750222618395877",
+          "control_median_ms": 147.288459,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 1431.80859375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "collections": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 242.41722,
+          "mean_ms": 233.29141457142856,
+          "p95_ms": 251.3670209,
+          "min_ms": 205.387227,
+          "max_ms": 252.122042,
+          "stdev_ms": 19.351255877482227,
+          "median_rss_mb": 1232.24609375,
+          "max_rss_mb": 1235.30859375,
+          "baseline_median_ms": 262.280569,
+          "baseline_p95_ms": 368.9674997999999,
+          "baseline_rss_mb": 893.609375,
+          "delta_pct_vs_baseline": 7.573320843298928,
+          "p95_delta_pct_vs_baseline": 31.872855729500742,
+          "rss_delta_pct_vs_baseline": -37.89538563760032,
+          "rust_median_ms": 19.179907,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "49999995000000",
+          "control_median_ms": 242.41722,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 1232.24609375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "array_primitive": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 25.898156,
+          "mean_ms": 25.91171,
+          "p95_ms": 26.4039477,
+          "min_ms": 25.012037,
+          "max_ms": 26.43144,
+          "stdev_ms": 0.4761456600866308,
+          "median_rss_mb": 183.1640625,
+          "max_rss_mb": 183.30859375,
+          "baseline_median_ms": 26.655753,
+          "baseline_p95_ms": 28.2908226,
+          "baseline_rss_mb": 182.90234375,
+          "delta_pct_vs_baseline": 2.8421519362067937,
+          "p95_delta_pct_vs_baseline": 6.6695653451943056,
+          "rss_delta_pct_vs_baseline": -0.1430920701364714,
+          "rust_median_ms": 27.190748,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "17179863807842816",
+          "control_median_ms": 25.898156,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 183.1640625,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "object_graph": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 24.396538,
+          "mean_ms": 24.401657857142855,
+          "p95_ms": 25.0438583,
+          "min_ms": 23.778989,
+          "max_ms": 25.149842,
+          "stdev_ms": 0.46718020029478585,
+          "median_rss_mb": 336.71875,
+          "max_rss_mb": 344.71484375,
+          "baseline_median_ms": 33.506679,
+          "baseline_p95_ms": 39.96128339999999,
+          "baseline_rss_mb": 335.7265625,
+          "delta_pct_vs_baseline": 27.189029984141367,
+          "p95_delta_pct_vs_baseline": 37.32969472146632,
+          "rss_delta_pct_vs_baseline": -0.2955344053242734,
+          "rust_median_ms": 95.408422,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "2199020109825",
+          "control_median_ms": 24.396538,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 336.71875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "retention": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 61.84923,
+          "mean_ms": 62.80678828571428,
+          "p95_ms": 68.37464209999999,
+          "min_ms": 59.939037,
+          "max_ms": 70.462115,
+          "stdev_ms": 3.566831585504316,
+          "median_rss_mb": 290.73046875,
+          "max_rss_mb": 291.046875,
+          "baseline_median_ms": 60.807193,
+          "baseline_p95_ms": 61.8233488,
+          "baseline_rss_mb": 290.90234375,
+          "delta_pct_vs_baseline": -1.7136739069668956,
+          "p95_delta_pct_vs_baseline": -10.596794620740425,
+          "rss_delta_pct_vs_baseline": 0.05908340159256623,
+          "rust_median_ms": 65.428435,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "12834570240",
+          "control_median_ms": 61.84923,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 290.73046875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "gc_stress": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 596.138135,
+          "mean_ms": 562.6470272857143,
+          "p95_ms": 629.8168548,
+          "min_ms": 484.772311,
+          "max_ms": 642.85512,
+          "stdev_ms": 60.658934440792166,
+          "median_rss_mb": 1179.77734375,
+          "max_rss_mb": 1290.61328125,
+          "baseline_median_ms": 532.266181,
+          "baseline_p95_ms": 615.9648658,
+          "baseline_rss_mb": 1170.203125,
+          "delta_pct_vs_baseline": -12.000002307116349,
+          "p95_delta_pct_vs_baseline": -2.2488277772157317,
+          "rss_delta_pct_vs_baseline": -0.8181672519461098,
+          "rust_median_ms": 72.89868,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "-693351223566158875",
+          "control_median_ms": 596.138135,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 1179.77734375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w1": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 860.617701,
+          "mean_ms": 861.7116664285714,
+          "p95_ms": 865.015865,
+          "min_ms": 860.018846,
+          "max_ms": 865.178972,
+          "stdev_ms": 2.2211675319354627,
+          "median_rss_mb": 57.37890625,
+          "max_rss_mb": 58.3046875,
+          "baseline_median_ms": 860.945251,
+          "baseline_p95_ms": 865.7610238,
+          "baseline_rss_mb": 57.19140625,
+          "delta_pct_vs_baseline": 0.03804539250544908,
+          "p95_delta_pct_vs_baseline": 0.08606980211806722,
+          "rss_delta_pct_vs_baseline": -0.3278464585752339,
+          "rust_median_ms": 422.981806,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 860.617701,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 57.37890625,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w2": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 530.206818,
+          "mean_ms": 530.675741,
+          "p95_ms": 532.4207197,
+          "min_ms": 529.761734,
+          "max_ms": 532.687282,
+          "stdev_ms": 1.1121594668685268,
+          "median_rss_mb": 57.8359375,
+          "max_rss_mb": 58.171875,
+          "baseline_median_ms": 530.170781,
+          "baseline_p95_ms": 532.9621106,
+          "baseline_rss_mb": 56.66796875,
+          "delta_pct_vs_baseline": -0.0067972436979632025,
+          "p95_delta_pct_vs_baseline": 0.10158149880308026,
+          "rss_delta_pct_vs_baseline": -2.0610739642931,
+          "rust_median_ms": 266.564198,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 530.206818,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 57.8359375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w4": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 265.764809,
+          "mean_ms": 266.1312425714286,
+          "p95_ms": 266.9974498,
+          "min_ms": 265.175901,
+          "max_ms": 267.032998,
+          "stdev_ms": 0.7805962475831926,
+          "median_rss_mb": 59.0234375,
+          "max_rss_mb": 60.24609375,
+          "baseline_median_ms": 266.174473,
+          "baseline_p95_ms": 267.1918094,
+          "baseline_rss_mb": 58.91796875,
+          "delta_pct_vs_baseline": 0.15390807216887542,
+          "p95_delta_pct_vs_baseline": 0.07274160103800859,
+          "rss_delta_pct_vs_baseline": -0.17900948087250546,
+          "rust_median_ms": 129.179887,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 265.764809,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 59.0234375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w6": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 177.862164,
+          "mean_ms": 177.8586635714286,
+          "p95_ms": 178.4723729,
+          "min_ms": 177.31487,
+          "max_ms": 178.640378,
+          "stdev_ms": 0.4577160246436828,
+          "median_rss_mb": 58.7421875,
+          "max_rss_mb": 60.515625,
+          "baseline_median_ms": 177.737573,
+          "baseline_p95_ms": 183.2628264,
+          "baseline_rss_mb": 58.79296875,
+          "delta_pct_vs_baseline": -0.07009829035980447,
+          "p95_delta_pct_vs_baseline": 2.613979929319689,
+          "rss_delta_pct_vs_baseline": 0.08637299847186233,
+          "rust_median_ms": 88.343247,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 177.862164,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 58.7421875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w8": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 145.780616,
+          "mean_ms": 147.12869242857144,
+          "p95_ms": 153.7087172,
+          "min_ms": 140.760624,
+          "max_ms": 154.277936,
+          "stdev_ms": 4.630914379902305,
+          "median_rss_mb": 61.40625,
+          "max_rss_mb": 62.6171875,
+          "baseline_median_ms": 144.956145,
+          "baseline_p95_ms": 149.96136199999998,
+          "baseline_rss_mb": 60.6875,
+          "delta_pct_vs_baseline": -0.5687727139818852,
+          "p95_delta_pct_vs_baseline": -2.4988804782928127,
+          "rss_delta_pct_vs_baseline": -1.184346035015448,
+          "rust_median_ms": 89.461707,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 145.780616,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 61.40625,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "producer_consumer": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 9.7663,
+          "mean_ms": 9.828235571428573,
+          "p95_ms": 10.381463199999999,
+          "min_ms": 9.356757,
+          "max_ms": 10.48729,
+          "stdev_ms": 0.3789561743565506,
+          "median_rss_mb": 92.36328125,
+          "max_rss_mb": 94.296875,
+          "baseline_median_ms": 10.156585,
+          "baseline_p95_ms": 10.629737599999999,
+          "baseline_rss_mb": 89.4140625,
+          "delta_pct_vs_baseline": 3.8426794045439525,
+          "p95_delta_pct_vs_baseline": 2.335658784277043,
+          "rss_delta_pct_vs_baseline": -3.298383573612931,
+          "rust_median_ms": 194.935287,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "19999900000:200000",
+          "control_median_ms": 9.7663,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 92.36328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "shared_workload": {
+          "profile": "jvm_base",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 114.357634,
+          "mean_ms": 114.055233,
+          "p95_ms": 116.6989875,
+          "min_ms": 110.64841,
+          "max_ms": 117.165927,
+          "stdev_ms": 2.3438102862692043,
+          "median_rss_mb": 56.15234375,
+          "max_rss_mb": 58.296875,
+          "baseline_median_ms": 110.531189,
+          "baseline_p95_ms": 110.81363979999999,
+          "baseline_rss_mb": 58.37890625,
+          "delta_pct_vs_baseline": -3.4618690295641414,
+          "p95_delta_pct_vs_baseline": -5.3110318464604855,
+          "rss_delta_pct_vs_baseline": 3.813984610237538,
+          "rust_median_ms": 113.713487,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "12000000",
+          "control_median_ms": 114.357634,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 56.15234375,
+          "rss_delta_pct_vs_control": 0.0
+        }
+      },
+      "summary": {
+        "geomean_time_vs_baseline": 0.9574993522545029,
+        "geomean_speedup_vs_baseline_pct": 4.4387129500846445,
+        "improved_cases_gt_1pct": [
+          "primes",
+          "matmul",
+          "alloc_objects",
+          "collections",
+          "array_primitive",
+          "object_graph",
+          "producer_consumer"
+        ],
+        "regressed_cases_gt_1pct": [
+          "retention",
+          "gc_stress",
+          "shared_workload"
+        ],
+        "neutral_cases_within_1pct": [
+          "fib",
+          "sort",
+          "hash",
+          "parallel_cpu_w1",
+          "parallel_cpu_w2",
+          "parallel_cpu_w4",
+          "parallel_cpu_w6",
+          "parallel_cpu_w8"
+        ],
+        "beats_rust_count": 5,
+        "beats_rust_cases": [
+          "hash",
+          "array_primitive",
+          "object_graph",
+          "retention",
+          "producer_consumer"
+        ],
+        "geomean_time_vs_control": 1.0,
+        "geomean_speedup_vs_control_pct": 0.0
+      }
+    },
+    "jvm_flags_g1": {
+      "label": "JVM flags only: Kotlin 2.3.21, JDK 24, G1, 1g-3g adaptive",
+      "tech": "kotlin-jvm",
+      "cases": {
+        "fib": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 491.574049,
+          "mean_ms": 492.45858899999996,
+          "p95_ms": 494.115123,
+          "min_ms": 491.068919,
+          "max_ms": 494.190786,
+          "stdev_ms": 1.4590734660303026,
+          "median_rss_mb": 56.30859375,
+          "max_rss_mb": 56.95703125,
+          "baseline_median_ms": 491.928377,
+          "baseline_p95_ms": 493.113469,
+          "baseline_rss_mb": 57.515625,
+          "delta_pct_vs_baseline": 0.07202837172371732,
+          "p95_delta_pct_vs_baseline": -0.2031285014443549,
+          "rss_delta_pct_vs_baseline": 2.0986145069274653,
+          "rust_median_ms": 237.695521,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "102334155",
+          "control_median_ms": 491.843661,
+          "delta_pct_vs_control": 0.0548166056368052,
+          "control_rss_mb": 55.7578125,
+          "rss_delta_pct_vs_control": -0.9878100042034469
+        },
+        "primes": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 242.318869,
+          "mean_ms": 244.52242985714287,
+          "p95_ms": 251.2811306,
+          "min_ms": 240.694501,
+          "max_ms": 253.33259,
+          "stdev_ms": 4.420370214030475,
+          "median_rss_mb": 247.24609375,
+          "max_rss_mb": 247.53515625,
+          "baseline_median_ms": 269.196521,
+          "baseline_p95_ms": 300.41905299999996,
+          "baseline_rss_mb": 233.95703125,
+          "delta_pct_vs_baseline": 9.984397978159611,
+          "p95_delta_pct_vs_baseline": 16.356460054482618,
+          "rss_delta_pct_vs_baseline": -5.680129564389828,
+          "rust_median_ms": 230.889551,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "1857859:26942805919966:30000000",
+          "control_median_ms": 240.331936,
+          "delta_pct_vs_control": -0.8267453061252723,
+          "control_rss_mb": 238.34375,
+          "rss_delta_pct_vs_control": -3.7350858791136754
+        },
+        "matmul": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 287.618386,
+          "mean_ms": 296.2844388571429,
+          "p95_ms": 331.9180447,
+          "min_ms": 281.121843,
+          "max_ms": 345.571969,
+          "stdev_ms": 22.646507741649568,
+          "median_rss_mb": 166.9140625,
+          "max_rss_mb": 168.1640625,
+          "baseline_median_ms": 295.738112,
+          "baseline_p95_ms": 312.73469939999995,
+          "baseline_rss_mb": 148.90234375,
+          "delta_pct_vs_baseline": 2.7455798459956404,
+          "p95_delta_pct_vs_baseline": -6.134063580665793,
+          "rss_delta_pct_vs_baseline": -12.096329914216007,
+          "rust_median_ms": 246.634717,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "6694",
+          "control_median_ms": 283.310994,
+          "delta_pct_vs_control": -1.5203758735885813,
+          "control_rss_mb": 148.73828125,
+          "rss_delta_pct_vs_control": -12.219975313181186
+        },
+        "sort": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 132.812176,
+          "mean_ms": 135.42663885714288,
+          "p95_ms": 146.1290326,
+          "min_ms": 130.730036,
+          "max_ms": 151.110751,
+          "stdev_ms": 7.048464525055919,
+          "median_rss_mb": 107.92578125,
+          "max_rss_mb": 108.140625,
+          "baseline_median_ms": 132.770519,
+          "baseline_p95_ms": 133.8275692,
+          "baseline_rss_mb": 106.46875,
+          "delta_pct_vs_baseline": -0.03137518804154596,
+          "p95_delta_pct_vs_baseline": -9.19202483728591,
+          "rss_delta_pct_vs_baseline": -1.3685060170237746,
+          "rust_median_ms": 127.997593,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "5158018302696482617",
+          "control_median_ms": 132.702512,
+          "delta_pct_vs_control": -0.08263897822821989,
+          "control_rss_mb": 106.24609375,
+          "rss_delta_pct_vs_control": -1.580940475752785
+        },
+        "hash": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 251.651646,
+          "mean_ms": 252.07401271428571,
+          "p95_ms": 253.2794279,
+          "min_ms": 251.507186,
+          "max_ms": 253.317959,
+          "stdev_ms": 0.8094958858050139,
+          "median_rss_mb": 91.0234375,
+          "max_rss_mb": 92.96484375,
+          "baseline_median_ms": 251.747385,
+          "baseline_p95_ms": 253.5606478,
+          "baseline_rss_mb": 87.828125,
+          "delta_pct_vs_baseline": 0.038029789266732165,
+          "p95_delta_pct_vs_baseline": 0.1109083378828615,
+          "rss_delta_pct_vs_baseline": -3.638142679238569,
+          "rust_median_ms": 252.017056,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "86179d1e8d07b765",
+          "control_median_ms": 251.735719,
+          "delta_pct_vs_control": 0.033397326503351484,
+          "control_rss_mb": 89.66015625,
+          "rss_delta_pct_vs_control": -1.5204984097939267
+        },
+        "alloc_objects": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 243.597734,
+          "mean_ms": 238.123188,
+          "p95_ms": 259.1396773,
+          "min_ms": 195.93691,
+          "max_ms": 263.622181,
+          "stdev_ms": 21.05957229652131,
+          "median_rss_mb": 1428.5546875,
+          "max_rss_mb": 1468.53125,
+          "baseline_median_ms": 204.763039,
+          "baseline_p95_ms": 219.7905442,
+          "baseline_rss_mb": 1395.37109375,
+          "delta_pct_vs_baseline": -18.965676222455368,
+          "p95_delta_pct_vs_baseline": -17.903014546519337,
+          "rss_delta_pct_vs_baseline": -2.378119619836793,
+          "rust_median_ms": 40.486591,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "3133750222618395877",
+          "control_median_ms": 147.288459,
+          "delta_pct_vs_control": -65.38820193644638,
+          "control_rss_mb": 1431.80859375,
+          "rss_delta_pct_vs_control": 0.22725846626453103
+        },
+        "collections": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 147.061362,
+          "mean_ms": 148.55472757142857,
+          "p95_ms": 155.38472729999998,
+          "min_ms": 145.893943,
+          "max_ms": 158.441217,
+          "stdev_ms": 4.470291274729004,
+          "median_rss_mb": 1423.31640625,
+          "max_rss_mb": 1493.34375,
+          "baseline_median_ms": 262.280569,
+          "baseline_p95_ms": 368.9674997999999,
+          "baseline_rss_mb": 893.609375,
+          "delta_pct_vs_baseline": 43.92975333220358,
+          "p95_delta_pct_vs_baseline": 57.886608608013766,
+          "rss_delta_pct_vs_baseline": -59.27724641989124,
+          "rust_median_ms": 19.179907,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "49999995000000",
+          "control_median_ms": 242.41722,
+          "delta_pct_vs_control": 39.33543087409384,
+          "control_rss_mb": 1232.24609375,
+          "rss_delta_pct_vs_control": -15.50585661980314
+        },
+        "array_primitive": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 24.207147,
+          "mean_ms": 24.31952514285714,
+          "p95_ms": 25.1735345,
+          "min_ms": 23.695004,
+          "max_ms": 25.42706,
+          "stdev_ms": 0.5664149386787715,
+          "median_rss_mb": 437.7421875,
+          "max_rss_mb": 437.92578125,
+          "baseline_median_ms": 26.655753,
+          "baseline_p95_ms": 28.2908226,
+          "baseline_rss_mb": 182.90234375,
+          "delta_pct_vs_baseline": 9.18603199842076,
+          "p95_delta_pct_vs_baseline": 11.018725556605059,
+          "rss_delta_pct_vs_baseline": -139.33109796467548,
+          "rust_median_ms": 27.190748,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "17179863807842816",
+          "control_median_ms": 25.898156,
+          "delta_pct_vs_control": 6.529457155173524,
+          "control_rss_mb": 183.1640625,
+          "rss_delta_pct_vs_control": -138.98912348048626
+        },
+        "object_graph": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 24.257188,
+          "mean_ms": 24.42883128571429,
+          "p95_ms": 25.210521999999997,
+          "min_ms": 23.633659,
+          "max_ms": 25.302235,
+          "stdev_ms": 0.6201693575115084,
+          "median_rss_mb": 343.265625,
+          "max_rss_mb": 349.49609375,
+          "baseline_median_ms": 33.506679,
+          "baseline_p95_ms": 39.96128339999999,
+          "baseline_rss_mb": 335.7265625,
+          "delta_pct_vs_baseline": 27.60491721665403,
+          "p95_delta_pct_vs_baseline": 36.91263178999901,
+          "rss_delta_pct_vs_baseline": -2.245596071952156,
+          "rust_median_ms": 95.408422,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "2199020109825",
+          "control_median_ms": 24.396538,
+          "delta_pct_vs_control": 0.5711876004701991,
+          "control_rss_mb": 336.71875,
+          "rss_delta_pct_vs_control": -1.9443155452436196
+        },
+        "retention": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 60.932294,
+          "mean_ms": 61.464623857142854,
+          "p95_ms": 66.39528049999998,
+          "min_ms": 58.894647,
+          "max_ms": 68.42813,
+          "stdev_ms": 3.2333429261748803,
+          "median_rss_mb": 529.26953125,
+          "max_rss_mb": 529.84765625,
+          "baseline_median_ms": 60.807193,
+          "baseline_p95_ms": 61.8233488,
+          "baseline_rss_mb": 290.90234375,
+          "delta_pct_vs_baseline": -0.20573388414755603,
+          "p95_delta_pct_vs_baseline": -7.395153754595684,
+          "rss_delta_pct_vs_baseline": -81.94062118139948,
+          "rust_median_ms": 65.428435,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "12834570240",
+          "control_median_ms": 61.84923,
+          "delta_pct_vs_control": 1.4825342207170562,
+          "control_rss_mb": 290.73046875,
+          "rss_delta_pct_vs_control": -82.04818143953135
+        },
+        "gc_stress": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 510.954854,
+          "mean_ms": 501.5727267142857,
+          "p95_ms": 527.6771647,
+          "min_ms": 451.63654,
+          "max_ms": 531.573742,
+          "stdev_ms": 26.822328875841155,
+          "median_rss_mb": 1594.39453125,
+          "max_rss_mb": 1668.5234375,
+          "baseline_median_ms": 532.266181,
+          "baseline_p95_ms": 615.9648658,
+          "baseline_rss_mb": 1170.203125,
+          "delta_pct_vs_baseline": 4.003885228995969,
+          "p95_delta_pct_vs_baseline": 14.333236520776888,
+          "rss_delta_pct_vs_baseline": -36.24938245229861,
+          "rust_median_ms": 72.89868,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "-693351223566158875",
+          "control_median_ms": 596.138135,
+          "delta_pct_vs_control": 14.289185005753746,
+          "control_rss_mb": 1179.77734375,
+          "rss_delta_pct_vs_control": -35.14368111037901
+        },
+        "parallel_cpu_w1": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 860.533912,
+          "mean_ms": 861.645492,
+          "p95_ms": 865.5143874,
+          "min_ms": 860.04436,
+          "max_ms": 866.72721,
+          "stdev_ms": 2.406747969822843,
+          "median_rss_mb": 57.81640625,
+          "max_rss_mb": 59.3515625,
+          "baseline_median_ms": 860.945251,
+          "baseline_p95_ms": 865.7610238,
+          "baseline_rss_mb": 57.19140625,
+          "delta_pct_vs_baseline": 0.04777760252724806,
+          "p95_delta_pct_vs_baseline": 0.028487815138339916,
+          "rss_delta_pct_vs_baseline": -1.0928215285841132,
+          "rust_median_ms": 422.981806,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 860.617701,
+          "delta_pct_vs_control": 0.009735914088527947,
+          "control_rss_mb": 57.37890625,
+          "rss_delta_pct_vs_control": -0.7624753216692763
+        },
+        "parallel_cpu_w2": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 530.038321,
+          "mean_ms": 530.9832374285714,
+          "p95_ms": 534.2386258,
+          "min_ms": 529.61382,
+          "max_ms": 535.123684,
+          "stdev_ms": 2.017595459715014,
+          "median_rss_mb": 58.7890625,
+          "max_rss_mb": 59.28125,
+          "baseline_median_ms": 530.170781,
+          "baseline_p95_ms": 532.9621106,
+          "baseline_rss_mb": 56.66796875,
+          "delta_pct_vs_baseline": 0.024984402148717683,
+          "p95_delta_pct_vs_baseline": -0.23951331147405258,
+          "rss_delta_pct_vs_baseline": -3.7430206107396433,
+          "rust_median_ms": 266.564198,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 530.206818,
+          "delta_pct_vs_control": 0.0317794857175907,
+          "control_rss_mb": 57.8359375,
+          "rss_delta_pct_vs_control": -1.6479805484263137
+        },
+        "parallel_cpu_w4": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 265.761253,
+          "mean_ms": 265.85557671428575,
+          "p95_ms": 266.5049664,
+          "min_ms": 265.243985,
+          "max_ms": 266.515641,
+          "stdev_ms": 0.5158554621318182,
+          "median_rss_mb": 59.2578125,
+          "max_rss_mb": 59.984375,
+          "baseline_median_ms": 266.174473,
+          "baseline_p95_ms": 267.1918094,
+          "baseline_rss_mb": 58.91796875,
+          "delta_pct_vs_baseline": 0.15524403799607303,
+          "p95_delta_pct_vs_baseline": 0.2570599007291315,
+          "rss_delta_pct_vs_baseline": -0.576808327255851,
+          "rust_median_ms": 129.179887,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 265.764809,
+          "delta_pct_vs_control": 0.0013380251559201816,
+          "control_rss_mb": 59.0234375,
+          "rss_delta_pct_vs_control": -0.3970880211780278
+        },
+        "parallel_cpu_w6": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 177.800358,
+          "mean_ms": 179.5632792857143,
+          "p95_ms": 185.8716723,
+          "min_ms": 177.671672,
+          "max_ms": 189.029889,
+          "stdev_ms": 4.1901915595051555,
+          "median_rss_mb": 59.93359375,
+          "max_rss_mb": 63.6171875,
+          "baseline_median_ms": 177.737573,
+          "baseline_p95_ms": 183.2628264,
+          "baseline_rss_mb": 58.79296875,
+          "delta_pct_vs_baseline": -0.03532455121348539,
+          "p95_delta_pct_vs_baseline": -1.4235543297284898,
+          "rss_delta_pct_vs_baseline": -1.9400704272141387,
+          "rust_median_ms": 88.343247,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 177.862164,
+          "delta_pct_vs_control": 0.034749380424730726,
+          "control_rss_mb": 58.7421875,
+          "rss_delta_pct_vs_control": -2.0281952387285545
+        },
+        "parallel_cpu_w8": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 144.308756,
+          "mean_ms": 143.28809142857145,
+          "p95_ms": 145.9818833,
+          "min_ms": 138.307848,
+          "max_ms": 146.166929,
+          "stdev_ms": 2.8117106395902964,
+          "median_rss_mb": 61.35546875,
+          "max_rss_mb": 64.0703125,
+          "baseline_median_ms": 144.956145,
+          "baseline_p95_ms": 149.96136199999998,
+          "baseline_rss_mb": 60.6875,
+          "delta_pct_vs_baseline": 0.44661024891356216,
+          "p95_delta_pct_vs_baseline": 2.6536693498422532,
+          "rss_delta_pct_vs_baseline": -1.100669412976313,
+          "rust_median_ms": 89.461707,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 145.780616,
+          "delta_pct_vs_control": 1.0096404037694702,
+          "control_rss_mb": 61.40625,
+          "rss_delta_pct_vs_control": 0.08269720101781171
+        },
+        "producer_consumer": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 11.717168,
+          "mean_ms": 11.732668571428572,
+          "p95_ms": 12.186471099999999,
+          "min_ms": 11.228891,
+          "max_ms": 12.320761,
+          "stdev_ms": 0.3321174992292417,
+          "median_rss_mb": 111.15625,
+          "max_rss_mb": 112.203125,
+          "baseline_median_ms": 10.156585,
+          "baseline_p95_ms": 10.629737599999999,
+          "baseline_rss_mb": 89.4140625,
+          "delta_pct_vs_baseline": -15.365233491375294,
+          "p95_delta_pct_vs_baseline": -14.645079291515156,
+          "rss_delta_pct_vs_baseline": -24.316295325469635,
+          "rust_median_ms": 194.935287,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "19999900000:200000",
+          "control_median_ms": 9.7663,
+          "delta_pct_vs_control": -19.975507612913795,
+          "control_rss_mb": 92.36328125,
+          "rss_delta_pct_vs_control": -20.346796362867416
+        },
+        "shared_workload": {
+          "profile": "jvm_flags_g1",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 109.419013,
+          "mean_ms": 108.84229857142857,
+          "p95_ms": 111.80507779999999,
+          "min_ms": 101.889417,
+          "max_ms": 112.573523,
+          "stdev_ms": 3.287551875158164,
+          "median_rss_mb": 59.60546875,
+          "max_rss_mb": 61.52734375,
+          "baseline_median_ms": 110.531189,
+          "baseline_p95_ms": 110.81363979999999,
+          "baseline_rss_mb": 58.37890625,
+          "delta_pct_vs_baseline": 1.00621011142836,
+          "p95_delta_pct_vs_baseline": -0.8946895001277653,
+          "rss_delta_pct_vs_baseline": -2.101037136165942,
+          "rust_median_ms": 113.713487,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "12000000",
+          "control_median_ms": 114.357634,
+          "delta_pct_vs_control": 4.3185757061045855,
+          "control_rss_mb": 56.15234375,
+          "rss_delta_pct_vs_control": -6.149565217391304
+        }
+      },
+      "summary": {
+        "geomean_time_vs_baseline": 0.9527899341304332,
+        "geomean_speedup_vs_baseline_pct": 4.954929116946771,
+        "improved_cases_gt_1pct": [
+          "primes",
+          "matmul",
+          "collections",
+          "array_primitive",
+          "object_graph",
+          "gc_stress",
+          "shared_workload"
+        ],
+        "regressed_cases_gt_1pct": [
+          "alloc_objects",
+          "producer_consumer"
+        ],
+        "neutral_cases_within_1pct": [
+          "fib",
+          "sort",
+          "hash",
+          "retention",
+          "parallel_cpu_w1",
+          "parallel_cpu_w2",
+          "parallel_cpu_w4",
+          "parallel_cpu_w6",
+          "parallel_cpu_w8"
+        ],
+        "beats_rust_count": 6,
+        "beats_rust_cases": [
+          "hash",
+          "array_primitive",
+          "object_graph",
+          "retention",
+          "producer_consumer",
+          "shared_workload"
+        ],
+        "geomean_time_vs_control": 0.9950815443237836,
+        "geomean_speedup_vs_control_pct": 0.49427664539380967
+      }
+    },
+    "jvm_balanced": {
+      "label": "Modern balanced: Kotlin 2.5.0, JDK 26, G1, 512m-2g",
+      "tech": "kotlin-jvm",
+      "cases": {
+        "fib": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 492.712999,
+          "mean_ms": 493.3009404285714,
+          "p95_ms": 496.8566831,
+          "min_ms": 491.038172,
+          "max_ms": 498.164432,
+          "stdev_ms": 2.3366463325408473,
+          "median_rss_mb": 54.1171875,
+          "max_rss_mb": 54.98828125,
+          "baseline_median_ms": 491.928377,
+          "baseline_p95_ms": 493.113469,
+          "baseline_rss_mb": 57.515625,
+          "delta_pct_vs_baseline": -0.15949923539377625,
+          "p95_delta_pct_vs_baseline": -0.759097922754162,
+          "rss_delta_pct_vs_baseline": 5.9087204563977185,
+          "rust_median_ms": 237.695521,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "102334155",
+          "control_median_ms": 491.843661,
+          "delta_pct_vs_control": -0.1767508801948405,
+          "control_rss_mb": 55.7578125,
+          "rss_delta_pct_vs_control": 2.9424127784783525
+        },
+        "primes": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 239.381826,
+          "mean_ms": 248.04521214285714,
+          "p95_ms": 280.1355532,
+          "min_ms": 236.687603,
+          "max_ms": 292.814206,
+          "stdev_ms": 20.277457593174177,
+          "median_rss_mb": 230.28125,
+          "max_rss_mb": 230.54296875,
+          "baseline_median_ms": 269.196521,
+          "baseline_p95_ms": 300.41905299999996,
+          "baseline_rss_mb": 233.95703125,
+          "delta_pct_vs_baseline": 11.075438452638855,
+          "p95_delta_pct_vs_baseline": 6.751735483301707,
+          "rss_delta_pct_vs_baseline": 1.5711351910907785,
+          "rust_median_ms": 230.889551,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "1857859:26942805919966:30000000",
+          "control_median_ms": 240.331936,
+          "delta_pct_vs_control": 0.3953323956080575,
+          "control_rss_mb": 238.34375,
+          "rss_delta_pct_vs_control": 3.38271928674446
+        },
+        "matmul": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 81.347158,
+          "mean_ms": 84.26867942857143,
+          "p95_ms": 95.1655599,
+          "min_ms": 79.722057,
+          "max_ms": 97.421169,
+          "stdev_ms": 6.807297880485985,
+          "median_rss_mb": 147.1875,
+          "max_rss_mb": 147.28515625,
+          "baseline_median_ms": 295.738112,
+          "baseline_p95_ms": 312.73469939999995,
+          "baseline_rss_mb": 148.90234375,
+          "delta_pct_vs_baseline": 72.49351547899245,
+          "p95_delta_pct_vs_baseline": 69.56987501464316,
+          "rss_delta_pct_vs_baseline": 1.1516566541619664,
+          "rust_median_ms": 246.634717,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "6694",
+          "control_median_ms": 283.310994,
+          "delta_pct_vs_control": 71.28697448288929,
+          "control_rss_mb": 148.73828125,
+          "rss_delta_pct_vs_control": 1.0426241563148357
+        },
+        "sort": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 131.850649,
+          "mean_ms": 131.76239757142858,
+          "p95_ms": 132.7317614,
+          "min_ms": 130.771844,
+          "max_ms": 133.006547,
+          "stdev_ms": 0.7492165671495079,
+          "median_rss_mb": 104.21484375,
+          "max_rss_mb": 104.40234375,
+          "baseline_median_ms": 132.770519,
+          "baseline_p95_ms": 133.8275692,
+          "baseline_rss_mb": 106.46875,
+          "delta_pct_vs_baseline": 0.6928269972342301,
+          "p95_delta_pct_vs_baseline": 0.8188206709204643,
+          "rss_delta_pct_vs_baseline": 2.116965071910772,
+          "rust_median_ms": 127.997593,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "5158018302696482617",
+          "control_median_ms": 132.702512,
+          "delta_pct_vs_control": 0.6419343440913979,
+          "control_rss_mb": 106.24609375,
+          "rss_delta_pct_vs_control": 1.9118349939336006
+        },
+        "hash": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 251.682433,
+          "mean_ms": 251.99332985714287,
+          "p95_ms": 253.28548030000002,
+          "min_ms": 251.524966,
+          "max_ms": 253.933726,
+          "stdev_ms": 0.8588003016397231,
+          "median_rss_mb": 87.07421875,
+          "max_rss_mb": 87.44921875,
+          "baseline_median_ms": 251.747385,
+          "baseline_p95_ms": 253.5606478,
+          "baseline_rss_mb": 87.828125,
+          "delta_pct_vs_baseline": 0.02580046660663634,
+          "p95_delta_pct_vs_baseline": 0.10852137442755844,
+          "rss_delta_pct_vs_baseline": 0.8583881871553104,
+          "rust_median_ms": 252.017056,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "86179d1e8d07b765",
+          "control_median_ms": 251.735719,
+          "delta_pct_vs_control": 0.02116743710890934,
+          "control_rss_mb": 89.66015625,
+          "rss_delta_pct_vs_control": 2.884154576743781
+        },
+        "alloc_objects": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 169.770308,
+          "mean_ms": 157.33143085714283,
+          "p95_ms": 180.3839104,
+          "min_ms": 128.631578,
+          "max_ms": 183.528022,
+          "stdev_ms": 22.479154136823176,
+          "median_rss_mb": 1753.23828125,
+          "max_rss_mb": 1767.56640625,
+          "baseline_median_ms": 204.763039,
+          "baseline_p95_ms": 219.7905442,
+          "baseline_rss_mb": 1395.37109375,
+          "delta_pct_vs_baseline": 17.089378615835056,
+          "p95_delta_pct_vs_baseline": 17.929176136049627,
+          "rss_delta_pct_vs_baseline": -25.64673935864955,
+          "rust_median_ms": 40.486591,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "3133750222618395877",
+          "control_median_ms": 147.288459,
+          "delta_pct_vs_control": -15.263822537514644,
+          "control_rss_mb": 1431.80859375,
+          "rss_delta_pct_vs_control": -22.449207869199522
+        },
+        "collections": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 150.495429,
+          "mean_ms": 142.9496452857143,
+          "p95_ms": 201.181533,
+          "min_ms": 76.529834,
+          "max_ms": 206.933262,
+          "stdev_ms": 49.03379537887741,
+          "median_rss_mb": 1388.14453125,
+          "max_rss_mb": 1475.81640625,
+          "baseline_median_ms": 262.280569,
+          "baseline_p95_ms": 368.9674997999999,
+          "baseline_rss_mb": 893.609375,
+          "delta_pct_vs_baseline": 42.620442843404085,
+          "p95_delta_pct_vs_baseline": 45.47445693481102,
+          "rss_delta_pct_vs_baseline": -55.34131244426571,
+          "rust_median_ms": 19.179907,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "49999995000000",
+          "control_median_ms": 242.41722,
+          "delta_pct_vs_control": 37.91883720141663,
+          "control_rss_mb": 1232.24609375,
+          "rss_delta_pct_vs_control": -12.651566784485901
+        },
+        "array_primitive": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 24.562139,
+          "mean_ms": 25.298104714285717,
+          "p95_ms": 28.2440072,
+          "min_ms": 23.725742,
+          "max_ms": 28.829975,
+          "stdev_ms": 1.8604757600610944,
+          "median_rss_mb": 180.65625,
+          "max_rss_mb": 181.44140625,
+          "baseline_median_ms": 26.655753,
+          "baseline_p95_ms": 28.2908226,
+          "baseline_rss_mb": 182.90234375,
+          "delta_pct_vs_baseline": 7.85426695693047,
+          "p95_delta_pct_vs_baseline": 0.16547910487410092,
+          "rss_delta_pct_vs_baseline": 1.2280289601264336,
+          "rust_median_ms": 27.190748,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "17179863807842816",
+          "control_median_ms": 25.898156,
+          "delta_pct_vs_control": 5.158734081299077,
+          "control_rss_mb": 183.1640625,
+          "rss_delta_pct_vs_control": 1.3691618682021753
+        },
+        "object_graph": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 26.455912,
+          "mean_ms": 34.93437828571429,
+          "p95_ms": 68.26777029999997,
+          "min_ms": 25.989184,
+          "max_ms": 86.032075,
+          "stdev_ms": 22.533516735375372,
+          "median_rss_mb": 458.4609375,
+          "max_rss_mb": 465.79296875,
+          "baseline_median_ms": 33.506679,
+          "baseline_p95_ms": 39.96128339999999,
+          "baseline_rss_mb": 335.7265625,
+          "delta_pct_vs_baseline": 21.042870288637072,
+          "p95_delta_pct_vs_baseline": -70.83477929540166,
+          "rss_delta_pct_vs_baseline": -36.55783864286878,
+          "rust_median_ms": 95.408422,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "2199020109825",
+          "control_median_ms": 24.396538,
+          "delta_pct_vs_control": -8.441255066600032,
+          "control_rss_mb": 336.71875,
+          "rss_delta_pct_vs_control": -36.1554524361949
+        },
+        "retention": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 61.565491,
+          "mean_ms": 61.990827857142854,
+          "p95_ms": 65.2094305,
+          "min_ms": 60.242652,
+          "max_ms": 65.978869,
+          "stdev_ms": 2.053970561792893,
+          "median_rss_mb": 288.25390625,
+          "max_rss_mb": 288.328125,
+          "baseline_median_ms": 60.807193,
+          "baseline_p95_ms": 61.8233488,
+          "baseline_rss_mb": 290.90234375,
+          "delta_pct_vs_baseline": -1.2470531241262912,
+          "p95_delta_pct_vs_baseline": -5.477027313667613,
+          "rss_delta_pct_vs_baseline": 0.9104215063581796,
+          "rust_median_ms": 65.428435,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "12834570240",
+          "control_median_ms": 61.84923,
+          "delta_pct_vs_control": 0.4587591470419229,
+          "control_rss_mb": 290.73046875,
+          "rss_delta_pct_vs_control": 0.8518414016418773
+        },
+        "gc_stress": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 366.479852,
+          "mean_ms": 366.05917714285715,
+          "p95_ms": 417.16155209999994,
+          "min_ms": 324.567044,
+          "max_ms": 433.06392,
+          "stdev_ms": 34.95125996331566,
+          "median_rss_mb": 2014.92578125,
+          "max_rss_mb": 2018.09375,
+          "baseline_median_ms": 532.266181,
+          "baseline_p95_ms": 615.9648658,
+          "baseline_rss_mb": 1170.203125,
+          "delta_pct_vs_baseline": 31.147259570113466,
+          "p95_delta_pct_vs_baseline": 32.27510605524541,
+          "rss_delta_pct_vs_baseline": -72.18598533908376,
+          "rust_median_ms": 72.89868,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "-693351223566158875",
+          "control_median_ms": 596.138135,
+          "delta_pct_vs_control": 38.5243401682397,
+          "control_rss_mb": 1179.77734375,
+          "rss_delta_pct_vs_control": -70.78864854663387
+        },
+        "parallel_cpu_w1": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 860.88279,
+          "mean_ms": 861.877467,
+          "p95_ms": 866.197473,
+          "min_ms": 860.139082,
+          "max_ms": 867.812724,
+          "stdev_ms": 2.728377761789901,
+          "median_rss_mb": 57.328125,
+          "max_rss_mb": 57.62109375,
+          "baseline_median_ms": 860.945251,
+          "baseline_p95_ms": 865.7610238,
+          "baseline_rss_mb": 57.19140625,
+          "delta_pct_vs_baseline": 0.007254932869126748,
+          "p95_delta_pct_vs_baseline": -0.05041220244407704,
+          "rss_delta_pct_vs_baseline": -0.23905470937777476,
+          "rust_median_ms": 422.981806,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 860.617701,
+          "delta_pct_vs_control": -0.03080217844601235,
+          "control_rss_mb": 57.37890625,
+          "rss_delta_pct_vs_control": 0.08850159983661243
+        },
+        "parallel_cpu_w2": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 529.89821,
+          "mean_ms": 530.4984387142857,
+          "p95_ms": 532.4481807999999,
+          "min_ms": 529.809448,
+          "max_ms": 533.016763,
+          "stdev_ms": 1.2056136709155918,
+          "median_rss_mb": 57.3515625,
+          "max_rss_mb": 61.76171875,
+          "baseline_median_ms": 530.170781,
+          "baseline_p95_ms": 532.9621106,
+          "baseline_rss_mb": 56.66796875,
+          "delta_pct_vs_baseline": 0.051411924189025515,
+          "p95_delta_pct_vs_baseline": 0.09642895616377951,
+          "rss_delta_pct_vs_baseline": -1.2063141931481354,
+          "rust_median_ms": 266.564198,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 530.206818,
+          "delta_pct_vs_control": 0.05820521153691564,
+          "control_rss_mb": 57.8359375,
+          "rss_delta_pct_vs_control": 0.8374983114953396
+        },
+        "parallel_cpu_w4": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 265.989665,
+          "mean_ms": 266.2848781428571,
+          "p95_ms": 267.80425759999997,
+          "min_ms": 265.223518,
+          "max_ms": 268.122434,
+          "stdev_ms": 0.9840360492364111,
+          "median_rss_mb": 57.4296875,
+          "max_rss_mb": 61.5,
+          "baseline_median_ms": 266.174473,
+          "baseline_p95_ms": 267.1918094,
+          "baseline_rss_mb": 58.91796875,
+          "delta_pct_vs_baseline": 0.06943115089777052,
+          "p95_delta_pct_vs_baseline": -0.22921668196912937,
+          "rss_delta_pct_vs_baseline": 2.526022674534244,
+          "rust_median_ms": 129.179887,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 265.764809,
+          "delta_pct_vs_control": -0.08460713848686731,
+          "control_rss_mb": 59.0234375,
+          "rss_delta_pct_vs_control": 2.700198544010589
+        },
+        "parallel_cpu_w6": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 178.429788,
+          "mean_ms": 181.51987514285716,
+          "p95_ms": 190.4250216,
+          "min_ms": 177.704757,
+          "max_ms": 191.338578,
+          "stdev_ms": 5.740719583786558,
+          "median_rss_mb": 57.46875,
+          "max_rss_mb": 57.8515625,
+          "baseline_median_ms": 177.737573,
+          "baseline_p95_ms": 183.2628264,
+          "baseline_rss_mb": 58.79296875,
+          "delta_pct_vs_baseline": -0.3894590143863416,
+          "p95_delta_pct_vs_baseline": -3.9081549382892273,
+          "rss_delta_pct_vs_baseline": 2.252342037073949,
+          "rust_median_ms": 88.343247,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 177.862164,
+          "delta_pct_vs_control": -0.3191370144355125,
+          "control_rss_mb": 58.7421875,
+          "rss_delta_pct_vs_control": 2.1678414682803564
+        },
+        "parallel_cpu_w8": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 151.077084,
+          "mean_ms": 150.91824100000002,
+          "p95_ms": 153.9522676,
+          "min_ms": 148.102385,
+          "max_ms": 154.076938,
+          "stdev_ms": 2.328937005828057,
+          "median_rss_mb": 57.54296875,
+          "max_rss_mb": 64.0546875,
+          "baseline_median_ms": 144.956145,
+          "baseline_p95_ms": 149.96136199999998,
+          "baseline_rss_mb": 60.6875,
+          "delta_pct_vs_baseline": -4.222614363813291,
+          "p95_delta_pct_vs_baseline": -2.661289245959249,
+          "rss_delta_pct_vs_baseline": 5.1815139031925845,
+          "rust_median_ms": 89.461707,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 145.780616,
+          "delta_pct_vs_control": -3.6331771296672284,
+          "control_rss_mb": 61.40625,
+          "rss_delta_pct_vs_control": 6.291348600508906
+        },
+        "producer_consumer": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 9.977532,
+          "mean_ms": 10.059338428571428,
+          "p95_ms": 10.7263416,
+          "min_ms": 9.341238,
+          "max_ms": 10.782609,
+          "stdev_ms": 0.4928960016010332,
+          "median_rss_mb": 88.22265625,
+          "max_rss_mb": 90.07421875,
+          "baseline_median_ms": 10.156585,
+          "baseline_p95_ms": 10.629737599999999,
+          "baseline_rss_mb": 89.4140625,
+          "delta_pct_vs_baseline": 1.7629252352045464,
+          "p95_delta_pct_vs_baseline": -0.9088088872485529,
+          "rss_delta_pct_vs_baseline": 1.3324595893403233,
+          "rust_median_ms": 194.935287,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "19999900000:200000",
+          "control_median_ms": 9.7663,
+          "delta_pct_vs_control": -2.1628661826894606,
+          "control_rss_mb": 92.36328125,
+          "rss_delta_pct_vs_control": 4.482977373651935
+        },
+        "shared_workload": {
+          "profile": "jvm_balanced",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 116.629558,
+          "mean_ms": 114.11073514285714,
+          "p95_ms": 116.9664347,
+          "min_ms": 106.842091,
+          "max_ms": 117.008117,
+          "stdev_ms": 4.314372057468866,
+          "median_rss_mb": 57.484375,
+          "max_rss_mb": 57.75390625,
+          "baseline_median_ms": 110.531189,
+          "baseline_p95_ms": 110.81363979999999,
+          "baseline_rss_mb": 58.37890625,
+          "delta_pct_vs_baseline": -5.5173286881045005,
+          "p95_delta_pct_vs_baseline": -5.552380475097438,
+          "rss_delta_pct_vs_baseline": 1.5322850451656072,
+          "rust_median_ms": 113.713487,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "12000000",
+          "control_median_ms": 114.357634,
+          "delta_pct_vs_control": -1.986683285175346,
+          "control_rss_mb": 56.15234375,
+          "rss_delta_pct_vs_control": -2.3721739130434782
+        }
+      },
+      "summary": {
+        "geomean_time_vs_baseline": 0.8580523231537599,
+        "geomean_speedup_vs_baseline_pct": 16.543009443120347,
+        "improved_cases_gt_1pct": [
+          "primes",
+          "matmul",
+          "alloc_objects",
+          "collections",
+          "array_primitive",
+          "object_graph",
+          "gc_stress",
+          "producer_consumer"
+        ],
+        "regressed_cases_gt_1pct": [
+          "retention",
+          "parallel_cpu_w8",
+          "shared_workload"
+        ],
+        "neutral_cases_within_1pct": [
+          "fib",
+          "sort",
+          "hash",
+          "parallel_cpu_w1",
+          "parallel_cpu_w2",
+          "parallel_cpu_w4",
+          "parallel_cpu_w6"
+        ],
+        "beats_rust_count": 6,
+        "beats_rust_cases": [
+          "matmul",
+          "hash",
+          "array_primitive",
+          "object_graph",
+          "retention",
+          "producer_consumer"
+        ],
+        "geomean_time_vs_control": 0.896138802740088,
+        "geomean_speedup_vs_control_pct": 11.58985605157814
+      }
+    },
+    "jvm_throughput": {
+      "label": "Modern throughput: Kotlin 2.5.0, JDK 26, ParallelGC, 3g fixed + AlwaysPreTouch",
+      "tech": "kotlin-jvm",
+      "cases": {
+        "fib": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 491.599978,
+          "mean_ms": 491.88797585714286,
+          "p95_ms": 493.1207182,
+          "min_ms": 491.243946,
+          "max_ms": 493.53043,
+          "stdev_ms": 0.793880450139997,
+          "median_rss_mb": 3126.7578125,
+          "max_rss_mb": 3127.59375,
+          "baseline_median_ms": 491.928377,
+          "baseline_p95_ms": 493.113469,
+          "baseline_rss_mb": 57.515625,
+          "delta_pct_vs_baseline": 0.06675748246171827,
+          "p95_delta_pct_vs_baseline": -0.0014700876077651292,
+          "rss_delta_pct_vs_baseline": -5336.362401521325,
+          "rust_median_ms": 237.695521,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "102334155",
+          "control_median_ms": 491.843661,
+          "delta_pct_vs_control": 0.04954480850775382,
+          "control_rss_mb": 55.7578125,
+          "rss_delta_pct_vs_control": -5507.748353649993
+        },
+        "primes": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 231.396558,
+          "mean_ms": 233.16708457142857,
+          "p95_ms": 239.249142,
+          "min_ms": 228.528815,
+          "max_ms": 240.096675,
+          "stdev_ms": 4.210303535907711,
+          "median_rss_mb": 3128.65234375,
+          "max_rss_mb": 3130.76171875,
+          "baseline_median_ms": 269.196521,
+          "baseline_p95_ms": 300.41905299999996,
+          "baseline_rss_mb": 233.95703125,
+          "delta_pct_vs_baseline": 14.041772478924427,
+          "p95_delta_pct_vs_baseline": 20.36152846803627,
+          "rss_delta_pct_vs_baseline": -1237.2764763828827,
+          "rust_median_ms": 230.889551,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "1857859:26942805919966:30000000",
+          "control_median_ms": 240.331936,
+          "delta_pct_vs_control": 3.7179320188225065,
+          "control_rss_mb": 238.34375,
+          "rss_delta_pct_vs_control": -1212.6638914383113
+        },
+        "matmul": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 140.153297,
+          "mean_ms": 140.74038428571427,
+          "p95_ms": 145.9621794,
+          "min_ms": 135.51046,
+          "max_ms": 147.637542,
+          "stdev_ms": 3.6307339604322295,
+          "median_rss_mb": 3129.38671875,
+          "max_rss_mb": 3129.73046875,
+          "baseline_median_ms": 295.738112,
+          "baseline_p95_ms": 312.73469939999995,
+          "baseline_rss_mb": 148.90234375,
+          "delta_pct_vs_baseline": 52.60898365375376,
+          "p95_delta_pct_vs_baseline": 53.32715567538969,
+          "rss_delta_pct_vs_baseline": -2001.6369789343898,
+          "rust_median_ms": 246.634717,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "6694",
+          "control_median_ms": 283.310994,
+          "delta_pct_vs_control": 50.530230041125755,
+          "control_rss_mb": 148.73828125,
+          "rss_delta_pct_vs_control": -2003.9551435249625
+        },
+        "sort": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 131.338648,
+          "mean_ms": 134.25093785714287,
+          "p95_ms": 145.6140111,
+          "min_ms": 129.839982,
+          "max_ms": 150.018621,
+          "stdev_ms": 7.241352025463787,
+          "median_rss_mb": 3128.60546875,
+          "max_rss_mb": 3128.76953125,
+          "baseline_median_ms": 132.770519,
+          "baseline_p95_ms": 133.8275692,
+          "baseline_rss_mb": 106.46875,
+          "delta_pct_vs_baseline": 1.0784555267122222,
+          "p95_delta_pct_vs_baseline": -8.807185223835031,
+          "rss_delta_pct_vs_baseline": -2838.5199589081303,
+          "rust_median_ms": 127.997593,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "5158018302696482617",
+          "control_median_ms": 132.702512,
+          "delta_pct_vs_control": 1.0277604993641767,
+          "control_rss_mb": 106.24609375,
+          "rss_delta_pct_vs_control": -2844.6781131659254
+        },
+        "hash": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 251.585703,
+          "mean_ms": 251.69993571428571,
+          "p95_ms": 252.2954088,
+          "min_ms": 251.389096,
+          "max_ms": 252.552447,
+          "stdev_ms": 0.3875068276180065,
+          "median_rss_mb": 3126.96875,
+          "max_rss_mb": 3127.66015625,
+          "baseline_median_ms": 251.747385,
+          "baseline_p95_ms": 253.5606478,
+          "baseline_rss_mb": 87.828125,
+          "delta_pct_vs_baseline": 0.06422390445088962,
+          "p95_delta_pct_vs_baseline": 0.4989887078210913,
+          "rss_delta_pct_vs_baseline": -3460.327343888988,
+          "rust_median_ms": 252.017056,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "86179d1e8d07b765",
+          "control_median_ms": 251.735719,
+          "delta_pct_vs_control": 0.05959265558178246,
+          "control_rss_mb": 89.66015625,
+          "rss_delta_pct_vs_control": -3387.578965712543
+        },
+        "alloc_objects": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 55.111768,
+          "mean_ms": 55.07519942857142,
+          "p95_ms": 55.7496968,
+          "min_ms": 54.594414,
+          "max_ms": 55.934378,
+          "stdev_ms": 0.4652342656733477,
+          "median_rss_mb": 3127.05078125,
+          "max_rss_mb": 3128.12890625,
+          "baseline_median_ms": 204.763039,
+          "baseline_p95_ms": 219.7905442,
+          "baseline_rss_mb": 1395.37109375,
+          "delta_pct_vs_baseline": 73.08509960139828,
+          "p95_delta_pct_vs_baseline": 74.6350795012955,
+          "rss_delta_pct_vs_baseline": -124.10173145024706,
+          "rust_median_ms": 40.486591,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "3133750222618395877",
+          "control_median_ms": 147.288459,
+          "delta_pct_vs_control": 62.58242609490537,
+          "control_rss_mb": 1431.80859375,
+          "rss_delta_pct_vs_control": -118.39865991166111
+        },
+        "collections": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 46.001021,
+          "mean_ms": 46.401563571428575,
+          "p95_ms": 47.2621169,
+          "min_ms": 45.699503,
+          "max_ms": 47.359565,
+          "stdev_ms": 0.6889204958195728,
+          "median_rss_mb": 3127.86328125,
+          "max_rss_mb": 3128.28515625,
+          "baseline_median_ms": 262.280569,
+          "baseline_p95_ms": 368.9674997999999,
+          "baseline_rss_mb": 893.609375,
+          "delta_pct_vs_baseline": 82.4611403065852,
+          "p95_delta_pct_vs_baseline": 87.19071004204473,
+          "rss_delta_pct_vs_baseline": -250.0257907712752,
+          "rust_median_ms": 19.179907,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "49999995000000",
+          "control_median_ms": 242.41722,
+          "delta_pct_vs_control": 81.02402915106443,
+          "control_rss_mb": 1232.24609375,
+          "rss_delta_pct_vs_control": -153.83430283241665
+        },
+        "array_primitive": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 23.380698,
+          "mean_ms": 23.24228642857143,
+          "p95_ms": 23.715646,
+          "min_ms": 22.703036,
+          "max_ms": 23.784742,
+          "stdev_ms": 0.4289459992617011,
+          "median_rss_mb": 3128.421875,
+          "max_rss_mb": 3128.6796875,
+          "baseline_median_ms": 26.655753,
+          "baseline_p95_ms": 28.2908226,
+          "baseline_rss_mb": 182.90234375,
+          "delta_pct_vs_baseline": 12.286484647423022,
+          "p95_delta_pct_vs_baseline": 16.171946163205586,
+          "rss_delta_pct_vs_baseline": -1610.4329069047265,
+          "rust_median_ms": 27.190748,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "17179863807842816",
+          "control_median_ms": 25.898156,
+          "delta_pct_vs_control": 9.720607135118042,
+          "control_rss_mb": 183.1640625,
+          "rss_delta_pct_vs_control": -1607.9889102153977
+        },
+        "object_graph": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 23.497224,
+          "mean_ms": 24.025782,
+          "p95_ms": 26.3613601,
+          "min_ms": 23.121234,
+          "max_ms": 27.499156,
+          "stdev_ms": 1.5423600497048884,
+          "median_rss_mb": 3126.57421875,
+          "max_rss_mb": 3127.21875,
+          "baseline_median_ms": 33.506679,
+          "baseline_p95_ms": 39.96128339999999,
+          "baseline_rss_mb": 335.7265625,
+          "delta_pct_vs_baseline": 29.873014272766333,
+          "p95_delta_pct_vs_baseline": 34.03274905830476,
+          "rss_delta_pct_vs_baseline": -831.2859237195448,
+          "rust_median_ms": 95.408422,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "2199020109825",
+          "control_median_ms": 24.396538,
+          "delta_pct_vs_control": 3.686236137274889,
+          "control_rss_mb": 336.71875,
+          "rss_delta_pct_vs_control": -828.5417633410672
+        },
+        "retention": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 59.985993,
+          "mean_ms": 60.83839014285714,
+          "p95_ms": 65.0558964,
+          "min_ms": 58.853816,
+          "max_ms": 66.968352,
+          "stdev_ms": 2.7567871913237094,
+          "median_rss_mb": 3127.59375,
+          "max_rss_mb": 3127.9296875,
+          "baseline_median_ms": 60.807193,
+          "baseline_p95_ms": 61.8233488,
+          "baseline_rss_mb": 290.90234375,
+          "delta_pct_vs_baseline": 1.3504981228125388,
+          "p95_delta_pct_vs_baseline": -5.228684085776985,
+          "rss_delta_pct_vs_baseline": -975.1352875616012,
+          "rust_median_ms": 65.428435,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "12834570240",
+          "control_median_ms": 61.84923,
+          "delta_pct_vs_control": 3.0125468013102155,
+          "control_rss_mb": 290.73046875,
+          "rss_delta_pct_vs_control": -975.7708895965173
+        },
+        "gc_stress": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 137.69982,
+          "mean_ms": 137.50780728571428,
+          "p95_ms": 139.8151201,
+          "min_ms": 135.170459,
+          "max_ms": 140.048014,
+          "stdev_ms": 1.7712361126647993,
+          "median_rss_mb": 3127.64453125,
+          "max_rss_mb": 3128.0234375,
+          "baseline_median_ms": 532.266181,
+          "baseline_p95_ms": 615.9648658,
+          "baseline_rss_mb": 1170.203125,
+          "delta_pct_vs_baseline": 74.12951923015376,
+          "p95_delta_pct_vs_baseline": 77.30144560787382,
+          "rss_delta_pct_vs_baseline": -167.27364373172392,
+          "rust_median_ms": 72.89868,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "-693351223566158875",
+          "control_median_ms": 596.138135,
+          "delta_pct_vs_control": 76.90135693130922,
+          "control_rss_mb": 1179.77734375,
+          "rss_delta_pct_vs_control": -165.10464434827813
+        },
+        "parallel_cpu_w1": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 860.902821,
+          "mean_ms": 860.8500535714286,
+          "p95_ms": 861.4536359,
+          "min_ms": 860.104882,
+          "max_ms": 861.543299,
+          "stdev_ms": 0.5126855789347362,
+          "median_rss_mb": 3127.9921875,
+          "max_rss_mb": 3128.16015625,
+          "baseline_median_ms": 860.945251,
+          "baseline_p95_ms": 865.7610238,
+          "baseline_rss_mb": 57.19140625,
+          "delta_pct_vs_baseline": 0.004928304087941075,
+          "p95_delta_pct_vs_baseline": 0.4975261973672579,
+          "rss_delta_pct_vs_baseline": -5369.339525988662,
+          "rust_median_ms": 422.981806,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 860.617701,
+          "delta_pct_vs_control": -0.03312969273914647,
+          "control_rss_mb": 57.37890625,
+          "rss_delta_pct_vs_control": -5351.467084212676
+        },
+        "parallel_cpu_w2": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 530.20457,
+          "mean_ms": 530.2541241428571,
+          "p95_ms": 530.7449854,
+          "min_ms": 529.808311,
+          "max_ms": 530.862538,
+          "stdev_ms": 0.36795157799291134,
+          "median_rss_mb": 3127.890625,
+          "max_rss_mb": 3128.4140625,
+          "baseline_median_ms": 530.170781,
+          "baseline_p95_ms": 532.9621106,
+          "baseline_rss_mb": 56.66796875,
+          "delta_pct_vs_baseline": -0.0063732293839777075,
+          "p95_delta_pct_vs_baseline": 0.4160005291002654,
+          "rss_delta_pct_vs_baseline": -5419.680154408217,
+          "rust_median_ms": 266.564198,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 530.206818,
+          "delta_pct_vs_control": 0.00042398549465817834,
+          "control_rss_mb": 57.8359375,
+          "rss_delta_pct_vs_control": -5308.212886667568
+        },
+        "parallel_cpu_w4": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 266.055597,
+          "mean_ms": 267.47749214285716,
+          "p95_ms": 272.1481755,
+          "min_ms": 265.478451,
+          "max_ms": 273.895374,
+          "stdev_ms": 2.9868910654408714,
+          "median_rss_mb": 3127.890625,
+          "max_rss_mb": 3128.21875,
+          "baseline_median_ms": 266.174473,
+          "baseline_p95_ms": 267.1918094,
+          "baseline_rss_mb": 58.91796875,
+          "delta_pct_vs_baseline": 0.04466093185427297,
+          "p95_delta_pct_vs_baseline": -1.8549842942902608,
+          "rss_delta_pct_vs_baseline": -5208.890804216668,
+          "rust_median_ms": 129.179887,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 265.764809,
+          "delta_pct_vs_control": -0.10941553966234996,
+          "control_rss_mb": 59.0234375,
+          "rss_delta_pct_vs_control": -5199.404367968233
+        },
+        "parallel_cpu_w6": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 177.837536,
+          "mean_ms": 177.90033128571426,
+          "p95_ms": 178.638096,
+          "min_ms": 177.141903,
+          "max_ms": 178.693275,
+          "stdev_ms": 0.6035597811900929,
+          "median_rss_mb": 3128.24609375,
+          "max_rss_mb": 3132.36328125,
+          "baseline_median_ms": 177.737573,
+          "baseline_p95_ms": 183.2628264,
+          "baseline_rss_mb": 58.79296875,
+          "delta_pct_vs_baseline": -0.05624190671265803,
+          "p95_delta_pct_vs_baseline": 2.5235507335818346,
+          "rss_delta_pct_vs_baseline": -5220.782672247691,
+          "rust_median_ms": 88.343247,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 177.862164,
+          "delta_pct_vs_control": 0.013846677363043316,
+          "control_rss_mb": 58.7421875,
+          "rss_delta_pct_vs_control": -5225.382364676154
+        },
+        "parallel_cpu_w8": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 152.344805,
+          "mean_ms": 150.578046,
+          "p95_ms": 153.3690565,
+          "min_ms": 145.995588,
+          "max_ms": 153.481471,
+          "stdev_ms": 3.0290650842326485,
+          "median_rss_mb": 3128.2265625,
+          "max_rss_mb": 3128.87109375,
+          "baseline_median_ms": 144.956145,
+          "baseline_p95_ms": 149.96136199999998,
+          "baseline_rss_mb": 60.6875,
+          "delta_pct_vs_baseline": -5.097169216248139,
+          "p95_delta_pct_vs_baseline": -2.2723816685527436,
+          "rss_delta_pct_vs_baseline": -5054.647270854789,
+          "rust_median_ms": 89.461707,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 145.780616,
+          "delta_pct_vs_control": -4.502785884784571,
+          "control_rss_mb": 61.40625,
+          "rss_delta_pct_vs_control": -4994.312977099236
+        },
+        "producer_consumer": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 9.110859,
+          "mean_ms": 9.140245714285715,
+          "p95_ms": 9.707171,
+          "min_ms": 8.640364,
+          "max_ms": 9.755459,
+          "stdev_ms": 0.5014063224690181,
+          "median_rss_mb": 3132.92578125,
+          "max_rss_mb": 3134.7578125,
+          "baseline_median_ms": 10.156585,
+          "baseline_p95_ms": 10.629737599999999,
+          "baseline_rss_mb": 89.4140625,
+          "delta_pct_vs_baseline": 10.296039466021307,
+          "p95_delta_pct_vs_baseline": 8.679109821111652,
+          "rss_delta_pct_vs_baseline": -3403.840104849279,
+          "rust_median_ms": 194.935287,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "19999900000:200000",
+          "control_median_ms": 9.7663,
+          "delta_pct_vs_control": 6.711251958264643,
+          "control_rss_mb": 92.36328125,
+          "rss_delta_pct_vs_control": -3291.960245294988
+        },
+        "shared_workload": {
+          "profile": "jvm_throughput",
+          "tech": "kotlin-jvm",
+          "n": 7,
+          "median_ms": 117.169983,
+          "mean_ms": 118.12030257142858,
+          "p95_ms": 121.8560002,
+          "min_ms": 116.95869,
+          "max_ms": 123.737542,
+          "stdev_ms": 2.483049408405041,
+          "median_rss_mb": 3127.953125,
+          "max_rss_mb": 3128.4296875,
+          "baseline_median_ms": 110.531189,
+          "baseline_p95_ms": 110.81363979999999,
+          "baseline_rss_mb": 58.37890625,
+          "delta_pct_vs_baseline": -6.006263082902333,
+          "p95_delta_pct_vs_baseline": -9.96480254590465,
+          "rss_delta_pct_vs_baseline": -5258.019404483104,
+          "rust_median_ms": 113.713487,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "12000000",
+          "control_median_ms": 114.357634,
+          "delta_pct_vs_control": -2.4592577702333345,
+          "control_rss_mb": 56.15234375,
+          "rss_delta_pct_vs_control": -5470.4765217391305
+        }
+      },
+      "summary": {
+        "geomean_time_vs_baseline": 0.7239117408713637,
+        "geomean_speedup_vs_baseline_pct": 38.13838670392502,
+        "improved_cases_gt_1pct": [
+          "primes",
+          "matmul",
+          "sort",
+          "alloc_objects",
+          "collections",
+          "array_primitive",
+          "object_graph",
+          "retention",
+          "gc_stress",
+          "producer_consumer"
+        ],
+        "regressed_cases_gt_1pct": [
+          "parallel_cpu_w8",
+          "shared_workload"
+        ],
+        "neutral_cases_within_1pct": [
+          "fib",
+          "hash",
+          "parallel_cpu_w1",
+          "parallel_cpu_w2",
+          "parallel_cpu_w4",
+          "parallel_cpu_w6"
+        ],
+        "beats_rust_count": 6,
+        "beats_rust_cases": [
+          "matmul",
+          "hash",
+          "array_primitive",
+          "object_graph",
+          "retention",
+          "producer_consumer"
+        ],
+        "geomean_time_vs_control": 0.756044105060604,
+        "geomean_speedup_vs_control_pct": 32.26741579049024
+      }
+    },
+    "kn_base": {
+      "label": "Kotlin/Native baseline 2.3.21, -opt",
+      "tech": "kotlin-native",
+      "cases": {
+        "fib": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 303.677334,
+          "mean_ms": 304.0934121428571,
+          "p95_ms": 305.6046073,
+          "min_ms": 303.568922,
+          "max_ms": 306.171061,
+          "stdev_ms": 0.9477472341639862,
+          "median_rss_mb": 18.3828125,
+          "max_rss_mb": 18.3828125,
+          "baseline_median_ms": 305.173184,
+          "baseline_p95_ms": 308.24121160000004,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 0.4901642996260178,
+          "p95_delta_pct_vs_baseline": 0.8553704698713441,
+          "rss_delta_pct_vs_baseline": -1.2043010752688172,
+          "rust_median_ms": 237.695521,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "102334155",
+          "control_median_ms": 303.677334,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.3828125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "primes": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 256.305459,
+          "mean_ms": 254.46819,
+          "p95_ms": 264.1498403,
+          "min_ms": 245.751632,
+          "max_ms": 266.877017,
+          "stdev_ms": 7.286594450060587,
+          "median_rss_mb": 61.73046875,
+          "max_rss_mb": 61.84375,
+          "baseline_median_ms": 255.903983,
+          "baseline_p95_ms": 284.50213019999995,
+          "baseline_rss_mb": 61.75,
+          "delta_pct_vs_baseline": -0.15688540494501563,
+          "p95_delta_pct_vs_baseline": 7.153651146897445,
+          "rss_delta_pct_vs_baseline": 0.031629554655870445,
+          "rust_median_ms": 230.889551,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "1857859:26942805919966:30000000",
+          "control_median_ms": 256.305459,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 61.73046875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "matmul": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 810.57073,
+          "mean_ms": 810.8636048571428,
+          "p95_ms": 819.9202168,
+          "min_ms": 805.052692,
+          "max_ms": 822.727165,
+          "stdev_ms": 6.127047518699251,
+          "median_rss_mb": 27.796875,
+          "max_rss_mb": 27.828125,
+          "baseline_median_ms": 805.497045,
+          "baseline_p95_ms": 809.1187224,
+          "baseline_rss_mb": 27.80078125,
+          "delta_pct_vs_baseline": -0.6298825093765638,
+          "p95_delta_pct_vs_baseline": -1.3349702708597246,
+          "rss_delta_pct_vs_baseline": 0.01405086412814388,
+          "rust_median_ms": 246.634717,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "6694",
+          "control_median_ms": 810.57073,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 27.796875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "sort": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 142.107145,
+          "mean_ms": 141.99599628571428,
+          "p95_ms": 142.5206293,
+          "min_ms": 141.450204,
+          "max_ms": 142.64296,
+          "stdev_ms": 0.4179554214505426,
+          "median_rss_mb": 18.94921875,
+          "max_rss_mb": 19.0625,
+          "baseline_median_ms": 141.744232,
+          "baseline_p95_ms": 142.4382268,
+          "baseline_rss_mb": 19.0625,
+          "delta_pct_vs_baseline": -0.2560336987821782,
+          "p95_delta_pct_vs_baseline": -0.05785139414555012,
+          "rss_delta_pct_vs_baseline": 0.5942622950819672,
+          "rust_median_ms": 127.997593,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "5158018302696482617",
+          "control_median_ms": 142.107145,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.94921875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "hash": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 251.891289,
+          "mean_ms": 252.4497357142857,
+          "p95_ms": 253.5951605,
+          "min_ms": 251.658324,
+          "max_ms": 253.77506,
+          "stdev_ms": 0.847943760629544,
+          "median_rss_mb": 36.5625,
+          "max_rss_mb": 36.57421875,
+          "baseline_median_ms": 252.002192,
+          "baseline_p95_ms": 253.8094998,
+          "baseline_rss_mb": 36.54296875,
+          "delta_pct_vs_baseline": 0.04400874417791077,
+          "p95_delta_pct_vs_baseline": 0.08444888791353507,
+          "rss_delta_pct_vs_baseline": -0.053447354355959376,
+          "rust_median_ms": 252.017056,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "86179d1e8d07b765",
+          "control_median_ms": 251.891289,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 36.5625,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "alloc_objects": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 325.225408,
+          "mean_ms": 325.8948818571429,
+          "p95_ms": 333.4603167,
+          "min_ms": 317.064153,
+          "max_ms": 333.904461,
+          "stdev_ms": 6.048350016965394,
+          "median_rss_mb": 461.85546875,
+          "max_rss_mb": 462.0859375,
+          "baseline_median_ms": 327.827955,
+          "baseline_p95_ms": 331.8589834,
+          "baseline_rss_mb": 461.8515625,
+          "delta_pct_vs_baseline": 0.7938758608917164,
+          "p95_delta_pct_vs_baseline": -0.482534263075797,
+          "rss_delta_pct_vs_baseline": -0.0008457804015765346,
+          "rust_median_ms": 40.486591,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "3133750222618395877",
+          "control_median_ms": 325.225408,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 461.85546875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "collections": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 305.033942,
+          "mean_ms": 309.16580671428574,
+          "p95_ms": 322.06166659999997,
+          "min_ms": 302.278598,
+          "max_ms": 325.388672,
+          "stdev_ms": 8.218448469010953,
+          "median_rss_mb": 488.59375,
+          "max_rss_mb": 492.08203125,
+          "baseline_median_ms": 314.365094,
+          "baseline_p95_ms": 372.08585519999997,
+          "baseline_rss_mb": 488.63671875,
+          "delta_pct_vs_baseline": 2.9682532119803273,
+          "p95_delta_pct_vs_baseline": 13.444259678485087,
+          "rss_delta_pct_vs_baseline": 0.00879359826046638,
+          "rust_median_ms": 19.179907,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "49999995000000",
+          "control_median_ms": 305.033942,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 488.59375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "array_primitive": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 39.203623,
+          "mean_ms": 39.31768257142857,
+          "p95_ms": 40.0774189,
+          "min_ms": 38.564071,
+          "max_ms": 40.204246,
+          "stdev_ms": 0.5606772920925956,
+          "median_rss_mb": 248.109375,
+          "max_rss_mb": 248.2421875,
+          "baseline_median_ms": 55.166657,
+          "baseline_p95_ms": 68.8722868,
+          "baseline_rss_mb": 248.08203125,
+          "delta_pct_vs_baseline": 28.936018363411076,
+          "p95_delta_pct_vs_baseline": 41.809077697126796,
+          "rss_delta_pct_vs_baseline": -0.01102205986553087,
+          "rust_median_ms": 27.190748,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "17179863807842816",
+          "control_median_ms": 39.203623,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 248.109375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "object_graph": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 91.609616,
+          "mean_ms": 100.67082071428571,
+          "p95_ms": 118.8141746,
+          "min_ms": 89.910818,
+          "max_ms": 122.571386,
+          "stdev_ms": 13.175810338276387,
+          "median_rss_mb": 137.60546875,
+          "max_rss_mb": 141.06640625,
+          "baseline_median_ms": 130.267853,
+          "baseline_p95_ms": 163.0710504,
+          "baseline_rss_mb": 114.9921875,
+          "delta_pct_vs_baseline": 29.675960806692654,
+          "p95_delta_pct_vs_baseline": 27.13962759879297,
+          "rss_delta_pct_vs_baseline": -19.665058767579318,
+          "rust_median_ms": 95.408422,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "2199020109825",
+          "control_median_ms": 91.609616,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 137.60546875,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "retention": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 131.366134,
+          "mean_ms": 131.30673028571428,
+          "p95_ms": 135.81594379999999,
+          "min_ms": 125.311637,
+          "max_ms": 136.451192,
+          "stdev_ms": 3.83495131944851,
+          "median_rss_mb": 132.0234375,
+          "max_rss_mb": 132.0625,
+          "baseline_median_ms": 130.696967,
+          "baseline_p95_ms": 136.450201,
+          "baseline_rss_mb": 132.046875,
+          "delta_pct_vs_baseline": -0.5119988744650726,
+          "p95_delta_pct_vs_baseline": 0.4648268711601294,
+          "rss_delta_pct_vs_baseline": 0.01774937877174299,
+          "rust_median_ms": 65.428435,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "12834570240",
+          "control_median_ms": 131.366134,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 132.0234375,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "gc_stress": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 792.207941,
+          "mean_ms": 791.5942934285714,
+          "p95_ms": 806.1242139,
+          "min_ms": 763.620506,
+          "max_ms": 807.448605,
+          "stdev_ms": 14.271941764553622,
+          "median_rss_mb": 72.30078125,
+          "max_rss_mb": 72.8046875,
+          "baseline_median_ms": 808.328896,
+          "baseline_p95_ms": 848.2201601999999,
+          "baseline_rss_mb": 71.2890625,
+          "delta_pct_vs_baseline": 1.9943558964394588,
+          "p95_delta_pct_vs_baseline": 4.9628561398581015,
+          "rss_delta_pct_vs_baseline": -1.4191780821917808,
+          "rust_median_ms": 72.89868,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "-693351223566158875",
+          "control_median_ms": 792.207941,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 72.30078125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w1": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 531.756428,
+          "mean_ms": 532.5700362857143,
+          "p95_ms": 535.3875908,
+          "min_ms": 531.346744,
+          "max_ms": 536.217284,
+          "stdev_ms": 1.7547262034663782,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 532.940029,
+          "baseline_p95_ms": 536.525836,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 0.22208896603635553,
+          "p95_delta_pct_vs_baseline": 0.2121510510073607,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 422.981806,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 531.756428,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w2": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 329.205288,
+          "mean_ms": 329.4374202857143,
+          "p95_ms": 330.166702,
+          "min_ms": 328.667459,
+          "max_ms": 330.190642,
+          "stdev_ms": 0.631402044036584,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 330.14311,
+          "baseline_p95_ms": 331.3344924,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 0.2840652951987951,
+          "p95_delta_pct_vs_baseline": 0.35245059804706325,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 266.564198,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 329.205288,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w4": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 165.159084,
+          "mean_ms": 166.77034657142855,
+          "p95_ms": 172.74454849999998,
+          "min_ms": 164.651786,
+          "max_ms": 175.151954,
+          "stdev_ms": 3.7838934047064887,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 165.505329,
+          "baseline_p95_ms": 166.4902846,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 0.20920474409617468,
+          "p95_delta_pct_vs_baseline": -3.7565338512250843,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 129.179887,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 165.159084,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w6": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 110.3823,
+          "mean_ms": 110.80376685714285,
+          "p95_ms": 111.8307816,
+          "min_ms": 109.94746,
+          "max_ms": 111.912342,
+          "stdev_ms": 0.7553882015750607,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 110.920598,
+          "baseline_p95_ms": 120.67329939999996,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 0.48530030463773516,
+          "p95_delta_pct_vs_baseline": 7.327650643486069,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 88.343247,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 110.3823,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w8": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 109.162736,
+          "mean_ms": 107.70346771428571,
+          "p95_ms": 109.5444782,
+          "min_ms": 100.535678,
+          "max_ms": 109.552745,
+          "stdev_ms": 3.3141358304945636,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 108.769587,
+          "baseline_p95_ms": 111.3541072,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": -0.36145122073506997,
+          "p95_delta_pct_vs_baseline": 1.625112037178635,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 89.461707,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 109.162736,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "producer_consumer": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 78.68294,
+          "mean_ms": 77.76273114285713,
+          "p95_ms": 83.52577579999999,
+          "min_ms": 71.41065,
+          "max_ms": 84.926273,
+          "stdev_ms": 4.459619860217958,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 75.798939,
+          "baseline_p95_ms": 78.4750784,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": -3.804803916846379,
+          "p95_delta_pct_vs_baseline": -6.436052697208888,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 194.935287,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "19999900000:200000",
+          "control_median_ms": 78.68294,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "shared_workload": {
+          "profile": "kn_base",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 106.11997,
+          "mean_ms": 103.41620271428572,
+          "p95_ms": 106.7165088,
+          "min_ms": 96.126368,
+          "max_ms": 106.862187,
+          "stdev_ms": 4.903511685098742,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 106.244603,
+          "baseline_p95_ms": 106.9467234,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 0.1173076057331617,
+          "p95_delta_pct_vs_baseline": 0.21526101284931606,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 113.713487,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "12000000",
+          "control_median_ms": 106.11997,
+          "delta_pct_vs_control": 0.0,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        }
+      },
+      "summary": {
+        "geomean_time_vs_baseline": 0.9611104179310406,
+        "geomean_speedup_vs_baseline_pct": 4.046317815665357,
+        "improved_cases_gt_1pct": [
+          "collections",
+          "array_primitive",
+          "object_graph",
+          "gc_stress"
+        ],
+        "regressed_cases_gt_1pct": [
+          "producer_consumer"
+        ],
+        "neutral_cases_within_1pct": [
+          "fib",
+          "primes",
+          "matmul",
+          "sort",
+          "hash",
+          "alloc_objects",
+          "retention",
+          "parallel_cpu_w1",
+          "parallel_cpu_w2",
+          "parallel_cpu_w4",
+          "parallel_cpu_w6",
+          "parallel_cpu_w8",
+          "shared_workload"
+        ],
+        "beats_rust_count": 4,
+        "beats_rust_cases": [
+          "hash",
+          "object_graph",
+          "producer_consumer",
+          "shared_workload"
+        ],
+        "geomean_time_vs_control": 1.0,
+        "geomean_speedup_vs_control_pct": 0.0
+      }
+    },
+    "kn_250": {
+      "label": "Kotlin/Native 2.5.0, -opt",
+      "tech": "kotlin-native",
+      "cases": {
+        "fib": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 283.867965,
+          "mean_ms": 284.54904814285715,
+          "p95_ms": 287.38438679999996,
+          "min_ms": 282.6811,
+          "max_ms": 288.170331,
+          "stdev_ms": 1.8348185298622217,
+          "median_rss_mb": 18.3828125,
+          "max_rss_mb": 18.3828125,
+          "baseline_median_ms": 305.173184,
+          "baseline_p95_ms": 308.24121160000004,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 6.981353577908066,
+          "p95_delta_pct_vs_baseline": 6.766397228890233,
+          "rss_delta_pct_vs_baseline": -1.2043010752688172,
+          "rust_median_ms": 237.695521,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "102334155",
+          "control_median_ms": 303.677334,
+          "delta_pct_vs_control": 6.523163496950335,
+          "control_rss_mb": 18.3828125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "primes": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 256.724946,
+          "mean_ms": 255.85939000000002,
+          "p95_ms": 258.78418220000003,
+          "min_ms": 250.806406,
+          "max_ms": 259.426166,
+          "stdev_ms": 2.836482223739768,
+          "median_rss_mb": 61.54296875,
+          "max_rss_mb": 61.62109375,
+          "baseline_median_ms": 255.903983,
+          "baseline_p95_ms": 284.50213019999995,
+          "baseline_rss_mb": 61.75,
+          "delta_pct_vs_baseline": -0.32080899655242084,
+          "p95_delta_pct_vs_baseline": 9.039632842791251,
+          "rss_delta_pct_vs_baseline": 0.3352732793522267,
+          "rust_median_ms": 230.889551,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "1857859:26942805919966:30000000",
+          "control_median_ms": 256.305459,
+          "delta_pct_vs_control": -0.1636668222505568,
+          "control_rss_mb": 61.73046875,
+          "rss_delta_pct_vs_control": 0.30373979624122
+        },
+        "matmul": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 810.887502,
+          "mean_ms": 810.7352552857143,
+          "p95_ms": 814.1144193,
+          "min_ms": 805.418136,
+          "max_ms": 814.314927,
+          "stdev_ms": 3.324797497317996,
+          "median_rss_mb": 27.703125,
+          "max_rss_mb": 27.71875,
+          "baseline_median_ms": 805.497045,
+          "baseline_p95_ms": 809.1187224,
+          "baseline_rss_mb": 27.80078125,
+          "delta_pct_vs_baseline": -0.6692087864828956,
+          "p95_delta_pct_vs_baseline": -0.6174244596864348,
+          "rss_delta_pct_vs_baseline": 0.351271603203597,
+          "rust_median_ms": 246.634717,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "6694",
+          "control_median_ms": 810.57073,
+          "delta_pct_vs_control": -0.03908011827666347,
+          "control_rss_mb": 27.796875,
+          "rss_delta_pct_vs_control": 0.33726812816188867
+        },
+        "sort": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 146.33333,
+          "mean_ms": 146.5325057142857,
+          "p95_ms": 147.0743105,
+          "min_ms": 146.034835,
+          "max_ms": 147.141461,
+          "stdev_ms": 0.4309026096431056,
+          "median_rss_mb": 18.921875,
+          "max_rss_mb": 19.08984375,
+          "baseline_median_ms": 141.744232,
+          "baseline_p95_ms": 142.4382268,
+          "baseline_rss_mb": 19.0625,
+          "delta_pct_vs_baseline": -3.2375906484857726,
+          "p95_delta_pct_vs_baseline": -3.2548030147199225,
+          "rss_delta_pct_vs_baseline": 0.7377049180327869,
+          "rust_median_ms": 127.997593,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "5158018302696482617",
+          "control_median_ms": 142.107145,
+          "delta_pct_vs_control": -2.9739426543260628,
+          "control_rss_mb": 18.94921875,
+          "rss_delta_pct_vs_control": 0.1443001443001443
+        },
+        "hash": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 251.842075,
+          "mean_ms": 251.82510685714286,
+          "p95_ms": 252.0086828,
+          "min_ms": 251.597531,
+          "max_ms": 252.032099,
+          "stdev_ms": 0.1511450556302654,
+          "median_rss_mb": 36.5625,
+          "max_rss_mb": 36.578125,
+          "baseline_median_ms": 252.002192,
+          "baseline_p95_ms": 253.8094998,
+          "baseline_rss_mb": 36.54296875,
+          "delta_pct_vs_baseline": 0.06353793938427878,
+          "p95_delta_pct_vs_baseline": 0.7095152078306861,
+          "rss_delta_pct_vs_baseline": -0.053447354355959376,
+          "rust_median_ms": 252.017056,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "86179d1e8d07b765",
+          "control_median_ms": 251.891289,
+          "delta_pct_vs_control": 0.01953779354394677,
+          "control_rss_mb": 36.5625,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "alloc_objects": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 226.713952,
+          "mean_ms": 226.88287828571427,
+          "p95_ms": 230.0170623,
+          "min_ms": 223.321643,
+          "max_ms": 230.926929,
+          "stdev_ms": 2.322952888152901,
+          "median_rss_mb": 623.7890625,
+          "max_rss_mb": 623.94921875,
+          "baseline_median_ms": 327.827955,
+          "baseline_p95_ms": 331.8589834,
+          "baseline_rss_mb": 461.8515625,
+          "delta_pct_vs_baseline": 30.843618263122185,
+          "p95_delta_pct_vs_baseline": 30.688312263419053,
+          "rss_delta_pct_vs_baseline": -35.06267232775682,
+          "rust_median_ms": 40.486591,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "3133750222618395877",
+          "control_median_ms": 325.225408,
+          "delta_pct_vs_control": 30.290209060172817,
+          "control_rss_mb": 461.85546875,
+          "rss_delta_pct_vs_control": -35.06153000380598
+        },
+        "collections": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 368.406566,
+          "mean_ms": 376.4965135714286,
+          "p95_ms": 408.14479589999996,
+          "min_ms": 366.243348,
+          "max_ms": 423.917424,
+          "stdev_ms": 20.981596662276193,
+          "median_rss_mb": 695.70703125,
+          "max_rss_mb": 696.44140625,
+          "baseline_median_ms": 314.365094,
+          "baseline_p95_ms": 372.08585519999997,
+          "baseline_rss_mb": 488.63671875,
+          "delta_pct_vs_baseline": -17.19067193891444,
+          "p95_delta_pct_vs_baseline": -9.69102700252283,
+          "rss_delta_pct_vs_baseline": -42.377149435211166,
+          "rust_median_ms": 19.179907,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "49999995000000",
+          "control_median_ms": 305.033942,
+          "delta_pct_vs_control": -20.775597490721204,
+          "control_rss_mb": 488.59375,
+          "rss_delta_pct_vs_control": -42.389670610809084
+        },
+        "array_primitive": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 39.20775,
+          "mean_ms": 39.490126714285715,
+          "p95_ms": 40.1861382,
+          "min_ms": 39.045269,
+          "max_ms": 40.317768,
+          "stdev_ms": 0.4844585080932169,
+          "median_rss_mb": 247.98828125,
+          "max_rss_mb": 248.0078125,
+          "baseline_median_ms": 55.166657,
+          "baseline_p95_ms": 68.8722868,
+          "baseline_rss_mb": 248.08203125,
+          "delta_pct_vs_baseline": 28.928537395332842,
+          "p95_delta_pct_vs_baseline": 41.651221315334624,
+          "rss_delta_pct_vs_baseline": 0.037789919538962984,
+          "rust_median_ms": 27.190748,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "17179863807842816",
+          "control_median_ms": 39.203623,
+          "delta_pct_vs_control": -0.010527088274460968,
+          "control_rss_mb": 248.109375,
+          "rss_delta_pct_vs_control": 0.04880659991183324
+        },
+        "object_graph": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 61.803272,
+          "mean_ms": 61.012367857142856,
+          "p95_ms": 62.053854799999996,
+          "min_ms": 58.494127,
+          "max_ms": 62.072174,
+          "stdev_ms": 1.4694979266395065,
+          "median_rss_mb": 164.84375,
+          "max_rss_mb": 164.875,
+          "baseline_median_ms": 130.267853,
+          "baseline_p95_ms": 163.0710504,
+          "baseline_rss_mb": 114.9921875,
+          "delta_pct_vs_baseline": 52.55677392641146,
+          "p95_delta_pct_vs_baseline": 61.94673754306056,
+          "rss_delta_pct_vs_baseline": -43.352129900129086,
+          "rust_median_ms": 95.408422,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "2199020109825",
+          "control_median_ms": 91.609616,
+          "delta_pct_vs_control": 32.536261258861735,
+          "control_rss_mb": 137.60546875,
+          "rss_delta_pct_vs_control": -19.79447582819996
+        },
+        "retention": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 130.193041,
+          "mean_ms": 130.7357257142857,
+          "p95_ms": 135.3534215,
+          "min_ms": 126.856273,
+          "max_ms": 136.203896,
+          "stdev_ms": 3.23877797825927,
+          "median_rss_mb": 131.98046875,
+          "max_rss_mb": 132.1171875,
+          "baseline_median_ms": 130.696967,
+          "baseline_p95_ms": 136.450201,
+          "baseline_rss_mb": 132.046875,
+          "delta_pct_vs_baseline": 0.3855682435232081,
+          "p95_delta_pct_vs_baseline": 0.8037947118890625,
+          "rss_delta_pct_vs_baseline": 0.05028990651993846,
+          "rust_median_ms": 65.428435,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "12834570240",
+          "control_median_ms": 131.366134,
+          "delta_pct_vs_control": 0.8929949936716525,
+          "control_rss_mb": 132.0234375,
+          "rss_delta_pct_vs_control": 0.03254630451506006
+        },
+        "gc_stress": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 723.285065,
+          "mean_ms": 724.7002475714286,
+          "p95_ms": 749.8407051,
+          "min_ms": 699.672403,
+          "max_ms": 750.311685,
+          "stdev_ms": 19.823234623579584,
+          "median_rss_mb": 89.49609375,
+          "max_rss_mb": 89.7578125,
+          "baseline_median_ms": 808.328896,
+          "baseline_p95_ms": 848.2201601999999,
+          "baseline_rss_mb": 71.2890625,
+          "delta_pct_vs_baseline": 10.520944063838089,
+          "p95_delta_pct_vs_baseline": 11.598339642953452,
+          "rss_delta_pct_vs_baseline": -25.539726027397258,
+          "rust_median_ms": 72.89868,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "-693351223566158875",
+          "control_median_ms": 792.207941,
+          "delta_pct_vs_control": 8.700099106933841,
+          "control_rss_mb": 72.30078125,
+          "rss_delta_pct_vs_control": -23.783024474579932
+        },
+        "parallel_cpu_w1": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 499.466175,
+          "mean_ms": 497.9281125714286,
+          "p95_ms": 500.744425,
+          "min_ms": 491.915267,
+          "max_ms": 500.953435,
+          "stdev_ms": 3.2058451596646678,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 532.940029,
+          "baseline_p95_ms": 536.525836,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 6.280979505857302,
+          "p95_delta_pct_vs_baseline": 6.669093750780726,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 422.981806,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 531.756428,
+          "delta_pct_vs_control": 6.072376618266287,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w2": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 306.03995,
+          "mean_ms": 306.4966265714285,
+          "p95_ms": 308.5530962,
+          "min_ms": 304.767984,
+          "max_ms": 308.734658,
+          "stdev_ms": 1.6602425299672285,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 330.14311,
+          "baseline_p95_ms": 331.3344924,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 7.300821755753136,
+          "p95_delta_pct_vs_baseline": 6.87564884506421,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 266.564198,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 329.205288,
+          "delta_pct_vs_control": 7.036745412181842,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w4": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 152.804108,
+          "mean_ms": 154.16642499999998,
+          "p95_ms": 159.5708052,
+          "min_ms": 151.523311,
+          "max_ms": 161.358951,
+          "stdev_ms": 3.40082087861396,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 165.505329,
+          "baseline_p95_ms": 166.4902846,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 7.674206671617188,
+          "p95_delta_pct_vs_baseline": 4.156085994221431,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 129.179887,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 165.159084,
+          "delta_pct_vs_control": 7.480651805988457,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w6": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 103.269342,
+          "mean_ms": 106.26249814285714,
+          "p95_ms": 119.45244119999998,
+          "min_ms": 101.584697,
+          "max_ms": 126.12021,
+          "stdev_ms": 8.79096301688519,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 110.920598,
+          "baseline_p95_ms": 120.67329939999996,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 6.897957762542899,
+          "p95_delta_pct_vs_baseline": 1.011705328411681,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 88.343247,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 110.3823,
+          "delta_pct_vs_control": 6.44392986919099,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "parallel_cpu_w8": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 101.279802,
+          "mean_ms": 100.082931,
+          "p95_ms": 104.3076639,
+          "min_ms": 91.042975,
+          "max_ms": 104.574753,
+          "stdev_ms": 4.985066748440454,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 108.769587,
+          "baseline_p95_ms": 111.3541072,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": 6.8859183955529755,
+          "p95_delta_pct_vs_baseline": 6.3279599443459125,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 89.461707,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": false,
+          "checksum": "179164224",
+          "control_median_ms": 109.162736,
+          "delta_pct_vs_control": 7.221268254031295,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "producer_consumer": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 76.349317,
+          "mean_ms": 76.93035557142856,
+          "p95_ms": 81.2275768,
+          "min_ms": 72.62003,
+          "max_ms": 82.348669,
+          "stdev_ms": 3.1673362258569306,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 75.798939,
+          "baseline_p95_ms": 78.4750784,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": -0.7261025118042812,
+          "p95_delta_pct_vs_baseline": -3.5074809176616166,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 194.935287,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "19999900000:200000",
+          "control_median_ms": 78.68294,
+          "delta_pct_vs_control": 2.9658563851325366,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        },
+        "shared_workload": {
+          "profile": "kn_250",
+          "tech": "kotlin-native",
+          "n": 7,
+          "median_ms": 106.430457,
+          "mean_ms": 104.82301271428571,
+          "p95_ms": 106.6990251,
+          "min_ms": 100.386482,
+          "max_ms": 106.775667,
+          "stdev_ms": 2.8788432607044188,
+          "median_rss_mb": 18.6328125,
+          "max_rss_mb": 18.6328125,
+          "baseline_median_ms": 106.244603,
+          "baseline_p95_ms": 106.9467234,
+          "baseline_rss_mb": 18.1640625,
+          "delta_pct_vs_baseline": -0.17493029740061825,
+          "p95_delta_pct_vs_baseline": 0.23160905928231193,
+          "rss_delta_pct_vs_baseline": -2.5806451612903225,
+          "rust_median_ms": 113.713487,
+          "rust_reference_source": "same-session rust_control.jsonl (7 samples)",
+          "beats_rust": true,
+          "checksum": "12000000",
+          "control_median_ms": 106.11997,
+          "delta_pct_vs_control": -0.29258112304405015,
+          "control_rss_mb": 18.6328125,
+          "rss_delta_pct_vs_control": 0.0
+        }
+      },
+      "summary": {
+        "geomean_time_vs_baseline": 0.9049404798243869,
+        "geomean_speedup_vs_baseline_pct": 10.504505245920747,
+        "improved_cases_gt_1pct": [
+          "fib",
+          "alloc_objects",
+          "array_primitive",
+          "object_graph",
+          "gc_stress",
+          "parallel_cpu_w1",
+          "parallel_cpu_w2",
+          "parallel_cpu_w4",
+          "parallel_cpu_w6",
+          "parallel_cpu_w8"
+        ],
+        "regressed_cases_gt_1pct": [
+          "sort",
+          "collections"
+        ],
+        "neutral_cases_within_1pct": [
+          "primes",
+          "matmul",
+          "hash",
+          "retention",
+          "producer_consumer",
+          "shared_workload"
+        ],
+        "beats_rust_count": 4,
+        "beats_rust_cases": [
+          "hash",
+          "object_graph",
+          "producer_consumer",
+          "shared_workload"
+        ],
+        "geomean_time_vs_control": 0.9415572476806886,
+        "geomean_speedup_vs_control_pct": 6.207031220169745
+      }
+    }
+  },
+  "startup_comparison": {
+    "jvm_base": {
+      "label": "JVM baseline: Kotlin 2.3.21, JDK 24, G1, 512m-2g",
+      "tech": "kotlin-jvm",
+      "n": 25,
+      "startup_ms": {
+        "n": 25,
+        "mean": 36.70489628,
+        "median": 36.514528,
+        "min": 35.475235,
+        "max": 38.895608,
+        "p95": 38.5303858,
+        "stdev": 0.8958104204559934
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 40.9520602,
+        "median": 41.432217,
+        "min": 37.586973,
+        "max": 43.338062,
+        "p95": 43.1483032,
+        "stdev": 1.724497523963913
+      },
+      "mean_rss_mb": 44.78421875,
+      "median_rss_mb": 44.8046875,
+      "mean_cpu_user_ms": 40.82136,
+      "mean_cpu_sys_ms": 20.870879999999996,
+      "checksum": "196418",
+      "baseline_startup_median_ms": 36.207241,
+      "delta_pct_vs_baseline": -0.8486893547066875,
+      "control_startup_median_ms": 36.514528,
+      "delta_pct_vs_control": 0.0,
+      "baseline_rss_mb": 44.82875,
+      "rss_delta_pct_vs_baseline": 0.09933636338287054
+    },
+    "jvm_balanced": {
+      "label": "Modern balanced: Kotlin 2.5.0, JDK 26, G1, 512m-2g",
+      "tech": "kotlin-jvm",
+      "n": 25,
+      "startup_ms": {
+        "n": 25,
+        "mean": 32.68919316,
+        "median": 32.633909,
+        "min": 31.621646,
+        "max": 33.748463,
+        "p95": 33.593474199999996,
+        "stdev": 0.47293010434635796
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 34.89926364,
+        "median": 33.945078,
+        "min": 32.506782,
+        "max": 37.372224,
+        "p95": 37.3166346,
+        "stdev": 1.8020827719964723
+      },
+      "mean_rss_mb": 43.630625,
+      "median_rss_mb": 43.64453125,
+      "mean_cpu_user_ms": 32.57352,
+      "mean_cpu_sys_ms": 22.202599999999997,
+      "checksum": "196418",
+      "baseline_startup_median_ms": 36.207241,
+      "delta_pct_vs_baseline": 9.869108778545154,
+      "control_startup_median_ms": 36.514528,
+      "delta_pct_vs_control": 10.627602799630864,
+      "baseline_rss_mb": 44.82875,
+      "rss_delta_pct_vs_baseline": 2.6726709979644703
+    },
+    "jvm_jdk25_base": {
+      "label": "JVM baseline jar on Temurin JDK 25.0.5 LTS, baseline flags",
+      "tech": "kotlin-jvm",
+      "n": 25,
+      "startup_ms": {
+        "n": 25,
+        "mean": 36.23400168,
+        "median": 35.265565,
+        "min": 34.598434,
+        "max": 57.118547,
+        "p95": 37.142943599999995,
+        "stdev": 4.391987458313374
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 38.56909704,
+        "median": 36.624111,
+        "min": 35.295641,
+        "max": 61.186636,
+        "p95": 41.453573999999996,
+        "stdev": 5.120642863774792
+      },
+      "mean_rss_mb": 46.71890625,
+      "median_rss_mb": 46.68359375,
+      "mean_cpu_user_ms": 38.60272,
+      "mean_cpu_sys_ms": 21.7704,
+      "checksum": "196418",
+      "baseline_startup_median_ms": 36.207241,
+      "delta_pct_vs_baseline": 2.6007946863446483,
+      "control_startup_median_ms": 36.514528,
+      "delta_pct_vs_control": 3.420455003553644,
+      "baseline_rss_mb": 44.82875,
+      "rss_delta_pct_vs_baseline": -4.216392939798688
+    },
+    "jvm_jdk26_base": {
+      "label": "JVM baseline jar on OpenJDK 26.0.2.1, baseline flags",
+      "tech": "kotlin-jvm",
+      "n": 25,
+      "startup_ms": {
+        "n": 25,
+        "mean": 33.02800208,
+        "median": 32.748201,
+        "min": 32.110345,
+        "max": 35.162753,
+        "p95": 34.9475304,
+        "stdev": 0.8531891952110685
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 35.113032440000005,
+        "median": 35.290731,
+        "min": 32.771355,
+        "max": 38.839814,
+        "p95": 37.8885284,
+        "stdev": 1.9151686218331845
+      },
+      "mean_rss_mb": 43.63171875,
+      "median_rss_mb": 43.5703125,
+      "mean_cpu_user_ms": 34.78496,
+      "mean_cpu_sys_ms": 22.031599999999997,
+      "checksum": "196418",
+      "baseline_startup_median_ms": 36.207241,
+      "delta_pct_vs_baseline": 9.5534481624822,
+      "control_startup_median_ms": 36.514528,
+      "delta_pct_vs_control": 10.314598616747825,
+      "baseline_rss_mb": 44.82875,
+      "rss_delta_pct_vs_baseline": 2.6702311574603397
+    },
+    "kn_base": {
+      "label": "Kotlin/Native baseline 2.3.21, -opt",
+      "tech": "kotlin-native",
+      "n": 25,
+      "startup_ms": {
+        "n": 25,
+        "mean": 2.1729621199999998,
+        "median": 2.113993,
+        "min": 1.950198,
+        "max": 3.801482,
+        "p95": 2.323381,
+        "stdev": 0.3556545770134415
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 2.5248838399999998,
+        "median": 2.453343,
+        "min": 2.275012,
+        "max": 4.194033,
+        "p95": 2.6568268,
+        "stdev": 0.36484542679316956
+      },
+      "mean_rss_mb": 18.43546875,
+      "median_rss_mb": 18.48046875,
+      "mean_cpu_user_ms": 0.8373599999999999,
+      "mean_cpu_sys_ms": 1.53416,
+      "checksum": "196418",
+      "baseline_startup_median_ms": 2.040492,
+      "delta_pct_vs_baseline": -3.6021214491406885,
+      "control_startup_median_ms": 2.113993,
+      "delta_pct_vs_control": 0.0,
+      "baseline_rss_mb": 18.4140625,
+      "rss_delta_pct_vs_baseline": -0.1162494696648189
+    },
+    "kn_250": {
+      "label": "Kotlin/Native 2.5.0, -opt",
+      "tech": "kotlin-native",
+      "n": 25,
+      "startup_ms": {
+        "n": 25,
+        "mean": 2.0111326,
+        "median": 1.972279,
+        "min": 1.894425,
+        "max": 2.533583,
+        "p95": 2.1739922,
+        "stdev": 0.133983970548719
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 2.34859236,
+        "median": 2.319125,
+        "min": 2.200444,
+        "max": 2.89762,
+        "p95": 2.5483043999999997,
+        "stdev": 0.1474835087404916
+      },
+      "mean_rss_mb": 18.44046875,
+      "median_rss_mb": 18.48046875,
+      "mean_cpu_user_ms": 0.94804,
+      "mean_cpu_sys_ms": 1.3315199999999998,
+      "checksum": "196418",
+      "baseline_startup_median_ms": 2.040492,
+      "delta_pct_vs_baseline": 3.3429682645166006,
+      "control_startup_median_ms": 2.113993,
+      "delta_pct_vs_control": 6.703617277824472,
+      "baseline_rss_mb": 18.4140625,
+      "rss_delta_pct_vs_baseline": -0.1434026304624569
+    },
+    "rust_base": {
+      "label": "Rust 1.100.1 baseline release + fat LTO",
+      "tech": "rust",
+      "n": 25,
+      "startup_ms": {
+        "n": 25,
+        "mean": 1.44443704,
+        "median": 1.404673,
+        "min": 1.234026,
+        "max": 3.02076,
+        "p95": 1.5366306,
+        "stdev": 0.3433137626914676
+      },
+      "total_process_ms": {
+        "n": 25,
+        "mean": 1.56914268,
+        "median": 1.50499,
+        "min": 1.342418,
+        "max": 3.137367,
+        "p95": 1.6892037999999998,
+        "stdev": 0.3440980812897828
+      },
+      "mean_rss_mb": 18.44046875,
+      "median_rss_mb": 18.48046875,
+      "mean_cpu_user_ms": 0.7658799999999999,
+      "mean_cpu_sys_ms": 0.58536,
+      "checksum": "196418",
+      "baseline_startup_median_ms": 1.338914,
+      "delta_pct_vs_baseline": -4.911368467280209,
+      "control_startup_median_ms": 1.404673,
+      "delta_pct_vs_control": 0.0,
+      "baseline_rss_mb": 18.4140625,
+      "rss_delta_pct_vs_baseline": -0.1434026304624569
+    }
+  },
+  "build_metrics": {
+    "baseline": {
+      "timestamp_utc": "2026-12-20T10:03:23.776991+00:00",
+      "build_repeats": 3,
+      "builds": {
+        "kotlin-jvm": {
+          "runs": [
+            {
+              "compile_s": 5.9623,
+              "package_s": 0.1821,
+              "total_s": 6.1444
+            },
+            {
+              "compile_s": 5.479,
+              "package_s": 0.1753,
+              "total_s": 5.6544
+            },
+            {
+              "compile_s": 5.4883,
+              "package_s": 0.1732,
+              "total_s": 5.6615
+            }
+          ],
+          "total_s": [
+            6.1444,
+            5.6544,
+            5.6615
+          ],
+          "median_total_s": 5.6615,
+          "min_total_s": 5.6544,
+          "max_total_s": 6.1444
+        },
+        "kotlin-native": {
+          "runs": [
+            {
+              "compile_s": 17.4075,
+              "total_s": 17.4075
+            },
+            {
+              "compile_s": 16.9638,
+              "total_s": 16.9638
+            },
+            {
+              "compile_s": 17.2756,
+              "total_s": 17.2756
+            }
+          ],
+          "total_s": [
+            17.4075,
+            16.9638,
+            17.2756
+          ],
+          "median_total_s": 17.2756,
+          "min_total_s": 16.9638,
+          "max_total_s": 17.4075,
+          "gclog_analysis_build_s": 16.6063
+        },
+        "rust": {
+          "runs": [
+            {
+              "compile_s": 3.245,
+              "total_s": 3.245
+            },
+            {
+              "compile_s": 2.8343,
+              "total_s": 2.8343
+            },
+            {
+              "compile_s": 2.8555,
+              "total_s": 2.8555
+            }
+          ],
+          "total_s": [
+            3.245,
+            2.8343,
+            2.8555
+          ],
+          "median_total_s": 2.8555,
+          "min_total_s": 2.8343,
+          "max_total_s": 3.245,
+          "alloc_stats_analysis_build_s": 2.913
+        }
+      },
+      "jvm_runtime": {
+        "jdk_home": "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12.1",
+        "jdk_home_size_bytes": 403908435,
+        "jlink_available": true,
+        "jlink_minimal_runtime_size_bytes": 42236336,
+        "modules": "java.base,java.management,jdk.management"
+      },
+      "artifacts": {
+        "kotlin-jvm": {
+          "fat_jar": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/kotlin-jvm/build/bench-jvm.jar",
+          "fat_jar_bytes": 1807499,
+          "fat_jar_sha256": "31417f334d60b6287846a0ac8b4a6518911e8da6969de89e560c6f9f5f5e9194",
+          "thin_jar_bytes": 13700,
+          "stdlib_jar_bytes": 1804721,
+          "runtime_dependency": "JVM (Java 24 Corretto JDK used); fat JAR embeds kotlin-stdlib",
+          "installed_jdk_size_bytes": 403908435,
+          "minimal_jlink_runtime_size_bytes": 42236336
+        },
+        "kotlin-native": {
+          "executable": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/kotlin-native/build/bench-kotlin-native.kexe",
+          "executable_bytes": 574696,
+          "executable_stripped_bytes": 420528,
+          "executable_sha256": "2b824874071cb842bf8752973c5190a9d5e6a880cfc64a04054ab70e339bd969",
+          "runtime_dependency": "Linux dynamic loader + system libraries listed in ldd",
+          "ldd": [
+            {
+              "name": "libresolv.so.2",
+              "path": "/usr/lib/libresolv.so.2",
+              "size_bytes": 67904,
+              "note": "/usr/lib/libresolv.so.2 (0x00007f07bd861000)"
+            },
+            {
+              "name": "libm.so.6",
+              "path": "/usr/lib/libm.so.6",
+              "size_bytes": 1268336,
+              "note": "/usr/lib/libm.so.6 (0x00007f07bd72a000)"
+            },
+            {
+              "name": "libpthread.so.0",
+              "path": "/usr/lib/libpthread.so.0",
+              "size_bytes": 14360,
+              "note": "/usr/lib/libpthread.so.0 (0x00007f07bd725000)"
+            },
+            {
+              "name": "libutil.so.1",
+              "path": "/usr/lib/libutil.so.1",
+              "size_bytes": 14352,
+              "note": "/usr/lib/libutil.so.1 (0x00007f07bd720000)"
+            },
+            {
+              "name": "libcrypt.so.1",
+              "path": "/usr/lib/libcrypt.so.1",
+              "size_bytes": 190488,
+              "note": "/usr/lib/libcrypt.so.1 (0x00007f07bd6e6000)"
+            },
+            {
+              "name": "librt.so.1",
+              "path": "/usr/lib/librt.so.1",
+              "size_bytes": 14424,
+              "note": "/usr/lib/librt.so.1 (0x00007f07bd6e1000)"
+            },
+            {
+              "name": "libdl.so.2",
+              "path": "/usr/lib/libdl.so.2",
+              "size_bytes": 14352,
+              "note": "/usr/lib/libdl.so.2 (0x00007f07bd6dc000)"
+            },
+            {
+              "name": "libgcc_s.so.1",
+              "path": "/usr/lib/libgcc_s.so.1",
+              "size_bytes": 182512,
+              "note": "/usr/lib/libgcc_s.so.1 (0x00007f07bd6af000)"
+            },
+            {
+              "name": "libc.so.6",
+              "path": "/usr/lib/libc.so.6",
+              "size_bytes": 2215072,
+              "note": "/usr/lib/libc.so.6 (0x00007f07bd400000)"
+            },
+            {
+              "name": "/lib64/ld-linux-x86-64.so.2",
+              "path": "/usr/lib64/ld-linux-x86-64.so.2",
+              "size_bytes": 263152,
+              "note": "/usr/lib64/ld-linux-x86-64.so.2 (0x00007f07bd8aa000)"
+            }
+          ],
+          "ldd_resolved_libs_total_bytes": 4244952,
+          "gclog_analysis_executable_bytes": 579072
+        },
+        "rust": {
+          "executable": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/rust/target/release/bench-rust",
+          "executable_bytes": 446872,
+          "executable_stripped_bytes": 355944,
+          "executable_sha256": "db6245d64d1f29b7c2d2efeed388e2abe239ce524cedcffe527aa3b144727678",
+          "runtime_dependency": "Linux dynamic loader + system libraries listed in ldd",
+          "ldd": [
+            {
+              "name": "libgcc_s.so.1",
+              "path": "/usr/lib/libgcc_s.so.1",
+              "size_bytes": 182512,
+              "note": "/usr/lib/libgcc_s.so.1 (0x00007ff6de215000)"
+            },
+            {
+              "name": "libc.so.6",
+              "path": "/usr/lib/libc.so.6",
+              "size_bytes": 2215072,
+              "note": "/usr/lib/libc.so.6 (0x00007ff6dde00000)"
+            },
+            {
+              "name": "/lib64/ld-linux-x86-64.so.2",
+              "path": "/usr/lib64/ld-linux-x86-64.so.2",
+              "size_bytes": 263152,
+              "note": "/usr/lib64/ld-linux-x86-64.so.2 (0x00007ff6de2d2000)"
+            }
+          ],
+          "ldd_resolved_libs_total_bytes": 2660736,
+          "alloc_stats_analysis_executable_bytes": 462496
+        }
+      }
+    },
+    "tuned": {
+      "timestamp_utc": "2026-12-20T11:15:16.264682+00:00",
+      "build_repeats": 3,
+      "builds": {
+        "kotlin-jvm-2.4.21": {
+          "single_build_s": 5.694,
+          "jar": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.4.21/bench-kotlin-2.4.21.jar"
+        },
+        "kotlin-jvm-2.5.0": {
+          "runs": [
+            5.7264,
+            5.4223,
+            5.3595
+          ],
+          "median_total_s": 5.4223,
+          "min_total_s": 5.3595,
+          "max_total_s": 5.7264,
+          "jar": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.5.0/bench-kotlin-2.5.0.jar"
+        },
+        "kotlin-native-2.5.0": {
+          "runs": [
+            16.2364,
+            16.3612,
+            15.6449
+          ],
+          "median_total_s": 16.2364,
+          "min_total_s": 15.6449,
+          "max_total_s": 16.3612,
+          "exe": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/kn-2.5.0/bench-kotlin-2.5.0.kexe"
+        }
+      },
+      "artifacts": {
+        "kotlin-jvm-2.4.21": {
+          "path": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.4.21/bench-kotlin-2.4.21.jar",
+          "bytes": 1855917,
+          "sha256": "9c7075cd2ac27bf2d45eb5a1d204461f72f9cd0ed5f62fc19dcd9147a0b53109"
+        },
+        "kotlin-jvm-2.5.0": {
+          "path": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/jvm-2.5.0/bench-kotlin-2.5.0.jar",
+          "bytes": 1909012,
+          "sha256": "c082d0acdcfb853b8222b92910bad5450bced1ab4b353049c1f49a6ade284636"
+        },
+        "kotlin-native-2.5.0": {
+          "path": "/home/hmh/Documents/Default Project/kotlin-runtime-benchmark/work/tuned/builds/kn-2.5.0/bench-kotlin-2.5.0.kexe",
+          "bytes": 612160,
+          "sha256": "d5a7ac75d55055fbf40beeb27dcee17740ee6b62fee2609fcb8d102b5ae8da8f"
+        }
+      }
+    }
+  },
+  "rust_control_cases": {
+    "fib": {
+      "median_ms": 237.695521,
+      "p95_ms": 249.3083433,
+      "n": 7
+    },
+    "primes": {
+      "median_ms": 230.889551,
+      "p95_ms": 247.3506493,
+      "n": 7
+    },
+    "matmul": {
+      "median_ms": 246.634717,
+      "p95_ms": 273.9429217,
+      "n": 7
+    },
+    "sort": {
+      "median_ms": 127.997593,
+      "p95_ms": 131.32689299999998,
+      "n": 7
+    },
+    "hash": {
+      "median_ms": 252.017056,
+      "p95_ms": 253.0935476,
+      "n": 7
+    },
+    "alloc_objects": {
+      "median_ms": 40.486591,
+      "p95_ms": 40.8676522,
+      "n": 7
+    },
+    "collections": {
+      "median_ms": 19.179907,
+      "p95_ms": 19.8913522,
+      "n": 7
+    },
+    "array_primitive": {
+      "median_ms": 27.190748,
+      "p95_ms": 27.9639426,
+      "n": 7
+    },
+    "object_graph": {
+      "median_ms": 95.408422,
+      "p95_ms": 102.51514099999999,
+      "n": 7
+    },
+    "retention": {
+      "median_ms": 65.428435,
+      "p95_ms": 66.1806429,
+      "n": 7
+    },
+    "gc_stress": {
+      "median_ms": 72.89868,
+      "p95_ms": 80.5402509,
+      "n": 7
+    },
+    "parallel_cpu_w1": {
+      "median_ms": 422.981806,
+      "p95_ms": 443.2694539,
+      "n": 7
+    },
+    "parallel_cpu_w2": {
+      "median_ms": 266.564198,
+      "p95_ms": 278.8576933,
+      "n": 7
+    },
+    "parallel_cpu_w4": {
+      "median_ms": 129.179887,
+      "p95_ms": 135.2279721,
+      "n": 7
+    },
+    "parallel_cpu_w6": {
+      "median_ms": 88.343247,
+      "p95_ms": 99.9745135,
+      "n": 7
+    },
+    "parallel_cpu_w8": {
+      "median_ms": 89.461707,
+      "p95_ms": 90.4054563,
+      "n": 7
+    },
+    "producer_consumer": {
+      "median_ms": 194.935287,
+      "p95_ms": 220.65075809999996,
+      "n": 7
+    },
+    "shared_workload": {
+      "median_ms": 113.713487,
+      "p95_ms": 114.8425219,
+      "n": 7
+    }
+  },
+  "rust_reference_source": "same-session rust_control.jsonl (7 samples)"
+}

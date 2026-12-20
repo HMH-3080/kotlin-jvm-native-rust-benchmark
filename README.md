@@ -75,6 +75,8 @@ Key findings:
 - [Environment Inventory](docs/ENVIRONMENT.md)
 - [Methodology and Fairness](docs/METHODOLOGY.md)
 - [Final Report](docs/REPORT.md)
+- [Optimization Round Report](docs/OPTIMIZATION_REPORT.md)
+- [Optimization Round Tables](docs/TUNING_TABLES.md)
 - [Auto-generated Result Tables](docs/RESULTS_TABLES.md)
 - Raw data: `results/raw/steady.jsonl`, `results/raw/cold_jvm.jsonl`, `results/raw/startup.jsonl`
 - Aggregates: `results/summary.json`, `results/summary.csv`
@@ -105,6 +107,9 @@ The project performs no downloads, installations, or system changes.
 
 # Re-run all measurements against existing release artifacts (no rebuild)
 ./scripts/rerun_benchmarks.sh
+
+# Re-run the follow-up optimization round (JDK 25/26, Kotlin 2.5.0, K/N 2.5.0 profiles)
+./scripts/tune_all.sh
 
 # Individual stages
 ./scripts/env_inventory.sh
@@ -147,3 +152,38 @@ python3 scripts/run_benchmarks.py --samples 1 --cold-samples 1 --startup-runs 3
   contiguous values). These differences are explicit in the methodology, not hidden.
 - Every checksum must match across all three languages; otherwise the analysis fails.
 - No Docker, no Compose Desktop, and no external algorithm libraries are used.
+
+## Optimization Round (Follow-up)
+
+A separate tuning round kept the original results as `results/baseline/` and re-measured the unchanged
+source code with newer toolchains and JVM settings. Detailed results, trade-offs, the JDK 26 SuperWord
+diagnostic, and recommendations are in [docs/OPTIMIZATION_REPORT.md](docs/OPTIMIZATION_REPORT.md).
+
+| Profile (same source code) | Controlled geomean vs baseline | vs original baseline | Highlights |
+|---|---:|---:|---|
+| **Modern-Parallel**: Kotlin 2.5.0, OpenJDK 26, ParallelGC, 3g fixed + AlwaysPreTouch | **+32.3%** | **+38.1%** | `collections` +81.0%, `gc_stress` +76.9%, `alloc_objects` +62.6%, `matmul` +50.5%; fixed ~3.13 GiB RSS for every case |
+| **Modern-G1**: Kotlin 2.5.0, OpenJDK 26, G1, 512m–2g | **+11.6%** | +16.5% | `matmul` +71.3%, `collections` +37.9%, `gc_stress` +38.5%, startup +10.6%; `alloc_objects` −15.3% |
+| **Flags-G1 only**: Kotlin 2.3.21, JDK 24, G1, 1g–3g adaptive | +0.5% | +5.0% | `collections` +39.3%, `gc_stress` +14.3%; `alloc_objects` −65.4%, `producer_consumer` −20.0% |
+| **Kotlin/Native 2.5.0** (`-opt`, default GC/allocator) | **+6.2%** | +10.5% | `alloc_objects` +30.3%, `object_graph` +32.5%, `gc_stress` +8.7%, parallel CPU +6.1–7.5%, startup +6.7%; `collections` −20.8% |
+
+- **OpenJDK 26 is the main JVM win.** It makes `matmul` ~3.4× faster than the JDK 24 baseline
+  (283.3 → 81.3 ms with G1); disabling C2 `UseSuperWord` returns it to ~281 ms, so the gain is
+  SuperWord/AVX2 vectorization. Kotlin 2.5.0 JVM compiler alone is mostly neutral on steady state.
+- **ParallelGC 3g** adds large allocation/GC wins on top of JDK 26, but pays with a fixed ~3.13 GiB RSS
+  per process; it is a throughput/batch profile, not a memory-constrained default.
+- **Kotlin/Native 2.5.0** gives real allocation/graph/parallel gains but regresses boxed `collections`
+  by 20.8%, `sort` by 3.0%, and raises RSS 20–42% on allocation-heavy cases.
+- **Control drift matters:** same-session baseline reruns were +4.4% (JVM) and +4.0% (Native) faster
+  than the original baseline on geomean, so controlled Δ% is the primary measure; original-baseline Δ%
+  is shown alongside it in the report.
+- **Same-session Rust control:** Modern JVM profiles beat Rust on 6/18 by strict median (including
+  `matmul` and a <0.2% `hash` parity; 5 substantive cases excluding `hash`), up from 4/18 in the
+  original baseline and 5/18 in the baseline rerun; Kotlin/Native 2.5.0 beats Rust on 4/18
+  (`object_graph` is now a clear 35% win; `hash` is parity; plus `producer_consumer` and
+  `shared_workload`).
+
+Reproduce the optimization round (downloads Kotlin/Native 2.5.0 into ignored `work/` only):
+
+```bash
+./scripts/tune_all.sh
+```
