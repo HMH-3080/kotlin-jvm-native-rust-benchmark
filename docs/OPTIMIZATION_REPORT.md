@@ -15,7 +15,7 @@ The optimization round tested two levers without changing benchmark source code:
 
 | Profile | Controlled geomean speedup vs same-session baseline | Speedup vs original baseline | Improved / Regressed / Neutral (>±1%) | Main outcome |
 |---|---:|---:|---|---|
-| **Modern JVM Throughput** — Kotlin 2.5.0, OpenJDK 26, ParallelGC, 3g fixed + AlwaysPreTouch | **+32.3%** | **+38.1%** | 10 / 2 / 6 | Huge GC/allocation/matmul gains; fixed ~3.13 GiB RSS for every workload |
+| **Modern JVM Throughput** — Kotlin 2.5.0, OpenJDK 26, ParallelGC, 3g fixed + AlwaysPreTouch | **+32.3%** | **+38.1%** | 10 / 2 / 6 | Huge GC/allocation/matmul gains; fixed ~3,128 MiB (~3.05 GiB) RSS for every workload |
 | **Modern JVM Balanced** — Kotlin 2.5.0, OpenJDK 26, G1, 512m–2g | **+11.6%** | **+16.5%** | 8 / 3 / 7 | Very large matmul/collections/GC gains; alloc/object/parallel-w8 regressions; higher GC-case RSS |
 | **JVM Flags-G1 only** — Kotlin 2.3.21, JDK 24, G1, 1g–3g adaptive | **+0.5%** | +5.0% | 7 / 2 / 9 | Collections/GC wins but severe `alloc_objects` and producer/consumer regressions; not a universal win |
 | **Kotlin/Native 2.5.0** — `-opt`, default GC/allocator | **+6.2%** | +10.5% | 10 / 2 / 6 | Alloc/object-graph/parallel/fib/GC gains; collections regression; +20–42% RSS on allocation-heavy cases |
@@ -29,7 +29,7 @@ Key conclusions:
 2. **ParallelGC 3g + AlwaysPreTouch is the fastest overall configuration**, adding another jump on top
    of JDK 26: `collections` **+81.0%** (242.4 → 46.0 ms), `gc_stress` **+76.9%** (596.1 → 137.7 ms),
    `alloc_objects` **+62.6%** (147.3 → 55.1 ms), `matmul` **+50.5%** (283.3 → 140.2 ms). Its price is
-   explicit: **~3.13 GiB RSS on every case**, including tiny CPU cases, plus small regressions on
+   explicit: **~3,128 MiB (~3.05 GiB) RSS on every case**, including tiny CPU cases, plus small regressions on
    `parallel_cpu_w8` (−4.5%) and `shared_workload` (−2.5%).
 3. **G1 heap tuning alone (1g–3g adaptive) is not a safe blanket optimization.** Overall it is +0.5%
    vs the same-session control; it improves `collections` (+39.3%) and `gc_stress` (+14.3%) but
@@ -127,8 +127,8 @@ Observations:
 - **ZGC 2g** was excellent on `alloc_objects`/`collections`/`gc_stress`, but its load barriers made
   `object_graph` 2.3× slower (57.6 vs 24.6 ms) and `matmul` ~8% slower.
 - **G1 3g + pretouch** improved memory workloads without matmul regression (279.6 ms), but fixed
-  `-Xmx3g -XX:+AlwaysPreTouch` raised RSS to ~3.19 GiB on every case.
-- **G1 1g–3g adaptive** was chosen as the flags-only finalist to avoid fixed 3 GiB RSS. In the final
+  `-Xmx3g -XX:+AlwaysPreTouch` raised RSS to ~3,191 MiB (~3.12 GiB) on every case.
+- **G1 1g–3g adaptive** was chosen as the flags-only finalist to avoid fixed 3 GiB pre-touched RSS. In the final
   7-sample suite it was mixed (see next section): collections/GC improved, but `alloc_objects` and
   `producer_consumer` regressed markedly.
 
@@ -215,7 +215,7 @@ RSS for the same-session control and Modern-Parallel profile.
 
 - Modern-G1 keeps RSS low on CPU/concurrency cases but expands the heap further than the JDK 24 control
   on GC-heavy workloads (+22–71%).
-- Modern-Parallel has a constant `-Xms3g -XX:+AlwaysPreTouch` cost: **~3.13 GiB RSS for every case**,
+- Modern-Parallel has a constant `-Xms3g -XX:+AlwaysPreTouch` cost: **~3,128 MiB (~3.05 GiB) RSS for every case**,
   including `fib` and atomic workloads that otherwise use ~56 MiB. It is a throughput profile for
   memory-provisioned batch processes, not a general-purpose default.
 - Flags-G1's odd RSS increases (`array_primitive` 183 → 438 MiB, `retention` 291 → 529 MiB) reflect the
@@ -347,11 +347,11 @@ The Rust same-session medians were: `fib` 237.7, `primes` 230.9, `matmul` 246.6,
      your own heap budget/workload mix.
    - Kotlin 2.5.0 is optional for speed; it is mostly neutral on steady state. Upgrade it for language
      and toolchain currency if desired.
-2. **Throughput/batch profile when ≥3.2 GiB RSS per process is acceptable: Modern-Parallel**
+2. **Throughput/batch profile when ≥3.1 GiB RSS per process is acceptable: Modern-Parallel**
    (Kotlin 2.5.0 + JDK 26 + ParallelGC + 3g fixed + AlwaysPreTouch).
    - +32.3% geomean vs control; the largest gains in the entire study on the allocation/GC cases
      (`collections` +81.0%, `gc_stress` +76.9%, `alloc_objects` +62.6%) and `matmul` +50.5%.
-   - Cost: fixed ~3.13 GiB RSS on **every** workload; small regressions on `parallel_cpu_w8` (−4.5%)
+   - Cost: fixed ~3,128 MiB (~3.05 GiB) RSS on **every** workload; small regressions on `parallel_cpu_w8` (−4.5%)
      and `shared_workload` (−2.5%); not suitable for memory-sensitive or dense multi-process hosts.
 3. **Do not adopt Flags-G1 1g–3g alone as a general fix.** It is +0.5% overall vs control and has
    large case-specific regressions (`alloc_objects` −65.4%, `producer_consumer` −20.0%) plus RSS

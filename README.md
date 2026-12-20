@@ -161,7 +161,7 @@ diagnostic, and recommendations are in [docs/OPTIMIZATION_REPORT.md](docs/OPTIMI
 
 | Profile (same source code) | Controlled geomean vs baseline | vs original baseline | Highlights |
 |---|---:|---:|---|
-| **Modern-Parallel**: Kotlin 2.5.0, OpenJDK 26, ParallelGC, 3g fixed + AlwaysPreTouch | **+32.3%** | **+38.1%** | `collections` +81.0%, `gc_stress` +76.9%, `alloc_objects` +62.6%, `matmul` +50.5%; fixed ~3.13 GiB RSS for every case |
+| **Modern-Parallel**: Kotlin 2.5.0, OpenJDK 26, ParallelGC, 3g fixed + AlwaysPreTouch | **+32.3%** | **+38.1%** | `collections` +81.0%, `gc_stress` +76.9%, `alloc_objects` +62.6%, `matmul` +50.5%; fixed ~3,128 MiB (~3.05 GiB) RSS for every case |
 | **Modern-G1**: Kotlin 2.5.0, OpenJDK 26, G1, 512m–2g | **+11.6%** | +16.5% | `matmul` +71.3%, `collections` +37.9%, `gc_stress` +38.5%, startup +10.6%; `alloc_objects` −15.3% |
 | **Flags-G1 only**: Kotlin 2.3.21, JDK 24, G1, 1g–3g adaptive | +0.5% | +5.0% | `collections` +39.3%, `gc_stress` +14.3%; `alloc_objects` −65.4%, `producer_consumer` −20.0% |
 | **Kotlin/Native 2.5.0** (`-opt`, default GC/allocator) | **+6.2%** | +10.5% | `alloc_objects` +30.3%, `object_graph` +32.5%, `gc_stress` +8.7%, parallel CPU +6.1–7.5%, startup +6.7%; `collections` −20.8% |
@@ -169,7 +169,7 @@ diagnostic, and recommendations are in [docs/OPTIMIZATION_REPORT.md](docs/OPTIMI
 - **OpenJDK 26 is the main JVM win.** It makes `matmul` ~3.4× faster than the JDK 24 baseline
   (283.3 → 81.3 ms with G1); disabling C2 `UseSuperWord` returns it to ~281 ms, so the gain is
   SuperWord/AVX2 vectorization. Kotlin 2.5.0 JVM compiler alone is mostly neutral on steady state.
-- **ParallelGC 3g** adds large allocation/GC wins on top of JDK 26, but pays with a fixed ~3.13 GiB RSS
+- **ParallelGC 3g** adds large allocation/GC wins on top of JDK 26, but pays with a fixed ~3,128 MiB (~3.05 GiB) RSS
   per process; it is a throughput/batch profile, not a memory-constrained default.
 - **Kotlin/Native 2.5.0** gives real allocation/graph/parallel gains but regresses boxed `collections`
   by 20.8%, `sort` by 3.0%, and raises RSS 20–42% on allocation-heavy cases.
