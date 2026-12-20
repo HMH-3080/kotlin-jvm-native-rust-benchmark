@@ -1,0 +1,179 @@
+{
+  "timestamp_utc": "2026-12-20T10:23:06.593591+00:00",
+  "platform": "Linux-7.2.3-arch1-3-x86_64-with-glibc2.44",
+  "uname": "Linux egyfy 7.2.3-arch1-3 #1 SMP PREEMPT_DYNAMIC Sun, 06 Sep 2026 13:01:04 +0000 x86_64 GNU/Linux",
+  "os_release": "NAME=\"Omarchy\"\nPRETTY_NAME=\"Omarchy\"\nID=omarchy\nID_LIKE=arch\nBUILD_ID=\"4.0.4\"\nVERSION_ID=\"4.0.4\"\nANSI_COLOR=\"38;2;158;206;106\"\nHOME_URL=\"https://omarchy.org/\"\nDOCUMENTATION_URL=\"https://learn.omacom.io/2/the-omarchy-manual\"\nSUPPORT_URL=\"https://discord.gg/tXFUdasqhY\"\nBUG_REPORT_URL=\"https://github.com/basecamp/omarchy/issues\"\nLOGO=omarchy\n",
+  "kernel": "7.2.3-arch1-3",
+  "architecture": "x86_64",
+  "cpu": {
+    "logical_cpus": 12,
+    "model": "AMD Ryzen 5 4600G with Radeon Graphics",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD Ryzen 5 4600G with Radeon Graphics\nCPU family:                              23\nModel:                                   96\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                1\nMicrocode version:                       0x860010f\nFrequency boost:                         enabled\nCPU(s) scaling MHz:                      90%\nCPU max MHz:                             4309.3838\nCPU min MHz:                             405.5900\nBogoMIPS:                                7386.73\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip rdpid overflow_recov succor smca\nVirtualization:                          AMD-V\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                3 MiB (6 instances)\nL3 cache:                                8 MiB (2 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; untrained return thunk; SMT enabled with STIBP protection\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+    "lscpu_e": "CPU CORE SOCKET NODE ONLINE    MAXMHZ   MINMHZ\n  0    0      0    0    yes 4309.3838 405.5900\n  1    1      0    0    yes 4309.3838 405.5900\n  2    2      0    0    yes 4309.3838 405.5900\n  3    3      0    0    yes 4309.3838 405.5900\n  4    4      0    0    yes 4309.3838 405.5900\n  5    5      0    0    yes 4309.3838 405.5900\n  6    0      0    0    yes 4309.3838 405.5900\n  7    1      0    0    yes 4309.3838 405.5900\n  8    2      0    0    yes 4309.3838 405.5900\n  9    3      0    0    yes 4309.3838 405.5900\n 10    4      0    0    yes 4309.3838 405.5900\n 11    5      0    0    yes 4309.3838 405.5900"
+  },
+  "memory": {
+    "free": "total        used        free      shared  buff/cache   available\nMem:     14529937408  6970630144  4110532608    26484736  4344238080  7559307264\nSwap:    29058326528  9171591168 19886735360",
+    "meminfo": "MemTotal:       14189392 kB\nMemFree:         4013956 kB\nMemAvailable:    7382136 kB\nBuffers:              16 kB\nCached:          3993208 kB\nSwapCached:         9420 kB\nActive:          1970556 kB\nInactive:        4363888 kB\nActive(anon):    1792420 kB\nInactive(anon):   574604 kB\nActive(file):     178136 kB\nInactive(file):  3789284 kB\nUnevictable:         452 kB\nMlocked:             452 kB\nSwapTotal:      28377272 kB\nSwapFree:       19420640 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1704 kB\nWriteback:             0 kB\nAnonPages:       2332496 kB\nMapped:           458268 kB\nShmem:             25864 kB\nKReclaimable:     249432 kB\nSlab:             591748 kB\nSReclaimable:     249432 kB\nSUnreclaim:       342316 kB\nKernelStack:       26592 kB\nPageTables:        71480 kB\nSecPageTables:      4248 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    35471968 kB\nCommitted_AS:   26176196 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      131528 kB\nVmallocChunk:          0 kB\nPercpu:            17280 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:    247808 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:        126260 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    11141892 kB\nDirectMap2M:     3426304 kB\nDirectMap1G:     1048576 kB\n"
+  },
+  "disk": "Filesystem          1B-blocks         Used       Avail Use% Mounted on\n/dev/mapper/root 253893804032 216531189760 32325943296  88% /home",
+  "loadavg": [
+    2.5986328125,
+    2.853515625,
+    2.5283203125
+  ],
+  "transparent_hugepage": "[always] madvise never",
+  "cpu_governor": "performance",
+  "tools_in_path": {
+    "java": "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12.1/bin/java",
+    "javac": "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12.1/bin/javac",
+    "jlink": "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12.1/bin/jlink",
+    "kotlinc": null,
+    "kotlinc-native": null,
+    "konanc": null,
+    "gradle": null,
+    "rustc": "/home/hmh/.cargo/bin/rustc",
+    "cargo": "/home/hmh/.cargo/bin/cargo",
+    "rustup": "/home/hmh/.cargo/bin/rustup",
+    "clang": "/usr/bin/clang",
+    "clang++": "/usr/bin/clang++",
+    "gcc": "/usr/bin/gcc",
+    "g++": "/usr/bin/g++",
+    "cmake": "/home/hmh/.local/share/mise/installs/cmake/latest/cmake-4.4.4-linux-x86_64/bin/cmake",
+    "make": "/usr/bin/make",
+    "llvm-config": "/usr/bin/llvm-config",
+    "lld": null,
+    "perf": null
+  },
+  "versions": {
+    "java": {
+      "cmd": "java -version",
+      "rc": 0,
+      "output": "openjdk version \"24.0.2\" 2025-07-15\nOpenJDK Runtime Environment Corretto-24.0.2.12.1 (build 24.0.2+12-FR)\nOpenJDK 64-Bit Server VM Corretto-24.0.2.12.1 (build 24.0.2+12-FR, mixed mode, sharing)"
+    },
+    "javac": {
+      "cmd": "javac -version",
+      "rc": 0,
+      "output": "javac 24.0.2"
+    },
+    "kotlin_native": {
+      "cmd": "/home/hmh/.konan/kotlin-native-prebuilt-linux-x86_64-2.3.21/bin/kotlinc-native -version",
+      "rc": 0,
+      "output": "WARNING: A restricted method in java.lang.System has been called\nWARNING: java.lang.System::load has been called by org.jetbrains.kotlin.org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/home/hmh/.konan/kotlin-native-prebuilt-linux-x86_64-2.3.21/konan/lib/kotlin-native-compiler-embeddable.jar)\nWARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module\nWARNING: Restricted methods will be blocked in a future release unless native access is enabled\n\ninfo: kotlinc-native 2.3.21 (JRE 24.0.2+12-FR)\nKotlin/Native: 2.3.21"
+    },
+    "rustc": {
+      "cmd": "rustc --version --verbose",
+      "rc": 0,
+      "output": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+    },
+    "cargo": {
+      "cmd": "cargo -Vv",
+      "rc": 0,
+      "output": "cargo 1.100.1 (3acc79c0c 2026-11-05)\nrelease: 1.100.1\ncommit-hash: 3acc79c0c841844675bc53a605922dbfc441e750\ncommit-date: 2026-11-05\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Arch Linux Rolling Release [64-bit]"
+    },
+    "clang": {
+      "cmd": "clang --version",
+      "rc": 0,
+      "output": "clang version 22.1.8\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin"
+    },
+    "gcc": {
+      "cmd": "gcc --version",
+      "rc": 0,
+      "output": "gcc (GCC) 16.2.1 20260810\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+    },
+    "cmake": {
+      "cmd": "cmake --version",
+      "rc": 0,
+      "output": "cmake version 4.4.4\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+    },
+    "llvm_config": {
+      "cmd": "llvm-config --version",
+      "rc": 0,
+      "output": "22.1.8"
+    }
+  },
+  "jvm_installs": [
+    "/home/hmh/.local/share/mise/installs/java/25",
+    "/home/hmh/.local/share/mise/installs/java/25.0",
+    "/home/hmh/.local/share/mise/installs/java/25.0.5+8.0.LTS",
+    "/home/hmh/.local/share/mise/installs/java/27.0.0",
+    "/home/hmh/.local/share/mise/installs/java/corretto-24",
+    "/home/hmh/.local/share/mise/installs/java/corretto-24.0",
+    "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2",
+    "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12",
+    "/home/hmh/.local/share/mise/installs/java/corretto-24.0.2.12.1",
+    "/home/hmh/.local/share/mise/installs/java/corretto-latest",
+    "/home/hmh/.local/share/mise/installs/java/global",
+    "/home/hmh/.local/share/mise/installs/java/latest",
+    "/home/hmh/.local/share/mise/installs/java/lts"
+  ],
+  "mise": {
+    "cmd": "mise ls",
+    "rc": 0,
+    "output": "bun             1.4.4                 ~/.config/mise/config.toml  1.4.4\nclaude          2.1.311               ~/.config/mise/config.toml  latest\ncmake           4.4.4                 ~/.config/mise/config.toml  latest\ncodex           0.163.0               ~/.config/mise/config.toml  latest\ncopilot         1.0.98                ~/.config/mise/config.toml  latest\ncursor-agent    2026.10.22-27dcf5f    ~/.config/mise/config.toml  latest\nelixir          1.20.4-otp-29         ~/.config/mise/config.toml  latest\nerlang          29.1.2                ~/.config/mise/config.toml  latest\ngh              2.102.0\ngh              2.106.1               ~/.config/mise/config.toml  latest\ngo              1.27.3                ~/.config/mise/config.toml  1.27.3\nhttp:muse       1.4.10-R6427.1        ~/.config/mise/config.toml  latest\njava            corretto-24.0.2.12.1  ~/.config/mise/config.toml  corretto-24.0.2.12.1\njava            25.0.5+8.0.LTS\nninja           1.13.2                ~/.config/mise/config.toml  latest\nnode            22.23.3\nnode            24.22.2\nnode            26.8.1                ~/.config/mise/config.toml  26.8.1\nnpm:playwright  1.64.1                ~/.config/mise/config.toml  latest\npi              1.7.0                 ~/.config/mise/config.toml  latest\npnpm            11.28.4\nrebar           3.27.1\nuv              0.13.1                ~/.config/mise/config.toml  latest\nwatchexec       2.7.4\nzig             0.15.2\nzig             0.17.0\nzig             0.17.1                ~/.config/mise/config.toml  latest\nzls             0.17.0                ~/.config/mise/config.toml  latest"
+  },
+  "gradle_wrapper_distributions": {
+    "cmd": "bash -lc find ~/.gradle/wrapper/dists -maxdepth 5 -path '*/bin/gradle' -type f -printf '%p\\n' | sort",
+    "rc": 0,
+    "output": "/home/hmh/.gradle/wrapper/dists/gradle-8.14.3-bin/cv11ve7ro1n3o1j4so8xd9n66/gradle-8.14.3/bin/gradle\n/home/hmh/.gradle/wrapper/dists/gradle-8.14.4-bin/92wwslzcyst3phie3o264zltu/gradle-8.14.4/bin/gradle\n/home/hmh/.gradle/wrapper/dists/gradle-9.8.1-bin/a2l6ltp3k1vth6lwipzm5p2jp/gradle-9.8.1/bin/gradle\n/home/hmh/.gradle/wrapper/dists/gradle-9.9.1-bin/26cvsk7gqhdba6yx5e2x59tnk/gradle-9.9.1/bin/gradle"
+  },
+  "konan_prebuilt_bin": {
+    "cmd": "bash -lc ls ~/.konan/kotlin-native-prebuilt-linux-x86_64-2.3.21/bin 2>/dev/null",
+    "rc": 0,
+    "output": "cinterop\ngenerate-platform\nklib\nkonanc\nkonan-lldb\nkotlinc-native\nrun_konan"
+  },
+  "cargo_toolchains": {
+    "cmd": "rustup toolchain list",
+    "rc": 0,
+    "output": "stable-x86_64-unknown-linux-gnu (active, default)\n1.98.1-x86_64-unknown-linux-gnu\n1.99.1-x86_64-unknown-linux-gnu\n1.100.1-x86_64-unknown-linux-gnu"
+  },
+  "gradle_cached_kotlin": {
+    "cmd": "bash -lc find ~/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable -mindepth 1 -maxdepth 1 -type d -printf '%f\\n' 2>/dev/null | sort -V",
+    "rc": 0,
+    "output": "2.2.21\n2.3.20\n2.3.21\n2.4.0\n2.4.20\n2.4.21\n2.5.0"
+  },
+  "caches": {
+    "gradle": {
+      "path": "/home/hmh/.gradle",
+      "exists": true,
+      "size_bytes": 12239337426
+    },
+    "konan": {
+      "path": "/home/hmh/.konan",
+      "exists": true,
+      "size_bytes": 4621529537
+    },
+    "kotlin": {
+      "path": "/home/hmh/.kotlin",
+      "exists": true,
+      "size_bytes": 94290982
+    },
+    "cargo": {
+      "path": "/home/hmh/.cargo",
+      "exists": true,
+      "size_bytes": 634919773
+    },
+    "rustup": {
+      "path": "/home/hmh/.rustup",
+      "exists": true,
+      "size_bytes": 4385709739
+    },
+    "m2": {
+      "path": "/home/hmh/.m2",
+      "exists": false,
+      "size_bytes": null
+    }
+  },
+  "background_processes": {
+    "cmd": "bash -lc ps -eo pid,comm,pcpu,pmem,rss --sort=-rss | head -16",
+    "rc": 0,
+    "output": "PID COMMAND         %CPU %MEM   RSS\n3242886 opencode         4.5  3.7 530364\n3254041 cc-switch        2.6  2.4 354204\n3860372 brave            2.4  2.4 348656\n3175350 brave            2.4  1.7 241408\n3923565 brave            0.6  1.6 227356\n3918749 java             3.6  1.4 204436\n3092517 hermes           2.7  1.2 183100\n   2093 opencode         0.4  1.0 147664\n2655866 opencode         2.0  1.0 146864\n   5198 quickshell       1.6  0.9 138012\n3347965 java             6.1  0.8 126768\n3816710 brave            0.0  0.7 102044\n3175396 brave            4.2  0.6 86744\n3188993 brave            0.0  0.5 84992\n3175506 brave            0.0  0.4 70448"
+  },
+  "sdkman_exists": false,
+  "asdf_exists": false,
+  "docker_not_used": true,
+  "disk_space_bytes": {
+    "total": 253893804032,
+    "used": 216531189760,
+    "free": 32325943296
+  }
+}

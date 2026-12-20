@@ -1,0 +1,9 @@
+[2026-12-20T12:22:49.880+0200][0.003s][info][gc] Using G1
+[2026-12-20T12:22:50.049+0200][0.172s][info][gc] GC(0) Pause Young (Concurrent Start) (G1 Humongous Allocation) 116M->112M(258M) 1.334ms
+[2026-12-20T12:22:50.049+0200][0.172s][info][gc] GC(1) Concurrent Undo Cycle
+[2026-12-20T12:22:50.050+0200][0.172s][info][gc] GC(1) Concurrent Undo Cycle 0.098ms
+[2026-12-20T12:22:50.052+0200][0.174s][info][gc] GC(2) Pause Young (Concurrent Start) (G1 Humongous Allocation) 115M->115M(258M) 0.561ms
+[2026-12-20T12:22:50.052+0200][0.174s][info][gc] GC(3) Concurrent Mark Cycle
+[2026-12-20T12:22:50.055+0200][0.178s][info][gc] GC(3) Pause Remark 121M->121M(258M) 0.334ms
+[2026-12-20T12:22:50.056+0200][0.178s][info][gc] GC(3) Pause Cleanup 121M->121M(258M) 0.017ms
+[2026-12-20T12:22:50.057+0200][0.179s][info][gc] GC(3) Concurrent Mark Cycle 4.889ms

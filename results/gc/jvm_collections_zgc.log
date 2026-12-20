@@ -1,0 +1,12 @@
+[2026-12-20T12:22:45.904+0200][0.089s][info][gc] Using The Z Garbage Collector
+[2026-12-20T12:22:45.975+0200][0.160s][info][gc] GC(0) Major Collection (Warmup)
+[2026-12-20T12:22:45.986+0200][0.171s][info][gc] GC(0) Major Collection (Warmup) 116M(11%)->86M(8%) 0.010s
+[2026-12-20T12:22:46.074+0200][0.259s][info][gc] GC(1) Major Collection (Warmup)
+[2026-12-20T12:22:46.374+0200][0.559s][info][gc] GC(2) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:46.642+0200][0.827s][info][gc] GC(2) Minor Collection (Allocation Rate) 524M(51%)->812M(79%) 0.268s
+[2026-12-20T12:22:46.700+0200][0.885s][info][gc] GC(3) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:47.087+0200][1.272s][info][gc] Allocation Stall (main) 181.181ms
+[2026-12-20T12:22:47.130+0200][1.315s][info][gc] GC(3) Minor Collection (Allocation Rate) 872M(85%)->866M(85%) 0.430s
+[2026-12-20T12:22:47.130+0200][1.315s][info][gc] GC(1) Major Collection (Warmup) 212M(21%)->866M(85%) 1.056s
+[2026-12-20T12:22:47.130+0200][1.315s][info][gc] GC(4) Major Collection (Warmup)
+[2026-12-20T12:22:47.204+0200][1.389s][info][gc] GC(4) Major Collection (Warmup) Aborted

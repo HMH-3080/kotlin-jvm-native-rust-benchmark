@@ -1,0 +1,6 @@
+[2026-12-20T12:22:51.124+0200][0.001s][info][gc] Using Serial
+[2026-12-20T12:22:51.257+0200][0.135s][info][gc] GC(0) Pause Young (Allocation Failure) 69M->63M(247M) 13.675ms
+[2026-12-20T12:22:51.322+0200][0.200s][info][gc] GC(1) Pause Young (Allocation Failure) 130M->87M(247M) 6.961ms
+[2026-12-20T12:22:51.382+0200][0.260s][info][gc] GC(2) Pause Young (Allocation Failure) 154M->81M(247M) 0.504ms
+[2026-12-20T12:22:51.421+0200][0.299s][info][gc] GC(3) Pause Young (Allocation Failure) 148M->147M(247M) 14.330ms
+[2026-12-20T12:22:51.478+0200][0.356s][info][gc] GC(4) Pause Young (Allocation Failure) 214M->177M(247M) 7.262ms

@@ -1,0 +1,19 @@
+[2026-12-20T12:22:37.571+0200][0.091s][info][gc] Using The Z Garbage Collector
+[2026-12-20T12:22:37.673+0200][0.194s][info][gc] GC(0) Major Collection (Warmup)
+[2026-12-20T12:22:37.702+0200][0.222s][info][gc] GC(0) Major Collection (Warmup) 104M(10%)->86M(8%) 0.029s
+[2026-12-20T12:22:37.748+0200][0.268s][info][gc] GC(1) Major Collection (Warmup)
+[2026-12-20T12:22:37.758+0200][0.279s][info][gc] GC(1) Major Collection (Warmup) 210M(21%)->48M(5%) 0.010s
+[2026-12-20T12:22:37.852+0200][0.372s][info][gc] GC(2) Major Collection (Warmup)
+[2026-12-20T12:22:37.889+0200][0.409s][info][gc] GC(2) Major Collection (Warmup) 312M(30%)->88M(9%) 0.037s
+[2026-12-20T12:22:38.032+0200][0.552s][info][gc] GC(3) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:38.038+0200][0.558s][info][gc] GC(3) Minor Collection (Allocation Rate) 482M(47%)->22M(2%) 0.006s
+[2026-12-20T12:22:38.111+0200][0.631s][info][gc] GC(4) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:38.128+0200][0.649s][info][gc] GC(4) Minor Collection (Allocation Rate) 418M(41%)->96M(9%) 0.017s
+[2026-12-20T12:22:38.195+0200][0.715s][info][gc] GC(5) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:38.218+0200][0.738s][info][gc] GC(5) Minor Collection (Allocation Rate) 468M(46%)->88M(9%) 0.023s
+[2026-12-20T12:22:38.286+0200][0.806s][info][gc] GC(6) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:38.290+0200][0.810s][info][gc] GC(6) Minor Collection (Allocation Rate) 406M(40%)->32M(3%) 0.004s
+[2026-12-20T12:22:38.437+0200][0.958s][info][gc] GC(7) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:38.440+0200][0.961s][info][gc] GC(7) Minor Collection (Allocation Rate) 598M(58%)->20M(2%) 0.003s
+[2026-12-20T12:22:38.529+0200][1.050s][info][gc] GC(8) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:38.543+0200][1.064s][info][gc] GC(8) Minor Collection (Allocation Rate) 528M(52%)->90M(9%) 0.014s

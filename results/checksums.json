@@ -1,0 +1,344 @@
+{
+  "cases": {
+    "fib": {
+      "match": true,
+      "expected_single_checksum": "102334155",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "102334155"
+        ],
+        "steady:kotlin-jvm": [
+          "102334155"
+        ],
+        "steady:kotlin-native": [
+          "102334155"
+        ],
+        "steady:rust": [
+          "102334155"
+        ]
+      }
+    },
+    "primes": {
+      "match": true,
+      "expected_single_checksum": "1857859:26942805919966:30000000",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "1857859:26942805919966:30000000"
+        ],
+        "steady:kotlin-jvm": [
+          "1857859:26942805919966:30000000"
+        ],
+        "steady:kotlin-native": [
+          "1857859:26942805919966:30000000"
+        ],
+        "steady:rust": [
+          "1857859:26942805919966:30000000"
+        ]
+      }
+    },
+    "matmul": {
+      "match": true,
+      "expected_single_checksum": "6694",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "6694"
+        ],
+        "steady:kotlin-jvm": [
+          "6694"
+        ],
+        "steady:kotlin-native": [
+          "6694"
+        ],
+        "steady:rust": [
+          "6694"
+        ]
+      }
+    },
+    "sort": {
+      "match": true,
+      "expected_single_checksum": "5158018302696482617",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "5158018302696482617"
+        ],
+        "steady:kotlin-jvm": [
+          "5158018302696482617"
+        ],
+        "steady:kotlin-native": [
+          "5158018302696482617"
+        ],
+        "steady:rust": [
+          "5158018302696482617"
+        ]
+      }
+    },
+    "hash": {
+      "match": true,
+      "expected_single_checksum": "86179d1e8d07b765",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "86179d1e8d07b765"
+        ],
+        "steady:kotlin-jvm": [
+          "86179d1e8d07b765"
+        ],
+        "steady:kotlin-native": [
+          "86179d1e8d07b765"
+        ],
+        "steady:rust": [
+          "86179d1e8d07b765"
+        ]
+      }
+    },
+    "alloc_objects": {
+      "match": true,
+      "expected_single_checksum": "3133750222618395877",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "3133750222618395877"
+        ],
+        "steady:kotlin-jvm": [
+          "3133750222618395877"
+        ],
+        "steady:kotlin-native": [
+          "3133750222618395877"
+        ],
+        "steady:rust": [
+          "3133750222618395877"
+        ]
+      }
+    },
+    "collections": {
+      "match": true,
+      "expected_single_checksum": "49999995000000",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "49999995000000"
+        ],
+        "steady:kotlin-jvm": [
+          "49999995000000"
+        ],
+        "steady:kotlin-native": [
+          "49999995000000"
+        ],
+        "steady:rust": [
+          "49999995000000"
+        ]
+      }
+    },
+    "array_primitive": {
+      "match": true,
+      "expected_single_checksum": "17179863807842816",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "17179863807842816"
+        ],
+        "steady:kotlin-jvm": [
+          "17179863807842816"
+        ],
+        "steady:kotlin-native": [
+          "17179863807842816"
+        ],
+        "steady:rust": [
+          "17179863807842816"
+        ]
+      }
+    },
+    "object_graph": {
+      "match": true,
+      "expected_single_checksum": "2199020109825",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "2199020109825"
+        ],
+        "steady:kotlin-jvm": [
+          "2199020109825"
+        ],
+        "steady:kotlin-native": [
+          "2199020109825"
+        ],
+        "steady:rust": [
+          "2199020109825"
+        ]
+      }
+    },
+    "retention": {
+      "match": true,
+      "expected_single_checksum": "12834570240",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "12834570240"
+        ],
+        "steady:kotlin-jvm": [
+          "12834570240"
+        ],
+        "steady:kotlin-native": [
+          "12834570240"
+        ],
+        "steady:rust": [
+          "12834570240"
+        ]
+      }
+    },
+    "gc_stress": {
+      "match": true,
+      "expected_single_checksum": "-693351223566158875",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "-693351223566158875"
+        ],
+        "steady:kotlin-jvm": [
+          "-693351223566158875"
+        ],
+        "steady:kotlin-native": [
+          "-693351223566158875"
+        ],
+        "steady:rust": [
+          "-693351223566158875"
+        ]
+      }
+    },
+    "parallel_cpu_w1": {
+      "match": true,
+      "expected_single_checksum": "179164224",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-native": [
+          "179164224"
+        ],
+        "steady:rust": [
+          "179164224"
+        ]
+      }
+    },
+    "parallel_cpu_w2": {
+      "match": true,
+      "expected_single_checksum": "179164224",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-native": [
+          "179164224"
+        ],
+        "steady:rust": [
+          "179164224"
+        ]
+      }
+    },
+    "parallel_cpu_w4": {
+      "match": true,
+      "expected_single_checksum": "179164224",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-native": [
+          "179164224"
+        ],
+        "steady:rust": [
+          "179164224"
+        ]
+      }
+    },
+    "parallel_cpu_w6": {
+      "match": true,
+      "expected_single_checksum": "179164224",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-native": [
+          "179164224"
+        ],
+        "steady:rust": [
+          "179164224"
+        ]
+      }
+    },
+    "parallel_cpu_w8": {
+      "match": true,
+      "expected_single_checksum": "179164224",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-jvm": [
+          "179164224"
+        ],
+        "steady:kotlin-native": [
+          "179164224"
+        ],
+        "steady:rust": [
+          "179164224"
+        ]
+      }
+    },
+    "producer_consumer": {
+      "match": true,
+      "expected_single_checksum": "19999900000:200000",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "19999900000:200000"
+        ],
+        "steady:kotlin-jvm": [
+          "19999900000:200000"
+        ],
+        "steady:kotlin-native": [
+          "19999900000:200000"
+        ],
+        "steady:rust": [
+          "19999900000:200000"
+        ]
+      }
+    },
+    "shared_workload": {
+      "match": true,
+      "expected_single_checksum": "12000000",
+      "by_source": {
+        "cold_jvm:kotlin-jvm": [
+          "12000000"
+        ],
+        "steady:kotlin-jvm": [
+          "12000000"
+        ],
+        "steady:kotlin-native": [
+          "12000000"
+        ],
+        "steady:rust": [
+          "12000000"
+        ]
+      }
+    }
+  },
+  "startup": {
+    "match": true,
+    "expected_single_checksum": "196418",
+    "by_tech": {
+      "kotlin-jvm": [
+        "196418"
+      ],
+      "kotlin-native": [
+        "196418"
+      ],
+      "rust": [
+        "196418"
+      ]
+    }
+  },
+  "all_match": true
+}

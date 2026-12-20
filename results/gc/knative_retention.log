@@ -1,0 +1,153 @@
+{"case":"retention","iteration":0,"elapsed_ns":135429383,"checksum":"12834570240"}
+{"case":"retention","iteration":1,"elapsed_ns":136692585,"checksum":"12834570240"}
+{"case":"retention","iteration":2,"elapsed_ns":136651267,"checksum":"12834570240"}
+
+[stderr]
+[INFO][gc][tid#3966007][0.000s] Adaptive GC scheduler initialized
+[INFO][gc][tid#3966007][0.000s] Set up parallel mark with maxParallelism = 12 and cooperative mutators
+[INFO][gc][tid#3966009][0.000s] Initializing Parallel Mark & Concurrent Sweep GC.
+[WARNING][gc,gcScheduler][tid#3966007][0.009s] Pausing the mutators until epoch 1 is done
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Started.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Root set: 0 thread local references, 10 stack references, 2 global references, 0 stable references. In total 12 roots.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Mark: 13 objects.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Sweep: swept 0 objects, kept 13 objects
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Heap memory usage: before 11141280 bytes, after 11141280 bytes
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Time to pause #1: 0 microseconds.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Mutators pause time #1: 10 microseconds.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Finished. Total GC epoch time is 129 microseconds.
+[INFO][gc][tid#3966009][0.009s] Epoch #1: Finalization is done in 17 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Started. Time since last GC 9531 microseconds.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Root set: 0 thread local references, 10 stack references, 2 global references, 0 stable references. In total 12 roots.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Mark: 18 objects.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Sweep: swept 0 objects, kept 18 objects
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Heap memory usage: before 21627200 bytes, after 21627200 bytes
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Mutators pause time #1: 25 microseconds.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Finished. Total GC epoch time is 59 microseconds.
+[INFO][gc][tid#3966009][0.018s] Epoch #2: Finalization is done in 17 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Started. Time since last GC 17303 microseconds.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Root set: 0 thread local references, 10 stack references, 2 global references, 0 stable references. In total 12 roots.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Mark: 27 objects.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Sweep: swept 0 objects, kept 27 objects
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Heap memory usage: before 40501856 bytes, after 40501856 bytes
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Mutators pause time #1: 15 microseconds.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Finished. Total GC epoch time is 48 microseconds.
+[INFO][gc][tid#3966009][0.036s] Epoch #3: Finalization is done in 14 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Started. Time since last GC 30533 microseconds.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Root set: 0 thread local references, 10 stack references, 2 global references, 0 stable references. In total 12 roots.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Mark: 43 objects.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Sweep: swept 0 objects, kept 43 objects
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Heap memory usage: before 74056800 bytes, after 74056800 bytes
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Mutators pause time #1: 18 microseconds.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Finished. Total GC epoch time is 56 microseconds.
+[INFO][gc][tid#3966009][0.066s] Epoch #4: Finalization is done in 33 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.160s] Epoch #5: Started. Time since last GC 93342 microseconds.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Root set: 0 thread local references, 11 stack references, 4 global references, 0 stable references. In total 15 roots.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Mark: 27 objects.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Sweep: swept 48 objects, kept 27 objects
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Heap memory usage: before 135006208 bytes, after 42730112 bytes
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Mutators pause time #1: 15 microseconds.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Finished. Total GC epoch time is 14419 microseconds.
+[INFO][gc][tid#3966009][0.174s] Epoch #5: Finalization is done in 35 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Started. Time since last GC 16131 microseconds.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Root set: 0 thread local references, 11 stack references, 4 global references, 0 stable references. In total 15 roots.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Mark: 40 objects.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Sweep: swept 0 objects, kept 40 objects
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Heap memory usage: before 61604768 bytes, after 61604768 bytes
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Mutators pause time #1: 19 microseconds.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Finished. Total GC epoch time is 56 microseconds.
+[INFO][gc][tid#3966009][0.190s] Epoch #6: Finalization is done in 17 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.274s] Epoch #7: Started. Time since last GC 84034 microseconds.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Root set: 0 thread local references, 24 stack references, 4 global references, 0 stable references. In total 28 roots.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Mark: 19 objects.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Sweep: swept 54 objects, kept 19 objects
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Heap memory usage: before 112592544 bytes, after 14024896 bytes
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Mutators pause time #1: 15 microseconds.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Mutators pause time #2: 5 microseconds.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Finished. Total GC epoch time is 11916 microseconds.
+[INFO][gc][tid#3966009][0.286s] Epoch #7: Finalization is done in 31 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Started. Time since last GC 6351 microseconds.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Root set: 0 thread local references, 24 stack references, 4 global references, 0 stable references. In total 28 roots.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Mark: 24 objects.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Sweep: swept 0 objects, kept 24 objects
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Heap memory usage: before 22413632 bytes, after 22020416 bytes
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Mutators pause time #1: 19 microseconds.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Mutators pause time #2: 97 microseconds.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Finished. Total GC epoch time is 146 microseconds.
+[INFO][gc][tid#3966009][0.293s] Epoch #8: Finalization is done in 28 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Started. Time since last GC 17160 microseconds.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Root set: 0 thread local references, 24 stack references, 4 global references, 0 stable references. In total 28 roots.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Mark: 33 objects.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Sweep: swept 0 objects, kept 33 objects
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Heap memory usage: before 40895072 bytes, after 40895072 bytes
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Mutators pause time #1: 20 microseconds.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Mutators pause time #2: 16 microseconds.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Finished. Total GC epoch time is 66 microseconds.
+[INFO][gc][tid#3966009][0.310s] Epoch #9: Finalization is done in 22 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Started. Time since last GC 30035 microseconds.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Root set: 0 thread local references, 24 stack references, 4 global references, 0 stable references. In total 28 roots.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Mark: 49 objects.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Sweep: swept 0 objects, kept 49 objects
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Heap memory usage: before 74450016 bytes, after 74450016 bytes
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Mutators pause time #1: 18 microseconds.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Finished. Total GC epoch time is 54 microseconds.
+[INFO][gc][tid#3966009][0.340s] Epoch #10: Finalization is done in 17 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.431s] Epoch #11: Started. Time since last GC 91246 microseconds.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Root set: 0 thread local references, 24 stack references, 4 global references, 0 stable references. In total 28 roots.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Mark: 30 objects.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Sweep: swept 57 objects, kept 30 objects
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Heap memory usage: before 135661568 bytes, after 37093920 bytes
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Mutators pause time #1: 18 microseconds.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Mutators pause time #2: 3 microseconds.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Finished. Total GC epoch time is 11949 microseconds.
+[INFO][gc][tid#3966009][0.443s] Epoch #11: Finalization is done in 38 microseconds after epoch end.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Started. Time since last GC 21986 microseconds.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Root set: 0 thread local references, 24 stack references, 4 global references, 0 stable references. In total 28 roots.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Mark: 43 objects.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Sweep extra objects: swept 0 objects, kept 0 objects
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Sweep: swept 0 objects, kept 43 objects
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Heap memory usage: before 62260128 bytes, after 61866912 bytes
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Time to pause #1: 2 microseconds.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Mutators pause time #1: 19 microseconds.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Time to pause #2: 0 microseconds.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Mutators pause time #2: 107 microseconds.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Finished. Total GC epoch time is 156 microseconds.
+[INFO][gc][tid#3966009][0.465s] Epoch #12: Finalization is done in 17 microseconds after epoch end.

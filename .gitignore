@@ -1,0 +1,12 @@
+# Local scratch, logs, and temporary runtimes
+work/
+
+# Build outputs (recreate with scripts/build_all.sh)
+kotlin-jvm/build/
+kotlin-native/build/
+rust/target/
+rust/target-alloc/
+
+# Python bytecode
+__pycache__/
+*.pyc

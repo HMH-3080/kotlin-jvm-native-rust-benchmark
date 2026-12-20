@@ -1,0 +1,21 @@
+[2026-12-20T12:22:41.404+0200][0.090s][info][gc] Using The Z Garbage Collector
+[2026-12-20T12:22:41.478+0200][0.164s][info][gc] GC(0) Major Collection (Warmup)
+[2026-12-20T12:22:41.489+0200][0.175s][info][gc] GC(0) Major Collection (Warmup) 118M(12%)->86M(8%) 0.011s
+[2026-12-20T12:22:41.560+0200][0.246s][info][gc] GC(1) Major Collection (Warmup)
+[2026-12-20T12:22:41.866+0200][0.552s][info][gc] GC(2) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:42.145+0200][0.831s][info][gc] GC(2) Minor Collection (Allocation Rate) 472M(46%)->780M(76%) 0.279s
+[2026-12-20T12:22:42.145+0200][0.831s][info][gc] GC(1) Major Collection (Warmup) 212M(21%)->780M(76%) 0.585s
+[2026-12-20T12:22:42.155+0200][0.841s][info][gc] GC(3) Major Collection (Warmup)
+[2026-12-20T12:22:42.517+0200][1.203s][info][gc] GC(4) Minor Collection (Allocation Stall)
+[2026-12-20T12:22:42.522+0200][1.208s][info][gc] Allocation Stall (main) 116.217ms
+[2026-12-20T12:22:42.891+0200][1.577s][info][gc] GC(4) Minor Collection (Allocation Stall) 1024M(100%)->966M(94%) 0.374s
+[2026-12-20T12:22:42.891+0200][1.577s][info][gc] GC(5) Minor Collection (Allocation Stall)
+[2026-12-20T12:22:42.993+0200][1.679s][info][gc] Allocation Stall (main) 404.672ms
+[2026-12-20T12:22:42.998+0200][1.684s][info][gc] GC(5) Minor Collection (Allocation Stall) 966M(94%)->660M(64%) 0.107s
+[2026-12-20T12:22:43.001+0200][1.688s][info][gc] GC(6) Minor Collection (Allocation Rate)
+[2026-12-20T12:22:43.007+0200][1.693s][info][gc] GC(6) Minor Collection (Allocation Rate) 662M(65%)->660M(64%) 0.005s
+[2026-12-20T12:22:43.007+0200][1.693s][info][gc] GC(3) Major Collection (Warmup) 780M(76%)->660M(64%) 0.852s
+[2026-12-20T12:22:43.017+0200][1.703s][info][gc] GC(7) Major Collection (Allocation Rate)
+[2026-12-20T12:22:43.029+0200][1.715s][info][gc] GC(7) Major Collection (Allocation Rate) 660M(64%)->88M(9%) 0.012s
+[2026-12-20T12:22:43.077+0200][1.763s][info][gc] GC(8) Major Collection (Allocation Rate)
+[2026-12-20T12:22:43.112+0200][1.798s][info][gc] GC(8) Major Collection (Allocation Rate) Aborted
